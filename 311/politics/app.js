@@ -1096,7 +1096,7 @@
     }).join("");
     const answerBox = submitted ? `<div class="answer-box">
       <p class="answer-result ${correct ? "good" : "bad"}">${correct ? "回答正确" : `正确答案：${displayAnswerLetters.join("、")}`} · ${correct ? "记得很好，继续保持。" : "看看解析，下一次就能答对。"}</p>
-      <p class="answer-text">${renderAnalysis(q.analysis || "这道题暂无解析。")}</p>
+      <p class="answer-text">${renderAnalysis(q.analysis || "这道题暂无解析。", optionOrder)}</p>
     </div>` : "";
     host.innerHTML = `<div class="question-topline">
         <div class="badges"><span class="category-badge">${escapeHtml(label)}</span>${q.subjectLabel ? `<span class="paper-badge subject-badge">${escapeHtml(q.subjectLabel)}</span>` : ""}<span class="paper-badge">${q.type === "multiple" ? "多选题" : "单选题"}</span></div>
@@ -1474,9 +1474,46 @@
     return line.replace(new RegExp("^" + letter), "").replace(/\{\{([^{}]+)\}\}/g, "$1").trim();
   }
 
-  function renderAnalysis(value) {
+  /** Rewrite bank-key letters in analysis so they match the currently displayed A–D order. */
+  function remapAnalysisLetters(text, order) {
+    if (!shuffleOptions || !order) return text;
+    const map = Object.create(null);
+    let identity = true;
+    for (let i = 0; i < order.length; i++) {
+      map[order[i]] = letters[i];
+      if (order[i] !== letters[i]) identity = false;
+    }
+    if (identity) return text;
+
+    // Private-use placeholders avoid double-mapping when letters swap (A↔C).
+    const ph = { A: "\uE000", B: "\uE001", C: "\uE002", D: "\uE003" };
+    const fromPh = { "\uE000": "A", "\uE001": "B", "\uE002": "C", "\uE003": "D" };
+    const toPh = letter => ph[map[letter] || letter] || letter;
+
+    let out = String(text);
+    // 选D / 选ACD / 选A、C、D（连写与顿号/逗号分隔都要整段吃进）
+    out = out.replace(/选([A-D][A-D、,]*)/g, (_, seq) => {
+      const parts = seq.replace(/[、,]/g, "").split("");
+      const sortedLetters = parts.map(ch => map[ch] || ch).sort();
+      const useDun = seq.includes("、");
+      const useComma = !useDun && seq.includes(",");
+      if (!useDun && !useComma) return "选" + sortedLetters.map(ch => ph[ch]).join("");
+      return "选" + sortedLetters.map(ch => ph[ch]).join(useDun ? "、" : ",");
+    });
+    // （D） / (D)
+    out = out.replace(/[（(]([A-D])[）)]/g, (full, ch) => {
+      const mapped = toPh(ch);
+      return full.startsWith("（") ? `（${mapped}）` : `(${mapped})`;
+    });
+    // Clause-leading refs: "A 中华民族…" / "；B 价格…" / "C错在…"
+    out = out.replace(/(^|[\n。；;、，,：:．\s])([A-D])(?=[\s　]|错)/g, (_, pre, ch) => pre + toPh(ch));
+    return out.replace(/[\uE000-\uE003]/g, ch => fromPh[ch] || ch);
+  }
+
+  function renderAnalysis(value, optionOrder) {
     const kept = String(value || "").split("\n").filter(line => !/^[A-D](错在|不选)/.test(line.trim()));
-    const text = (kept.join("\n").trim() || String(value || "")).replace(/\{\{([^{}]+)\}\}/g, "$1");
+    let text = (kept.join("\n").trim() || String(value || "")).replace(/\{\{([^{}]+)\}\}/g, "$1");
+    text = remapAnalysisLetters(text, optionOrder);
     return escapeHtml(text).replace(/\n/g, "<br>");
   }
 
