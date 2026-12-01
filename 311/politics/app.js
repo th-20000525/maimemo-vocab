@@ -1481,9 +1481,18 @@
     }
     if (!needsRemap) return String(text);
     // Only rewrite pure A–D runs (选C / 选ABC / A 讲的是); leave words like AI / GPT alone.
-    return String(text).replace(/[A-Za-z]+/g, word => (
+    let out = String(text).replace(/[A-Za-z]+/g, word => (
       /^[A-D]+$/.test(word) ? [...word].map(ch => map[ch] || ch).join("") : word
     ));
+    // Multi-select 选CB must match 正确答案：B、C order (sorted display letters).
+    out = out.replace(/选([A-D](?:\s*[、，,]\s*[A-D]|[A-D])*)/g, (_, body) => {
+      const found = body.match(/[A-D]/g) || [];
+      const sorted = [...new Set(found)].sort();
+      if (!sorted.length) return `选${body}`;
+      const joiner = /[、，,]/.test(body) ? (body.includes("、") ? "、" : body.includes("，") ? "，" : ",") : "";
+      return `选${sorted.join(joiner)}`;
+    });
+    return out;
   }
 
   function optionWhy(analysis, letter, optionOrder) {
