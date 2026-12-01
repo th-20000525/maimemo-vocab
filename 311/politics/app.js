@@ -1090,13 +1090,13 @@
       if (isSelected) classes += " selected";
       if (submitted && answerLetters.includes(originalLetter)) classes += " correct";
       if (submitted && isSelected && !answerLetters.includes(originalLetter)) classes += " incorrect";
-      const why = submitted && !answerLetters.includes(originalLetter) ? optionWhy(q.analysis, originalLetter) : "";
+      const why = submitted && !answerLetters.includes(originalLetter) ? optionWhy(q.analysis, originalLetter, optionOrder) : "";
       return `<button class="${classes}" type="button" data-choice="${displayLetter}" ${submitted ? "disabled" : ""}>
         <span class="option-key">${displayLetter}</span><span class="option-main"><span class="option-text">${escapeHtml(q.options[originalLetter] || "")}</span>${why ? `<span class="option-why">${escapeHtml(why)}</span>` : ""}</span></button>`;
     }).join("");
     const answerBox = submitted ? `<div class="answer-box">
       <p class="answer-result ${correct ? "good" : "bad"}">${correct ? "回答正确" : `正确答案：${displayAnswerLetters.join("、")}`} · ${correct ? "记得很好，继续保持。" : "看看解析，下一次就能答对。"}</p>
-      <p class="answer-text">${renderAnalysis(q.analysis || "这道题暂无解析。")}</p>
+      <p class="answer-text">${renderAnalysis(q.analysis || "这道题暂无解析。", optionOrder)}</p>
     </div>` : "";
     host.innerHTML = `<div class="question-topline">
         <div class="badges"><span class="category-badge">${escapeHtml(label)}</span>${q.subjectLabel ? `<span class="paper-badge subject-badge">${escapeHtml(q.subjectLabel)}</span>` : ""}<span class="paper-badge">${q.type === "multiple" ? "多选题" : "单选题"}</span></div>
@@ -1468,16 +1468,35 @@
     return String(value).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   }
 
-  function optionWhy(analysis, letter) {
-    const line = String(analysis || "").split("\n").map(item => item.trim()).find(item => item.startsWith(letter + "错在") || item.startsWith(letter + "不选"));
-    if (!line) return "";
-    return line.replace(new RegExp("^" + letter), "").replace(/\{\{([^{}]+)\}\}/g, "$1").trim();
+  /** Remap bank option letters A–D in analysis/tip text onto current display slots. */
+  function remapOptionLettersInText(text, optionOrder) {
+    if (!text || !optionOrder || !shuffleOptions) return String(text || "");
+    const map = Object.create(null);
+    let needsRemap = false;
+    for (let i = 0; i < optionOrder.length; i++) {
+      const original = optionOrder[i];
+      const display = letters[i] || original;
+      map[original] = display;
+      if (display !== original) needsRemap = true;
+    }
+    if (!needsRemap) return String(text);
+    // Only rewrite pure A–D runs (选C / 选ABC / A 讲的是); leave words like AI / GPT alone.
+    return String(text).replace(/[A-Za-z]+/g, word => (
+      /^[A-D]+$/.test(word) ? [...word].map(ch => map[ch] || ch).join("") : word
+    ));
   }
 
-  function renderAnalysis(value) {
+  function optionWhy(analysis, letter, optionOrder) {
+    const line = String(analysis || "").split("\n").map(item => item.trim()).find(item => item.startsWith(letter + "错在") || item.startsWith(letter + "不选"));
+    if (!line) return "";
+    const stripped = line.replace(new RegExp("^" + letter), "").replace(/\{\{([^{}]+)\}\}/g, "$1").trim();
+    return remapOptionLettersInText(stripped, optionOrder);
+  }
+
+  function renderAnalysis(value, optionOrder) {
     const kept = String(value || "").split("\n").filter(line => !/^[A-D](错在|不选)/.test(line.trim()));
     const text = (kept.join("\n").trim() || String(value || "")).replace(/\{\{([^{}]+)\}\}/g, "$1");
-    return escapeHtml(text).replace(/\n/g, "<br>");
+    return escapeHtml(remapOptionLettersInText(text, optionOrder)).replace(/\n/g, "<br>");
   }
 
   function showToast(message) {
