@@ -1,7 +1,7 @@
 window.QUESTION_BANK = [
   {
     "id": "uploaded-wrong-my-001",
-    "category": "马原·未细分",
+    "category": "唯物辩证法",
     "subjectLabel": "马原",
     "number": 1,
     "type": "single",
@@ -17,7 +17,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-002",
-    "category": "马原·未细分",
+    "category": "认识论",
     "subjectLabel": "马原",
     "number": 2,
     "type": "multiple",
@@ -33,7 +33,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-003",
-    "category": "马原·未细分",
+    "category": "认识论",
     "subjectLabel": "马原",
     "number": 3,
     "type": "multiple",
@@ -49,7 +49,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-004",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 4,
     "type": "multiple",
@@ -65,7 +65,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-005",
-    "category": "马原·未细分",
+    "category": "社会主义与共产主义",
     "subjectLabel": "马原",
     "number": 5,
     "type": "multiple",
@@ -81,8 +81,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-006",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "改革开放与发展动力",
+    "subjectLabel": "新思想",
     "number": 6,
     "type": "multiple",
     "stem": "2026年3月，中国科学技术发展战略研究院发布了《国家创新指数报告2025》。报告显示:中国国家创新指数综合排名世界第9位，较上年提升1位，向科技强国目标稳步迈进。相比2012年，我国综合排名提升11个位次，是十余年来进步最快的国家。中国“创新资源”“知识创造”“企业创新”表现突出，从一级指标和基础指标的整体表现看，中国科技创新实力大幅上升。数字背后，是一场从规模增长转向质量提升、从局部突破转向整体能力升级的深刻嬗变。我国创新能力持续提升充分表明（）",
@@ -97,7 +97,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-007",
-    "category": "马原·未细分",
+    "category": "社会主义与共产主义",
     "subjectLabel": "马原",
     "number": 7,
     "type": "single",
@@ -113,8 +113,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-008",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "民生保障与共同富裕",
+    "subjectLabel": "新思想",
     "number": 8,
     "type": "single",
     "stem": "新中国成立以来，我国教育事业取得了举世瞩目的成就。1949年，全国仅有高等学校205所，各类高校在校生11.7万人，高等教育毛入学率仅为0.26%。截至2023年，全国有高等学校3074所，比1949年增长14倍;各种形式的高等教育在学总规模4763万人，比1949年增长406倍;高等教育毛入学率为60.2%，比1949年提高59.9个百分点。下列关于教育的表述正确的有①教育在国家发展中始终具有基础性先导性全局性地位②教育是实现民族振兴、赢得国际竞争主动的战略资源③教育是国家经济社会发展的支撑力量④我国已建成世界上规模最大的教育体系",
@@ -129,8 +129,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-009",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "社会主义建设道路初步探索",
+    "subjectLabel": "毛中特",
     "number": 9,
     "type": "single",
     "stem": "1956年9月15日至27日，中国共产党第八次全国代表大会在北京举行。中共八大正确分析了国内形势和主要矛盾的变化，国内主要矛盾已经是人民对于经济文化迅速发展的需要同当前经济文化不能满足人民需要的状况之间的矛盾。中共八大明确提出，新形势下党和人民的根本任务已经是（）",
@@ -145,8 +145,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-010",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "文化建设与文化自信",
+    "subjectLabel": "新思想",
     "number": 10,
     "type": "single",
     "stem": "当今世界，文化越来越成为综合国力竞争的重要因素，成为经济社会发展的重要支撑，文化软实力越来越成为争夺发展制高点、道义制高点的关键所在。文化软实力的竞争，本质上是（）",
@@ -161,7 +161,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-011",
-    "category": "马原·未细分",
+    "category": "垄断资本与经济全球化",
     "subjectLabel": "马原",
     "number": 11,
     "type": "multiple",
@@ -177,8 +177,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-012",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "民主政治与全面依法治国",
+    "subjectLabel": "新思想",
     "number": 12,
     "type": "single",
     "stem": "制度自信是对一个国家、一个民族现行制度的高度认同和自豪感，是对自己制度优势及先进性的坚定信念和对国家前途命运的坚定信心。坚定中国特色社会主义制度自信，首先要（）",
@@ -193,7 +193,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-013",
-    "category": "马原·未细分",
+    "category": "唯物史观",
     "subjectLabel": "马原",
     "number": 13,
     "type": "multiple",
@@ -209,7 +209,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-014",
-    "category": "马原·未细分",
+    "category": "认识论",
     "subjectLabel": "马原",
     "number": 14,
     "type": "single",
@@ -225,8 +225,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-015",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "邓小平理论",
+    "subjectLabel": "毛中特",
     "number": 15,
     "type": "single",
     "stem": "党的十三大从我国社会主义初级阶段的基本国情出发，在科学认识我国社会主要矛盾的基础上，提出了党在社会主义初级阶段的基本路线，简明概括为“以经济建设为中心，坚持四项基本原则，坚持改革开放”。其中，以经济建设为中心是（）",
@@ -241,7 +241,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-016",
-    "category": "马原·未细分",
+    "category": "社会主义与共产主义",
     "subjectLabel": "马原",
     "number": 16,
     "type": "multiple",
@@ -257,7 +257,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-017",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 17,
     "type": "single",
@@ -273,8 +273,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-018",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "毛泽东思想的形成与活的灵魂",
+    "subjectLabel": "毛中特",
     "number": 18,
     "type": "single",
     "stem": "1937年夏，毛泽东在延安抗日军政大学讲授《实践论》《矛盾论》，从马克思主义认识论的高度，总结中国共产党的历史经验，揭露和批评党内的主观主义尤其是教条主义错误，深入论证马克思列宁主义基本原理同中国具体实际相结合的原则，科学地阐明了（）",
@@ -289,7 +289,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-019",
-    "category": "马原·未细分",
+    "category": "社会主义与共产主义",
     "subjectLabel": "马原",
     "number": 19,
     "type": "multiple",
@@ -305,8 +305,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-020",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "生态文明与绿色发展",
+    "subjectLabel": "新思想",
     "number": 20,
     "type": "multiple",
     "stem": "在全球气候变化影响日趋凸显、国际形势变乱交织、科技和产业竞争日趋复杂激烈的背景下，我国持续强化节能降碳政策力度，积极探索绿色能源与现代制造融合发展的创新模式。2026年4月11日，中共中央办公厅、国务院办公厅印发《关于更高水平更高质量做好节能降碳工作的意见》（简称《意见》）。《意见》明确提出，推进零碳园区建设，发展以绿色能源制造绿色产品的“以绿制绿”模式。做好节能降碳工作有利于（）",
@@ -321,7 +321,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-021",
-    "category": "马原·未细分",
+    "category": "垄断资本与经济全球化",
     "subjectLabel": "马原",
     "number": 21,
     "type": "single",
@@ -337,8 +337,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-022",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "国家安全、国防与祖国统一",
+    "subjectLabel": "新思想",
     "number": 22,
     "type": "single",
     "stem": "实践证明，中国特色解决民族问题的道路是完全正确的。这条道路正确把握维护国家统一和实行民族区域自治的关系，坚持统一和自治相结合、民族因素和区域因素相结合，推动中华民族成为认同度更高、凝聚力更强的命运共同体。中华民族缔造统一的多民族国家的内生动力是",
@@ -353,7 +353,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-023",
-    "category": "马原·未细分",
+    "category": "商品与货币",
     "subjectLabel": "马原",
     "number": 23,
     "type": "multiple",
@@ -369,7 +369,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-024",
-    "category": "马原·未细分",
+    "category": "认识论",
     "subjectLabel": "马原",
     "number": 24,
     "type": "single",
@@ -385,8 +385,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-025",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "邓小平理论",
+    "subjectLabel": "毛中特",
     "number": 25,
     "type": "single",
     "stem": "党的十三大从我国社会主义初级阶段的基本国情出发，在科学认识我国社会主要矛盾的基础上，提出了党在社会主义初级阶段的基本路线:“领导和团结全国各族人民，以经济建设为中心，坚持四项基本原则，坚持改革开放，自力更生，艰苦创业，为把我国建设成为富强、民主、文明的社会主义现代化国家而奋斗。”下列关于党的基本路线的表述正确的有（）①党的基本路线是国家的生命线、人民的幸福线②党的基本路线是兴国、立国、强国的重大法宝③党的基本路线是思想路线的核心④党的基本路线是实现科学发展的政治保证",
@@ -401,8 +401,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-026",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "民生保障与共同富裕",
+    "subjectLabel": "新思想",
     "number": 26,
     "type": "single",
     "stem": "发展是解决民生问题的“总钥匙”，民生是发展的“指南针”。要在发展过程中始终注重民生、保障民生、改善民生，根据经济发展和财力状况，逐步提高人民生活水平，让群众得到更多看得见、摸得着的实惠，不断厚植民生福祉。保障和改善民生的重中之重是",
@@ -417,8 +417,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-027",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "国家安全、国防与祖国统一",
+    "subjectLabel": "新思想",
     "number": 27,
     "type": "single",
     "stem": "2026年4月10日，国共两党领导人时隔10年再次会面，对两党关系、两岸关系发展具有重要意义。两岸同胞同属中华民族，包括台湾同胞在内的各族人民共同缔造了统一的多民族国家，共同书写了辉煌的中国历史。两岸同胞要守护好、建设好这个共同家园，根本在于（）",
@@ -433,7 +433,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-028",
-    "category": "马原·未细分",
+    "category": "唯物史观",
     "subjectLabel": "马原",
     "number": 28,
     "type": "multiple",
@@ -449,7 +449,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-029",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 29,
     "type": "multiple",
@@ -465,7 +465,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-030",
-    "category": "马原·未细分",
+    "category": "垄断资本与经济全球化",
     "subjectLabel": "马原",
     "number": 30,
     "type": "multiple",
@@ -481,7 +481,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-031",
-    "category": "马原·未细分",
+    "category": "唯物辩证法",
     "subjectLabel": "马原",
     "number": 31,
     "type": "multiple",
@@ -497,7 +497,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-032",
-    "category": "马原·未细分",
+    "category": "唯物史观",
     "subjectLabel": "马原",
     "number": 32,
     "type": "multiple",
@@ -513,7 +513,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-033",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 33,
     "type": "multiple",
@@ -529,7 +529,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-034",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 34,
     "type": "multiple",
@@ -545,8 +545,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-035",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "邓小平理论",
+    "subjectLabel": "毛中特",
     "number": 35,
     "type": "multiple",
     "stem": "1978年5月11日，《光明日报》发表了《实践是检验真理的唯一标准》一文，引起了全国范围内的广泛注意和讨论。关于真理标准问题的讨论",
@@ -561,7 +561,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-036",
-    "category": "马原·未细分",
+    "category": "垄断资本与经济全球化",
     "subjectLabel": "马原",
     "number": 36,
     "type": "single",
@@ -577,7 +577,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-037",
-    "category": "马原·未细分",
+    "category": "认识论",
     "subjectLabel": "马原",
     "number": 37,
     "type": "multiple",
@@ -593,7 +593,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-038",
-    "category": "马原·未细分",
+    "category": "商品与货币",
     "subjectLabel": "马原",
     "number": 38,
     "type": "multiple",
@@ -609,8 +609,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-039",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "中国式现代化与民族复兴",
+    "subjectLabel": "新思想",
     "number": 39,
     "type": "multiple",
     "stem": "革命老区是党和人民军队的根。2026年2月，中共中央办公厅、国务院办公厅印发的《关于加快革命老区振兴发展的意见》，标志着革命老区振兴从“脱贫攻坚”的托底保障、“新时代振兴”的全面铺路，迈向了“加快振兴”的加速冲刺阶段。其深远意义主要有（）",
@@ -625,8 +625,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-040",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "人生观与人生价值",
+    "subjectLabel": "思修",
     "number": 40,
     "type": "single",
     "stem": "(2021-13)人是社会的人，每一个人都存在和活动于具体的、基于特定历史的现实社会当中。个人与社会是对立统一的关系，两者相互依存、相互制约、相互促进。个人与社会的关系最根本的是",
@@ -641,8 +641,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-041",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "法治思想与法律基础",
+    "subjectLabel": "思修",
     "number": 41,
     "type": "multiple",
     "stem": "(2017-30)我国法律文化有悠久的历史和传承，据《说文解字》阐释，汉语中“法”的古体是“瀍”。“瀍，刑也，平之如水，从水;腐，所以触不直者去之，从去。”在古代，“法”主要表现为“刑”或“刑律”,“刑”既有刑戮、罚罪之意，也有规范之意;“腐”也称“獬豸”,是神话中的独角兽，它公正不阿，善断是非曲直。上述材料表明，在传统文化中人们对法律的理解和诉求是",
@@ -657,8 +657,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-042",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "改革开放与中国特色社会主义",
+    "subjectLabel": "史纲",
     "number": 42,
     "type": "multiple",
     "stem": "【2017-29】1978年12月18日到22日，党的十一届三中全会在北京召开。会议的主要任务是确定把全党工作重点转移到社会主义现代化建设上来。这次全会是新中国成立以来党的历史上具有深远意义的伟大转折。全会结束了粉碎“四人帮”后两年党和国家工作在徘徊中前进的局面，标志着中国共产党",
@@ -673,8 +673,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-043",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "思想理论与「两个结合」",
+    "subjectLabel": "新思想",
     "number": 43,
     "type": "multiple",
     "stem": "（2023-26）坚持和发展马克思主义，必须同中华优秀传统文化相结合。中华优秀传统文化源远流长、博大精深，是中华文明的智慧结晶，蕴含着天下为公、民为邦本、为政以德、革故鼎新、任人唯贤、天人合一、自强不息、厚德载物、讲信修睦、亲仁善邻等思想观念。这些思想观念",
@@ -689,8 +689,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-044",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "思想理论与「两个结合」",
+    "subjectLabel": "新思想",
     "number": 44,
     "type": "multiple",
     "stem": "（2019-22）中国特色社会主义进入新时代，我国社会主要矛盾已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾。但是，我国社会主要矛盾的变化没有改变我们对我国社会主义所处历史阶段的判断，依据是",
@@ -705,8 +705,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-045",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "改革开放与发展动力",
+    "subjectLabel": "新思想",
     "number": 45,
     "type": "multiple",
     "stem": "（2023-24）开放是人类文明进步的重要动力，是世界繁荣发展的必由之路。面对世界范围内保护主义抬头、逆全球化趋势加剧的现实，中国于2018—2022年连续举办了五届世界上首个以进口为主题的国家级国际进口博览会。前四届有120多家世界500强及行业龙头企业连续参展，累计意向成交额达2700多亿美元。2022年参加第五届中国国际进口博览会的世界500强和行业龙头企业超过280家，回头率近90%，累计意向成交735.2亿美元。中国国际进口博览会的成功举办充分表明，它已成为",
@@ -721,8 +721,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-046",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "高质量发展与经济建设",
+    "subjectLabel": "新思想",
     "number": 46,
     "type": "multiple",
     "stem": "（2022-22）发展数字经济是把握新一轮科技革命和产业变革新机遇的战略选择。据2021年8月2日中国信息通信研究院发布的《全球数字经济白皮书》统计显示，2020年我国数字经济规模近5.4万亿美元，居世界第二位;同比增长9.6%，增速位于全球第一。我国数字经济健康发展有利于",
@@ -737,7 +737,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-047",
-    "category": "马原·未细分",
+    "category": "马克思主义基本理论",
     "subjectLabel": "马原",
     "number": 47,
     "type": "single",
@@ -753,7 +753,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-048",
-    "category": "马原·未细分",
+    "category": "社会主义与共产主义",
     "subjectLabel": "马原",
     "number": 48,
     "type": "single",
@@ -769,7 +769,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-049",
-    "category": "马原·未细分",
+    "category": "唯物论",
     "subjectLabel": "马原",
     "number": 49,
     "type": "multiple",
@@ -785,7 +785,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-050",
-    "category": "马原·未细分",
+    "category": "唯物论",
     "subjectLabel": "马原",
     "number": 50,
     "type": "multiple",
@@ -801,7 +801,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-051",
-    "category": "马原·未细分",
+    "category": "认识论",
     "subjectLabel": "马原",
     "number": 51,
     "type": "multiple",
@@ -817,7 +817,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-052",
-    "category": "马原·未细分",
+    "category": "认识论",
     "subjectLabel": "马原",
     "number": 52,
     "type": "multiple",
@@ -833,7 +833,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-053",
-    "category": "马原·未细分",
+    "category": "认识论",
     "subjectLabel": "马原",
     "number": 53,
     "type": "multiple",
@@ -849,7 +849,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-054",
-    "category": "马原·未细分",
+    "category": "认识论",
     "subjectLabel": "马原",
     "number": 54,
     "type": "single",
@@ -865,7 +865,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-055",
-    "category": "马原·未细分",
+    "category": "唯物史观",
     "subjectLabel": "马原",
     "number": 55,
     "type": "single",
@@ -881,7 +881,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-056",
-    "category": "马原·未细分",
+    "category": "唯物史观",
     "subjectLabel": "马原",
     "number": 56,
     "type": "multiple",
@@ -897,7 +897,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-057",
-    "category": "马原·未细分",
+    "category": "唯物史观",
     "subjectLabel": "马原",
     "number": 57,
     "type": "multiple",
@@ -913,7 +913,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-058",
-    "category": "马原·未细分",
+    "category": "唯物史观",
     "subjectLabel": "马原",
     "number": 58,
     "type": "multiple",
@@ -929,7 +929,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-059",
-    "category": "马原·未细分",
+    "category": "商品与货币",
     "subjectLabel": "马原",
     "number": 59,
     "type": "multiple",
@@ -945,7 +945,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-060",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 60,
     "type": "multiple",
@@ -961,7 +961,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-061",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 61,
     "type": "multiple",
@@ -977,7 +977,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-062",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 62,
     "type": "multiple",
@@ -993,7 +993,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-063",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 63,
     "type": "multiple",
@@ -1009,7 +1009,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-064",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 64,
     "type": "multiple",
@@ -1025,7 +1025,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-065",
-    "category": "马原·未细分",
+    "category": "商品与货币",
     "subjectLabel": "马原",
     "number": 65,
     "type": "single",
@@ -1041,7 +1041,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-066",
-    "category": "马原·未细分",
+    "category": "商品与货币",
     "subjectLabel": "马原",
     "number": 66,
     "type": "single",
@@ -1057,7 +1057,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-067",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 67,
     "type": "single",
@@ -1073,7 +1073,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-068",
-    "category": "马原·未细分",
+    "category": "垄断资本与经济全球化",
     "subjectLabel": "马原",
     "number": 68,
     "type": "single",
@@ -1089,7 +1089,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-069",
-    "category": "马原·未细分",
+    "category": "垄断资本与经济全球化",
     "subjectLabel": "马原",
     "number": 69,
     "type": "multiple",
@@ -1105,7 +1105,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-070",
-    "category": "马原·未细分",
+    "category": "垄断资本与经济全球化",
     "subjectLabel": "马原",
     "number": 70,
     "type": "multiple",
@@ -1121,7 +1121,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-071",
-    "category": "马原·未细分",
+    "category": "社会主义与共产主义",
     "subjectLabel": "马原",
     "number": 71,
     "type": "multiple",
@@ -1137,7 +1137,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-072",
-    "category": "马原·未细分",
+    "category": "社会主义与共产主义",
     "subjectLabel": "马原",
     "number": 72,
     "type": "multiple",
@@ -1153,7 +1153,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-073",
-    "category": "马原·未细分",
+    "category": "社会主义与共产主义",
     "subjectLabel": "马原",
     "number": 73,
     "type": "multiple",
@@ -1169,7 +1169,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-074",
-    "category": "马原·未细分",
+    "category": "社会主义与共产主义",
     "subjectLabel": "马原",
     "number": 74,
     "type": "single",
@@ -1185,7 +1185,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-075",
-    "category": "马原·未细分",
+    "category": "社会主义与共产主义",
     "subjectLabel": "马原",
     "number": 75,
     "type": "single",
@@ -1201,7 +1201,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-076",
-    "category": "马原·未细分",
+    "category": "唯物史观",
     "subjectLabel": "马原",
     "number": 76,
     "type": "single",
@@ -1217,7 +1217,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-077",
-    "category": "马原·未细分",
+    "category": "认识论",
     "subjectLabel": "马原",
     "number": 77,
     "type": "multiple",
@@ -1233,7 +1233,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-078",
-    "category": "马原·未细分",
+    "category": "唯物史观",
     "subjectLabel": "马原",
     "number": 78,
     "type": "multiple",
@@ -1249,7 +1249,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-079",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 79,
     "type": "multiple",
@@ -1265,7 +1265,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-080",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 80,
     "type": "single",
@@ -1281,8 +1281,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-081",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "毛泽东思想的形成与活的灵魂",
+    "subjectLabel": "毛中特",
     "number": 81,
     "type": "single",
     "stem": "毛泽东在延安整风期间从思想路线的角度，不仅系统阐述了坚持实事求是的重要性，而且对实事求是的科学含义作了马克思主义的界定。他指出：“实事’就是客观存在着的一切事物，‘是’就是客观事物的内部联系，即规律性，‘求’就是我们去研究。我们要从国内外、省内外、县内外、区内外的实际情况出发，从其中引出其固有的而不是臆造的规律性，即找出周围事变的内部联系，作为我们行动的向导。”毛泽东还把实事求是形象地比喻为“有的放矢”，强调我们要坚持用马克思主义之“矢”去射中国革命之“的”。毛泽东对实事求是的科学含义作了马克思主义的界定，是为了()",
@@ -1297,7 +1297,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-082",
-    "category": "马原·未细分",
+    "category": "唯物史观",
     "subjectLabel": "马原",
     "number": 82,
     "type": "multiple",
@@ -1313,7 +1313,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-083",
-    "category": "马原·未细分",
+    "category": "垄断资本与经济全球化",
     "subjectLabel": "马原",
     "number": 83,
     "type": "multiple",
@@ -1329,7 +1329,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-084",
-    "category": "马原·未细分",
+    "category": "唯物论",
     "subjectLabel": "马原",
     "number": 84,
     "type": "multiple",
@@ -1345,8 +1345,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-085",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "社会主义建设道路初步探索",
+    "subjectLabel": "毛中特",
     "number": 85,
     "type": "multiple",
     "stem": "以毛泽东同志为主要代表的中国共产党人，在探索社会主义建设道路的过程中，提出了调动一切积极因素为社会主义事业服务、正确认识和处理社会主义社会矛盾的思想、走中国工业化道路的思想，同时还对社会主义发展阶段、“四个现代化”战略目标，以及科学教育文化工作、国防建设、祖国统一和外交工作等提出了重要思想理论观点。党在探索社会主义建设道路过程中取得的重要理论成果()",
@@ -1361,8 +1361,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-086",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "高质量发展与经济建设",
+    "subjectLabel": "新思想",
     "number": 86,
     "type": "multiple",
     "stem": "党的十八大以来，党中央高度重视基础研究，通过优化科研布局、加大投入保障、创新体制机制等，推动我国基础研究水平显著提升。同时要看到，与世界科技强国相比，我们的基础研究仍然存在差距，要求我们增强危机感和紧迫感，以更大力度、更实举措加强基础研究。党中央高度重视基础研究，这是因为基础研究是()",
@@ -1377,7 +1377,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-087",
-    "category": "马原·未细分",
+    "category": "认识论",
     "subjectLabel": "马原",
     "number": 87,
     "type": "single",
@@ -1393,8 +1393,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-088",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "民主政治与全面依法治国",
+    "subjectLabel": "新思想",
     "number": 88,
     "type": "single",
     "stem": "党的十八大以来，党中央坚持全面从严治党与全面依法治国同向发力：先后修订《中国共产党纪律处分条例》等一批党内法规，把纪律和规矩挺在前面；同时通过法定程序把党的主张转化为国家法律，纪检监察机关实现执纪执法贯通、纪法衔接，管党治党与治国理政相互支撑。上述实践集中体现了建设法治中国，必须坚持()",
@@ -1409,7 +1409,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-089",
-    "category": "马原·未细分",
+    "category": "唯物史观",
     "subjectLabel": "马原",
     "number": 89,
     "type": "multiple",
@@ -1425,8 +1425,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-090",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "高质量发展与经济建设",
+    "subjectLabel": "新思想",
     "number": 90,
     "type": "single",
     "stem": "2026年4月7日至8日，新时代首次聚焦服务业的全国性大会在北京召开。会上强调，更高的附加值日益向研发设计、品牌营销、售后服务等环节集中，服务环节已成为制造环节迈向中高端的黏合剂和加速器。数据显示，我国这方面的服务业增加值已由2020年的27.57万亿元增至2025年的42.18万亿元，但这类服务仍以劳动密集型为主，知识密集型业态占比较低，对制造环节的带动作用尚显不足。中国制造的价值攀升必然要求服务供给同步升级。这表明，推进生产性服务业向专业化和价值链高端延伸，从根本上是为了()",
@@ -1441,8 +1441,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-091",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "法治思想与法律基础",
+    "subjectLabel": "思修",
     "number": 91,
     "type": "multiple",
     "stem": "在领导制定五四宪法时，毛泽东同志曾把宪法比喻为“轨道”，指出：“用宪法这样一个根本大法的形式，把人民民主和社会主义原则固定下来，使全国人民有一条清楚的轨道，使全国人民感到有一条清楚的明确的和正确的道路可走”。我国宪法()",
@@ -1457,7 +1457,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-092",
-    "category": "马原·未细分",
+    "category": "认识论",
     "subjectLabel": "马原",
     "number": 92,
     "type": "single",
@@ -1473,7 +1473,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-093",
-    "category": "马原·未细分",
+    "category": "唯物辩证法",
     "subjectLabel": "马原",
     "number": 93,
     "type": "multiple",
@@ -1489,8 +1489,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-094",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "改革开放与发展动力",
+    "subjectLabel": "新思想",
     "number": 94,
     "type": "multiple",
     "stem": "2026年9月16日，平陆运河通航仪式在广西钦州举行，该运河起于南宁，向南注入北部湾，建设历时4年，与铁路、海运衔接形成江铁海多式联运体系，是西部陆海新通道的骨干工程，为西南地区融入国内国际双循环提供支撑。运河通航后，中国西南地区与东盟国家的资金、技术、人才、劳动力等要素进一步汇聚，将催生新的跨境投资和产业合作项目。平陆运河建成通航对推动西部地区扩大开放具有重要意义，主要体现在()",
@@ -1505,7 +1505,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-095",
-    "category": "马原·未细分",
+    "category": "资本主义经济制度",
     "subjectLabel": "马原",
     "number": 95,
     "type": "single",
@@ -1521,7 +1521,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-096",
-    "category": "马原·未细分",
+    "category": "社会主义与共产主义",
     "subjectLabel": "马原",
     "number": 96,
     "type": "single",
@@ -1537,7 +1537,7 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-097",
-    "category": "马原·未细分",
+    "category": "唯物史观",
     "subjectLabel": "马原",
     "number": 97,
     "type": "multiple",
@@ -1553,8 +1553,8 @@ window.QUESTION_BANK = [
   },
   {
     "id": "uploaded-wrong-my-098",
-    "category": "马原·未细分",
-    "subjectLabel": "马原",
+    "category": "国家安全、国防与祖国统一",
+    "subjectLabel": "新思想",
     "number": 98,
     "type": "multiple",
     "stem": "一部中国史，就是一部各民族交融汇聚成多元一体中华民族的历史，就是各民族共同缔造、发展、巩固统一的伟大祖国的历史。回望五千多年的中华文明史，“中华民族共同体的形成和发展是人心所向、大势所趋、历史必然。”中华民族共同体意识是()",
@@ -14815,4 +14815,4 @@ window.QUESTION_BANK = [
     "answer": "C",
     "analysis": "选C。依法治国关键。全面依法治国的关键在于党领导立法、保证执法、支持司法、带头守法，材料\"在法治轨道上建设现代化国家\"正扣党领导法治这一路径。\n钩子：全面依法治国关键＝党领导立法、保证执法、支持司法、带头守法；法治体系五体系是组成，德法结合是要求，普法是基础工作。\nA错在{{加快形成严密的法治监督体系}}：张冠李戴。严密法治监督体系是中国特色社会主义法治体系五体系之一，是组成部分，不是全面依法治国的关键。\nB错在{{坚持依法治国与以德治国相结合}}：张冠李戴。依法治国与以德治国相结合是走中国特色社会主义法治道路的一条要求，不是关键所在。\nD错在{{深入开展法治宣传教育}}：张冠李戴。法治宣传教育是普法工作，是基础性工作，不是关键所在。"
   }
-];
+]
