@@ -326,9 +326,22 @@
     });
   }
 
+  function isOpenQuestion(q) {
+    return !!q && (q.type === "open" || q.type === "essay" || q.type === "short");
+  }
+
+  function typeBadge(q) {
+    if (q.kind === "简答") return "简答题";
+    if (q.kind === "论述") return "论述题";
+    if (q.kind === "辨析") return "辨析题";
+    if (q.kind === "单选") return "单选题";
+    if (isOpenQuestion(q)) return "主观题";
+    return q.type === "multiple" ? "多选题" : "单选题";
+  }
+
   function matchesScopeBase(q, needle) {
     if (!matchesCategory(q)) return false;
-    if (needle && !`${q.stem} ${Object.values(q.options).join(" ")}`.toLowerCase().includes(needle)) return false;
+    if (needle && !`${q.stem} ${Object.values(q.options || {}).join(" ")} ${q.analysis || ""}`.toLowerCase().includes(needle)) return false;
     return true;
   }
 
@@ -341,6 +354,7 @@
   }
 
   function optionLettersOf(q) {
+    if (isOpenQuestion(q)) return [];
     const opts = q && q.options ? q.options : {};
     const present = letters.filter(letter => opts[letter] != null && String(opts[letter]).trim() !== "");
     return present.length ? present : letters.slice();
@@ -1049,13 +1063,15 @@
       return;
     }
     const q = questions[currentIndex];
+    const openQ = isOpenQuestion(q);
     const optionOrder = ensureOptionOrder(q);
     const selected = selectedDisplayLetters(q, optionOrder);
-    const answerLetters = String(q.answer || "").split("").sort();
+    const answerLetters = String(q.answer || "").split("").filter(Boolean).sort();
     const displayAnswerLetters = answerLetters
       .map(original => displayLetterForOriginal(optionOrder, original))
       .sort();
     const submitted = state.submitted.has(q.id);
+    const openRevealed = openQ && (submitted || state.choices[q.id] === "看" || state.choices[q.id] === "对" || state.choices[q.id] === "错");
     const correct = state.correct.has(q.id);
     const coverPhase = getCoverPhase(needle);
     const roundRec = isRoundCover() ? state.roundsByScope[scopeKey()] : null;
@@ -1080,7 +1096,7 @@
       }
       return q.category;
     })();
-    const optionsHtml = optionOrder.map((originalLetter, index) => {
+    const optionsHtml = openQ ? "" : optionOrder.map((originalLetter, index) => {
       const displayLetter = letters[index] || originalLetter;
       let classes = "option";
       const isSelected = selected.includes(displayLetter);
@@ -1089,14 +1105,54 @@
       if (submitted && isSelected && !answerLetters.includes(originalLetter)) classes += " incorrect";
       const why = submitted && !answerLetters.includes(originalLetter) ? optionWhy(q.analysis, originalLetter, optionOrder) : "";
       return `<button class="${classes}" type="button" data-choice="${displayLetter}" ${submitted ? "disabled" : ""}>
-        <span class="option-key">${displayLetter}</span><span class="option-main"><span class="option-text">${escapeHtml(q.options[originalLetter] || "")}</span>${why ? `<span class="option-why">${escapeHtml(why)}</span>` : ""}</span></button>`;
+        <span class="option-key">${displayLetter}</span><span class="option-main"><span class="option-text">${escapeHtml((q.options || {})[originalLetter] || "")}</span>${why ? `<span class="option-why">${escapeHtml(why)}</span>` : ""}</span></button>`;
     }).join("");
-    const answerBox = submitted ? `<div class="answer-box">
-      <p class="answer-result ${correct ? "good" : "bad"}">${correct ? "回答正确" : `正确答案：${displayAnswerLetters.join("、")}`} · ${correct ? "记得很好，继续保持。" : "看看解析，下一次就能答对。"}</p>
+    const answerResult = openQ
+      ? (submitted
+        ? `<p class="answer-result ${correct ? "good" : "bad"}">${correct ? "自评：答对了" : "自评：还不会"} · ${correct ? "骨架对得上，继续保持。" : "再背一遍钩子，下次复述出来。"}</p>`
+        : (openRevealed ? `<p class="answer-result good">参考骨架已展开 · 对照钩子自己复述，再点「答对了」或「还不会」。</p>` : ""))
+      : (submitted
+        ? `<p class="answer-result ${correct ? "good" : "bad"}">${correct ? "回答正确" : `正确答案：${displayAnswerLetters.join("、")}`} · ${correct ? "记得很好，继续保持。" : "看看解析，下一次就能答对。"}</p>`
+        : "");
+    const answerBox = (submitted || openRevealed) ? `<div class="answer-box">
+      ${answerResult}
       <p class="answer-text">${renderAnalysis(q.analysis || "这道题暂无解析。", optionOrder)}</p>
     </div>` : "";
+    const metaHint = inRound && keepRoundPool
+      ? `本轮第 ${currentIndex + 1}/${questions.length} 题 · 题号 ${q.number}`
+      : `第 ${q.number} 题`;
+    const modeHint = inRound
+      ? (keepRoundPool
+        ? (isOrderRound()
+          ? `第 ${roundRec.round} 轮 · 固定题池按题号顺序${autoRemoveCorrectStreak ? ` · 连续对${autoRemoveCorrectStreak}次剔除` : ""}`
+          : `第 ${roundRec.round} 轮 · 固定题池随机过一遍${autoRemoveCorrectStreak ? ` · 连续对${autoRemoveCorrectStreak}次剔除` : ""}`)
+        : (isOrderRound()
+          ? (roundRec.round <= 1 ? "第 1 轮 · 按题号顺序每题做一次" : `第 ${roundRec.round} 轮 · 上一轮错题，按题号顺序`)
+          : (roundRec.round <= 1 ? "第 1 轮 · 打乱后每题做一次" : `第 ${roundRec.round} 轮 · 上一轮错题，重新打乱`)))
+      : inReview
+      ? `复习轮 · 随机抽取${reviewMisses ? ` · 本题已错 ${reviewMisses} 次` : ""}`
+      : openQ
+      ? (openRevealed && !submitted ? "骨架已展开 · 自评后计入连续答对" : "先自己想骨架，再点看解析")
+      : q.type === "multiple"
+      ? "请选择所有正确选项"
+      : "请选择一个最合适的答案";
+    let rightControls = "";
+    if (canOfferKeepThisTime(q)) {
+      rightControls += `<button id="keep-btn" class="btn btn-ghost" type="button">${state.keepThisTime.has(q.id) ? "取消留下" : "这次不剔除"}</button>`;
+    }
+    if (openQ && !submitted) {
+      if (!openRevealed) {
+        rightControls += `<button id="reveal-open-btn" class="btn btn-primary" type="button">看解析</button>`;
+      } else {
+        rightControls += `<button id="open-miss-btn" class="btn btn-open-miss" type="button">还不会</button>`;
+        rightControls += `<button id="open-ok-btn" class="btn btn-primary" type="button">答对了</button>`;
+      }
+    } else if (!openQ) {
+      rightControls += `<button id="submit-btn" class="btn btn-primary" type="button" ${submitted || !selected ? "disabled" : ""}>确认答案</button>`;
+    }
+    rightControls += `<button id="next-btn" class="btn ${submitted ? "btn-primary" : ""}" type="button" ${nextDisabled ? "disabled" : ""}>${inRound ? "下一题 →" : inReview ? "随机下一题 →" : "下一题 →"}</button>`;
     host.innerHTML = `<div class="question-topline">
-        <div class="badges"><span class="category-badge">${escapeHtml(label)}</span>${q.subjectLabel ? `<span class="paper-badge subject-badge">${escapeHtml(q.subjectLabel)}</span>` : ""}<span class="paper-badge">${q.type === "multiple" ? "多选题" : "单选题"}</span></div>
+        <div class="badges"><span class="category-badge">${escapeHtml(label)}</span>${q.subjectLabel ? `<span class="paper-badge subject-badge">${escapeHtml(q.subjectLabel)}</span>` : ""}<span class="paper-badge">${escapeHtml(typeBadge(q))}</span></div>
         <div class="question-count">${inRound
           ? `<strong>第 ${roundRec.round} 轮</strong> · 已答 ${roundRec.answered.length} / ${roundRec.set.length}`
           : inReview
@@ -1105,21 +1161,9 @@
       </div>
       <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
       <div class="question-content">
-        <p class="question-meta">${inRound && keepRoundPool
-          ? `本轮第 ${currentIndex + 1}/${questions.length} 题 · 题号 ${q.number}`
-          : `第 ${q.number} 题`} <span>·</span> ${inRound
-          ? (keepRoundPool
-            ? (isOrderRound()
-              ? `第 ${roundRec.round} 轮 · 固定题池按题号顺序${autoRemoveCorrectStreak ? ` · 连续对${autoRemoveCorrectStreak}次剔除` : ""}`
-              : `第 ${roundRec.round} 轮 · 固定题池随机过一遍${autoRemoveCorrectStreak ? ` · 连续对${autoRemoveCorrectStreak}次剔除` : ""}`)
-            : (isOrderRound()
-              ? (roundRec.round <= 1 ? "第 1 轮 · 按题号顺序每题做一次" : `第 ${roundRec.round} 轮 · 上一轮错题，按题号顺序`)
-              : (roundRec.round <= 1 ? "第 1 轮 · 打乱后每题做一次" : `第 ${roundRec.round} 轮 · 上一轮错题，重新打乱`)))
-          : inReview
-          ? `复习轮 · 随机抽取${reviewMisses ? ` · 本题已错 ${reviewMisses} 次` : ""}`
-          : q.type === "multiple" ? "请选择所有正确选项" : "请选择一个最合适的答案"}</p>
-        <h2 class="question-stem">${escapeHtml(q.stem)}</h2>
-        <div class="options">${optionsHtml}</div>
+        <p class="question-meta">${metaHint} <span>·</span> ${modeHint}</p>
+        <h2 class="question-stem">${escapeHtml(q.stem).replace(/\n/g, "<br>")}</h2>
+        ${optionsHtml ? `<div class="options">${optionsHtml}</div>` : (openQ && !openRevealed ? `<p class="open-hint">主观题不设选项：先在脑子里过一遍骨架，再点「看解析」对照，然后自评「答对了」或「还不会」。</p>` : "")}
       </div>
       <div class="controls">
         <div class="control-left">
@@ -1129,11 +1173,7 @@
             : `<button id="save-btn" class="btn btn-save ${state.wrong.has(q.id) ? "saved" : ""}" type="button">${state.wrong.has(q.id) ? "◇ 已在错题本" : "◇ 加入错题本"}</button>`}
         </div>
         <div class="control-right">
-          ${canOfferKeepThisTime(q)
-            ? `<button id="keep-btn" class="btn btn-ghost" type="button">${state.keepThisTime.has(q.id) ? "取消留下" : "这次不剔除"}</button>`
-            : ""}
-          <button id="submit-btn" class="btn btn-primary" type="button" ${submitted || !selected ? "disabled" : ""}>确认答案</button>
-          <button id="next-btn" class="btn ${submitted ? "btn-primary" : ""}" type="button" ${nextDisabled ? "disabled" : ""}>${inRound ? "下一题 →" : inReview ? "随机下一题 →" : "下一题 →"}</button>
+          ${rightControls}
         </div>
       </div>${answerBox}`;
     host.querySelectorAll("[data-choice]").forEach(button => button.addEventListener("click", () => {
@@ -1155,6 +1195,9 @@
     if (keepRoundPool) $("master-btn")?.addEventListener("click", markMasteredAndRemove);
     else $("save-btn")?.addEventListener("click", toggleWrong);
     $("keep-btn")?.addEventListener("click", toggleKeepThisTime);
+    $("reveal-open-btn")?.addEventListener("click", revealOpenSkeleton);
+    $("open-ok-btn")?.addEventListener("click", () => gradeOpenAnswer(true));
+    $("open-miss-btn")?.addEventListener("click", () => gradeOpenAnswer(false));
     const submitButton = $("submit-btn");
     if (submitButton) submitButton.addEventListener("click", submitAnswer);
   }
@@ -1209,10 +1252,33 @@
     queueAutoUpload();
   }
 
+  function revealOpenSkeleton() {
+    const q = questions[currentIndex];
+    if (!q || !isOpenQuestion(q) || state.submitted.has(q.id)) return;
+    state.choices[q.id] = "看";
+    saveState();
+    queueAutoUpload();
+    render();
+  }
+
+  function gradeOpenAnswer(isCorrect) {
+    const q = questions[currentIndex];
+    if (!q || !isOpenQuestion(q) || state.submitted.has(q.id)) return;
+    state.choices[q.id] = isCorrect ? "对" : "错";
+    submitAnswer();
+  }
+
   function submitAnswer() {
     const q = questions[currentIndex];
-    if (!q || !state.choices[q.id]) return;
-    const isCorrect = String(state.choices[q.id]).split("").sort().join("") === String(q.answer).split("").sort().join("");
+    if (!q) return;
+    const openQ = isOpenQuestion(q);
+    if (!openQ && !state.choices[q.id]) return;
+    if (openQ) {
+      if (state.choices[q.id] !== "对" && state.choices[q.id] !== "错") return;
+    }
+    const isCorrect = openQ
+      ? state.choices[q.id] === "对"
+      : String(state.choices[q.id]).split("").sort().join("") === String(q.answer || "").split("").filter(Boolean).sort().join("");
     if (isRoundCover()) {
       const key = scopeKey();
       const rec = state.roundsByScope[key];
