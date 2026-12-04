@@ -2,15 +2,11 @@
   // 兼容误写成 push([..]) 的批次脚本：把嵌套数组摊平，避免 166 题变成 2 个无效元素
   const bank = (window.QUESTION_BANK || []).flatMap(q => (Array.isArray(q) ? q : [q])).filter(q => q && typeof q === "object" && q.id);
   const bankIndex = new Map(bank.map((q, i) => [q.id, i]));
-  const QUESTION_BANK_REVISION = "politics-docx-batches-20261128-batch3";
-  const importedDocSourceDocs = new Set([
-    "政治错题解析（通俗版）",
-    "考研政治错题解析（通俗区分版·第二批75题）",
-    "考研政治错题解析（第三批65题）",
-  ]);
-  const importedDocIds = new Set(bank.filter(q => (
-    importedDocSourceDocs.has(q.sourceDocument)
-    || /^politics-docx-batch[123]-/.test(String(q.id || ""))
+  const QUESTION_BANK_REVISION = "politics-docx-batches-20261204-batch4";
+  // 仅本 revision 新吸收的题：升级 revision 时只解除/并入这些 id，保留旧批次已剔除进度
+  const newAbsorbDocIds = new Set(bank.filter(q => (
+    q.sourceDocument === "考研政治错题解析（第四批41题）"
+    || /^politics-docx-batch4-/.test(String(q.id || ""))
   )).map(q => q.id));
   if (!window.StudyListQueue) {
     const showBootError = () => {
@@ -574,7 +570,7 @@
   }
 
   function migrateDocQuestionsIntoActiveRound() {
-    if (!importedDocIds.size) {
+    if (!newAbsorbDocIds.size) {
       if (state.questionBankRevision !== QUESTION_BANK_REVISION) {
         state.questionBankRevision = QUESTION_BANK_REVISION;
         return true;
@@ -584,7 +580,8 @@
     let changed = false;
     const firstAbsorb = state.questionBankRevision !== QUESTION_BANK_REVISION;
     if (firstAbsorb) {
-      importedDocIds.forEach(id => {
+      // 只解除本批新题的剔除标记，不碰旧批次已掌握/已剔除进度
+      newAbsorbDocIds.forEach(id => {
         if (state.removed.has(id)) {
           state.removed.delete(id);
           changed = true;
@@ -595,7 +592,7 @@
     for (const [key, raw] of Object.entries(state.roundsByScope || {})) {
       const rec = Q.normalizeRoundRecord(raw);
       if (!rec || rec.done) continue;
-      const additions = [...importedDocIds].filter(id => {
+      const additions = [...newAbsorbDocIds].filter(id => {
         if (state.removed.has(id)) return false;
         const q = byId.get(id);
         return q && questionMatchesScopeKey(q, key) && !(rec.set || []).includes(id);
@@ -1732,14 +1729,14 @@
       // 仅当云端已带 revision 时才采纳其 revision；缺省时留给 migrate 写入，避免旧拉取把本地 revision 抹掉
       if (remoteHasQuestionBankRevision) state.questionBankRevision = QUESTION_BANK_REVISION;
       if (Array.isArray(data.removed)) {
-        // 云端尚未吸收批次 revision 时，绝不能把批次 id 写进 removed（否则会再次踢出锁定池）
+        // 云端尚未吸收本批 revision 时，只挡本批新题进 removed；旧批次剔除进度照常保留
         const remoteRemoved = remoteHasQuestionBankRevision
           ? data.removed
-          : data.removed.filter(id => !importedDocIds.has(id));
+          : data.removed.filter(id => !newAbsorbDocIds.has(id));
         if (!automatic) state.removed = new Set(remoteRemoved);
         else {
           remoteRemoved.forEach(id => state.removed.add(id));
-          if (!remoteHasQuestionBankRevision) importedDocIds.forEach(id => state.removed.delete(id));
+          if (!remoteHasQuestionBankRevision) newAbsorbDocIds.forEach(id => state.removed.delete(id));
         }
       }
       if (data.wrongCounts && typeof data.wrongCounts === "object") {
