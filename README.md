@@ -19,6 +19,11 @@
 
 主页带 `#phrase` 时可查看作文短语对照列表（① 图表 · ② 图画 · ③ 轻养生 · ④ 人生哲理 · 万能句型，共 73 条）。
 
+## 一大作文主题词
+
+- **看中文回忆英文** → [`ky-theme-words.html`](ky-theme-words.html)（1115 条，12 大类 / 44 小主题，可筛选）
+- 数据由 `scripts/parse-ky-theme-words.py` 从 docx 解析生成 `ky-theme-words-data.js`
+
 ## 两种模式
 
 - **卡片背词（默认）**：按上面的 2462 条短语循环。
