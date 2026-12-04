@@ -2,15 +2,16 @@
   // 兼容误写成 push([..]) 的批次脚本：把嵌套数组摊平，避免 166 题变成 2 个无效元素
   const bank = (window.QUESTION_BANK || []).flatMap(q => (Array.isArray(q) ? q : [q])).filter(q => q && typeof q === "object" && q.id);
   const bankIndex = new Map(bank.map((q, i) => [q.id, i]));
-  const QUESTION_BANK_REVISION = "politics-docx-batches-20261128-batch3";
+  const QUESTION_BANK_REVISION = "politics-docx-batches-20261204-batch4";
   const importedDocSourceDocs = new Set([
     "政治错题解析（通俗版）",
     "考研政治错题解析（通俗区分版·第二批75题）",
     "考研政治错题解析（第三批65题）",
+    "考研政治错题解析（第四批41题）",
   ]);
   const importedDocIds = new Set(bank.filter(q => (
     importedDocSourceDocs.has(q.sourceDocument)
-    || /^politics-docx-batch[123]-/.test(String(q.id || ""))
+    || /^politics-docx-batch[1234]-/.test(String(q.id || ""))
   )).map(q => q.id));
   if (!window.StudyListQueue) {
     const showBootError = () => {

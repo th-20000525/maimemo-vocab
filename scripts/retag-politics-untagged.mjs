@@ -11,6 +11,7 @@ const FILES = [
   "311/politics/wrong/questions-docx-batch-1.js",
   "311/politics/wrong/questions-docx-batch-2.js",
   "311/politics/wrong/questions-docx-batch-3.js",
+  "311/politics/wrong/questions-docx-batch-4.js",
 ];
 
 const LEAVES = new Set([
