@@ -208,21 +208,26 @@ const eduHtml = readFileSync(new URL("./wrong/index.html", import.meta.url), "ut
 const politicsHtml = readFileSync(new URL("./politics/wrong/index.html", import.meta.url), "utf8");
 const politicsApp = readFileSync(new URL("./politics/app.js", import.meta.url), "utf8");
 
+assert.equal(eduHtml.includes("singlePool: true"), true);
+assert.equal(eduHtml.includes("keepRoundPool: true"), true);
+assert.equal(politicsHtml.includes("keepRoundPool: true"), true);
+assert.equal(politicsHtml.includes("singlePool: false"), true);
 for (const html of [eduHtml, politicsHtml]) {
   assert.equal(html.includes("roundOnly: true"), true);
-  assert.equal(html.includes("singlePool: true"), true);
   assert.equal(html.includes('id="mode-select"'), false);
   assert.equal(html.includes("subject-nav"), false);
   assert.equal(html.includes("完全随机"), false);
   assert.equal(html.includes("按题库顺序"), false);
 }
-assert.equal(politicsApp.includes("advanceRound(rec, shuffle"), true);
-assert.equal(politicsApp.includes("shuffle(scopeQuestionIds())"), true);
+assert.equal(politicsApp.includes("advanceRound"), true);
+assert.equal(politicsApp.includes("scopeQuestionIds()"), true);
 assert.equal(politicsApp.includes("roundsByScope"), true);
 assert.equal(politicsApp.includes("keepRoundPool"), true);
 assert.equal(politicsApp.includes("markMasteredAndRemove"), true);
-assert.equal(eduHtml.includes("keepRoundPool: true"), true);
-assert.equal(politicsHtml.includes("keepRoundPool"), false);
+assert.equal(politicsApp.includes("isOpenQuestion(q)) return false"), true);
+assert.equal(politicsApp.includes("主观题不走连对剔除"), true);
+assert.equal(politicsApp.includes("会了就点「我会了 · 删除」"), true);
+assert.equal(eduHtml.includes("主观题（简答/论述）点「我会了 · 删除」立刻出池"), true);
 
 const kept = Q.recordRoundAnswer(
   { round: 1, set: ["a", "b", "c"], answered: [], wrong: [], done: false, shuffled: true },

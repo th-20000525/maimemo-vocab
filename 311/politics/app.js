@@ -255,11 +255,23 @@
 
   const Q = window.StudyListQueue;
   state.roundsByScope = Q.sanitizeRounds(state.roundsByScope);
+
+  function isOpenQuestion(q) {
+    return !!q && (q.type === "open" || q.type === "essay" || q.type === "short");
+  }
+
   // 连续答对计数：当前仍标记为「答对」且未剔除的题，至少记 1 次（下一轮再对才满 2 次剔除）。
   // 功能上线前答对、或云端旧进度缺 streak 的题也一并回填，避免实际要连对 3 次才剔除。
+  // 主观题不走连对剔除，回填时跳过；旧进度里残留的主观题 streak 一并清掉。
   if (autoRemoveCorrectStreak > 0) {
     if (!state.correctStreak || typeof state.correctStreak !== "object") state.correctStreak = {};
+    for (const id of Object.keys(state.correctStreak)) {
+      const q = bankIndex.has(id) ? bank[bankIndex.get(id)] : null;
+      if (isOpenQuestion(q)) delete state.correctStreak[id];
+    }
     for (const id of state.correct) {
+      const q = bankIndex.has(id) ? bank[bankIndex.get(id)] : null;
+      if (isOpenQuestion(q)) continue;
       if (!state.removed.has(id) && !(Number(state.correctStreak[id]) > 0)) {
         state.correctStreak[id] = 1;
       }
@@ -286,6 +298,7 @@
       keepRoundPool
       && autoRemoveCorrectStreak > 0
       && q
+      && !isOpenQuestion(q)
       && state.submitted.has(q.id)
       && state.correct.has(q.id)
       && !state.removed.has(q.id)
@@ -324,10 +337,6 @@
       wrongCount: wrongCountInScope(needle),
       savedPhase: state.coverPhase,
     });
-  }
-
-  function isOpenQuestion(q) {
-    return !!q && (q.type === "open" || q.type === "essay" || q.type === "short");
   }
 
   function typeBadge(q) {
@@ -1109,8 +1118,8 @@
     }).join("");
     const answerResult = openQ
       ? (submitted
-        ? `<p class="answer-result ${correct ? "good" : "bad"}">${correct ? "自评：答对了" : "自评：还不会"} · ${correct ? "骨架对得上，继续保持。" : "再背一遍钩子，下次复述出来。"}</p>`
-        : (openRevealed ? `<p class="answer-result good">参考骨架已展开 · 对照钩子自己复述，再点「答对了」或「还不会」。</p>` : ""))
+        ? `<p class="answer-result ${correct ? "good" : "bad"}">${correct ? "自评：答对了" : "自评：还不会"} · ${correct ? "会了就点「我会了 · 删除」立刻出池。" : "再背一遍钩子，下次复述出来。"}</p>`
+        : (openRevealed ? `<p class="answer-result good">参考骨架已展开 · 对照钩子自己复述，再点「答对了」或「还不会」；会了可直接「我会了 · 删除」。</p>` : ""))
       : (submitted
         ? `<p class="answer-result ${correct ? "good" : "bad"}">${correct ? "回答正确" : `正确答案：${displayAnswerLetters.join("、")}`} · ${correct ? "记得很好，继续保持。" : "看看解析，下一次就能答对。"}</p>`
         : "");
@@ -1123,16 +1132,18 @@
       : `第 ${q.number} 题`;
     const modeHint = inRound
       ? (keepRoundPool
-        ? (isOrderRound()
-          ? `第 ${roundRec.round} 轮 · 固定题池按题号顺序${autoRemoveCorrectStreak ? ` · 连续对${autoRemoveCorrectStreak}次剔除` : ""}`
-          : `第 ${roundRec.round} 轮 · 固定题池随机过一遍${autoRemoveCorrectStreak ? ` · 连续对${autoRemoveCorrectStreak}次剔除` : ""}`)
+        ? (openQ
+          ? `第 ${roundRec.round} 轮 · 主观题点「我会了 · 删除」立刻出池`
+          : (isOrderRound()
+            ? `第 ${roundRec.round} 轮 · 固定题池按题号顺序${autoRemoveCorrectStreak ? ` · 连续对${autoRemoveCorrectStreak}次剔除` : ""}`
+            : `第 ${roundRec.round} 轮 · 固定题池随机过一遍${autoRemoveCorrectStreak ? ` · 连续对${autoRemoveCorrectStreak}次剔除` : ""}`))
         : (isOrderRound()
           ? (roundRec.round <= 1 ? "第 1 轮 · 按题号顺序每题做一次" : `第 ${roundRec.round} 轮 · 上一轮错题，按题号顺序`)
           : (roundRec.round <= 1 ? "第 1 轮 · 打乱后每题做一次" : `第 ${roundRec.round} 轮 · 上一轮错题，重新打乱`)))
       : inReview
       ? `复习轮 · 随机抽取${reviewMisses ? ` · 本题已错 ${reviewMisses} 次` : ""}`
       : openQ
-      ? (openRevealed && !submitted ? "骨架已展开 · 自评后计入连续答对" : "先自己想骨架，再点看解析")
+      ? (openRevealed && !submitted ? "骨架已展开 · 自评后点「我会了 · 删除」出池" : "先自己想骨架，再点看解析")
       : q.type === "multiple"
       ? "请选择所有正确选项"
       : "请选择一个最合适的答案";
@@ -1291,7 +1302,12 @@
       if (isCorrect) {
         state.correct.add(q.id);
         state.wrong.delete(q.id);
-        if (keepRoundPool && autoRemoveCorrectStreak > 0) {
+        if (openQ) {
+          // 主观题不走连对剔除：会了请点「我会了 · 删除」立刻出池
+          setStreak(q.id, 0);
+          state.keepThisTime.delete(q.id);
+          showToast("自评答对 · 会了就点「我会了 · 删除」");
+        } else if (keepRoundPool && autoRemoveCorrectStreak > 0) {
           const streak = streakOf(q.id) + 1;
           setStreak(q.id, streak);
           state.keepThisTime.delete(q.id);
@@ -1359,7 +1375,7 @@
   }
 
   function shouldAutoRemoveOnAdvance(q) {
-    if (!keepRoundPool || !autoRemoveCorrectStreak || !q) return false;
+    if (!keepRoundPool || !autoRemoveCorrectStreak || !q || isOpenQuestion(q)) return false;
     const rec = state.roundsByScope[scopeKey()];
     if (!rec || rec.done) return false;
     if (!state.submitted.has(q.id) || !state.correct.has(q.id) || state.removed.has(q.id)) return false;
