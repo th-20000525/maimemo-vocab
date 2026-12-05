@@ -219,23 +219,53 @@
     return String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
   }
 
-  /** 复用 index.html：有道 TTS 优先，失败回退 speechSynthesis */
+  /**
+   * 翻开必有声：先同步 speechSynthesis（保留用户手势，手机关键），
+   * 有道 dictvoice 作可选增强；有道失败不影响浏览器朗读。
+   */
   function speak(text) {
     if (!text) return;
     stopSpeak();
+    speakWithBrowser(text);
+    enhanceWithYoudao(text);
+  }
+
+  function speakWithBrowser(text) {
+    if (!window.speechSynthesis) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text));
+      u.lang = "en-US";
+      u.rate = 0.9;
+      u.volume = 1;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const en =
+        voices.find((v) => /en-US/i.test(v.lang)) ||
+        voices.find((v) => /^en/i.test(v.lang));
+      if (en) u.voice = en;
+      try { window.speechSynthesis.resume(); } catch (e) {}
+      // 必须同步 speak，不可 setTimeout，否则会丢点击手势导致手机无声
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function enhanceWithYoudao(text) {
     const urls = [
       "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2",
       "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=1",
     ];
     let idx = 0;
     const tryUrl = () => {
-      if (idx >= urls.length) {
-        speakWithBrowser(text);
-        return;
-      }
+      if (idx >= urls.length) return; // 有道全失败：浏览器 TTS 已在播，无需再处理
       const player = $("audioPlayer");
       const url = urls[idx++];
       player.onerror = () => tryUrl();
+      player.onplay = () => {
+        // 有道真正开播后再停浏览器声，避免双声；失败则浏览器继续
+        if (window.speechSynthesis) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      };
       player.oncanplay = null;
       player.src = url;
       player.load();
@@ -247,29 +277,11 @@
     tryUrl();
   }
 
-  function speakWithBrowser(text) {
-    if (!window.speechSynthesis) return;
-    try {
-      window.speechSynthesis.cancel();
-      setTimeout(() => {
-        const u = new SpeechSynthesisUtterance(String(text));
-        u.lang = "en-US";
-        u.rate = 0.9;
-        u.volume = 1;
-        const voices = window.speechSynthesis.getVoices() || [];
-        const en =
-          voices.find((v) => /en-US/i.test(v.lang)) ||
-          voices.find((v) => /^en/i.test(v.lang));
-        if (en) u.voice = en;
-        try { window.speechSynthesis.resume(); } catch (e) {}
-        window.speechSynthesis.speak(u);
-      }, 80);
-    } catch (e) {}
-  }
-
   function stopSpeak() {
     try {
       const player = $("audioPlayer");
+      player.onerror = null;
+      player.onplay = null;
       player.pause();
       player.removeAttribute("src");
       player.load();
@@ -656,8 +668,11 @@
     $("btnSpeak").addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
-      if (!revealed) return;
-      speak(currentEn());
+      if (!revealed) {
+        onReveal(); // 未翻开：先翻开（内含朗读）
+        return;
+      }
+      speak(currentEn()); // 已翻开：可再读
     });
     $("actions").addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-act]");
