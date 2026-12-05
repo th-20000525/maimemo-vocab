@@ -182,6 +182,7 @@
   let knownIds = [];
   let reviewSchedule = {};
   let syncCodeValue = DEFAULT_SYNC_CODE;
+  let localUpdatedAt = "";
   let queue = [];
   let queueIndex = 0;
   let sessionTotal = 0;
@@ -229,8 +230,13 @@
     return "全部主题词";
   }
 
-  function save({ skipCloud } = {}) {
+  function touchLocalUpdatedAt(iso) {
+    localUpdatedAt = iso || new Date().toISOString();
+  }
+
+  function save({ skipCloud, bumpClock = true } = {}) {
     if ($("syncCode")) syncCodeValue = ($("syncCode").value || "").trim() || syncCodeValue;
+    if (bumpClock) touchLocalUpdatedAt();
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
@@ -240,6 +246,7 @@
         majorFilter,
         themeFilter,
         syncCode: syncCodeValue,
+        updatedAt: localUpdatedAt,
       })
     );
     if (!skipCloud) queueAutoUpload();
@@ -261,6 +268,7 @@
       if (typeof data.syncCode === "string" && data.syncCode.trim().length >= 4) {
         syncCodeValue = data.syncCode.trim();
       }
+      if (typeof data.updatedAt === "string" && data.updatedAt) localUpdatedAt = data.updatedAt;
     } catch (e) {}
   }
 
@@ -288,7 +296,7 @@
     }
     syncCodeValue = code;
     if ($("syncCode")) $("syncCode").value = code;
-    save({ skipCloud: true });
+    save({ skipCloud: true, bumpClock: false });
     return SYNC_NAMESPACE + code;
   }
 
@@ -333,6 +341,7 @@
     const code = resolveSyncCode({ prompt: !automatic });
     if (!code) return;
     setSyncStatus("正在上传…");
+    const stampedAt = new Date().toISOString();
     try {
       const response = await fetch(`${SB_URL}/rest/v1/vocab_progress?on_conflict=sync_code`, {
         method: "POST",
@@ -340,10 +349,12 @@
         body: JSON.stringify({
           sync_code: code,
           payload: buildCloudPayload(),
-          updated_at: new Date().toISOString(),
+          updated_at: stampedAt,
         }),
       });
       if (!response.ok) throw new Error((await response.text()) || `HTTP ${response.status}`);
+      touchLocalUpdatedAt(stampedAt);
+      save({ skipCloud: true, bumpClock: false });
       setSyncStatus(`${automatic ? "已自动上传" : "已上传"} · ${new Date().toLocaleTimeString()}`);
       if (!automatic) alert("已上传到云端。另一台设备用同一同步码点「拉取」即可。");
     } catch (error) {
@@ -361,16 +372,37 @@
       const response = await fetch(url, { headers: syncHeaders() });
       if (!response.ok) throw new Error((await response.text()) || `HTTP ${response.status}`);
       const rows = await response.json();
-      const data = rows[0] && rows[0].payload;
+      const row = rows[0];
+      const data = row && row.payload;
       if (!data || data.app !== APP_ID) {
         setSyncStatus("云端暂无记录");
         if (!automatic) alert("云端还没有这个同步码的主题词进度，请先在已有记录的设备上上传。");
         return false;
       }
+      if (data.dataVersion !== DATA_VERSION) {
+        setSyncStatus("云端词表版本不匹配");
+        if (!automatic) {
+          alert("云端进度对应的词表版本与当前页不一致，已跳过拉取，避免串词。请在本机重新背后上传覆盖。");
+        }
+        return false;
+      }
+      const cloudUpdatedAt = typeof row.updated_at === "string" ? row.updated_at : "";
+      if (
+        automatic &&
+        localUpdatedAt &&
+        cloudUpdatedAt &&
+        Date.parse(localUpdatedAt) > Date.parse(cloudUpdatedAt)
+      ) {
+        setSyncStatus("本机更新，已保留本地进度");
+        queueAutoUpload();
+        return false;
+      }
       applyCloudPayload(data);
       fillFilters();
       rebuildQueue();
-      save({ skipCloud: true });
+      if (cloudUpdatedAt) touchLocalUpdatedAt(cloudUpdatedAt);
+      else touchLocalUpdatedAt();
+      save({ skipCloud: true, bumpClock: false });
       renderCard();
       setSyncStatus(`已拉取 · ${new Date().toLocaleTimeString()}`);
       if (!automatic) alert(`云端进度已恢复：已会 ${knownIds.length} 词。`);
