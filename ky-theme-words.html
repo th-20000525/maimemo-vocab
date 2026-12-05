@@ -53,12 +53,22 @@
     line-height: 1.45; margin-top: 28px;
   }
   .flash .hint { margin-top: 16px; font-size: 0.82rem; color: var(--muted); }
-  .flash .en {
+  .flash .en-row {
     display: none; margin-top: 14px; padding: 12px 14px; text-align: left;
     background: #e8f6f2; border: 1px solid #b9e2d6; border-radius: 12px;
-    font-size: 1rem; line-height: 1.5; color: var(--teal-dark); font-weight: 700;
+    align-items: flex-start; gap: 10px;
   }
-  .flash.open .en { display: block; }
+  .flash .en {
+    flex: 1; min-width: 0; font-size: 1rem; line-height: 1.5;
+    color: var(--teal-dark); font-weight: 700;
+  }
+  .flash .speak-btn {
+    flex-shrink: 0; appearance: none; border: 1px solid #9fd4c5; background: #fff;
+    color: var(--teal-dark); border-radius: 8px; padding: 6px 10px;
+    font-weight: 700; font-size: 0.78rem; cursor: pointer; font-family: inherit;
+  }
+  .flash .speak-btn:hover { background: #f2fbf8; }
+  .flash.open .en-row { display: flex; }
   .flash.open .hint { display: none; }
   .actions { display: none; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
   .actions.show { display: grid; }
@@ -138,8 +148,12 @@
     <span class="tag" id="scopeTag">全部</span>
     <div class="zh" id="cardZh"></div>
     <div class="hint" id="cardHint">点击卡片 · 显示英文</div>
-    <div class="en" id="cardEn"></div>
+    <div class="en-row" id="cardEnRow">
+      <div class="en" id="cardEn"></div>
+      <button type="button" class="speak-btn" id="btnSpeak" aria-label="朗读英文">朗读</button>
+    </div>
   </div>
+  <audio id="audioPlayer" preload="none"></audio>
 
   <div class="actions" id="actions">
     <button type="button" class="act-forgot" data-act="forgot">不认识</button>
@@ -203,6 +217,72 @@
 
   function escapeHtml(s) {
     return String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  }
+
+  /** 复用 index.html：有道 TTS 优先，失败回退 speechSynthesis */
+  function speak(text) {
+    if (!text) return;
+    stopSpeak();
+    const urls = [
+      "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2",
+      "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=1",
+    ];
+    let idx = 0;
+    const tryUrl = () => {
+      if (idx >= urls.length) {
+        speakWithBrowser(text);
+        return;
+      }
+      const player = $("audioPlayer");
+      const url = urls[idx++];
+      player.onerror = () => tryUrl();
+      player.oncanplay = null;
+      player.src = url;
+      player.load();
+      const p = player.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => tryUrl());
+      }
+    };
+    tryUrl();
+  }
+
+  function speakWithBrowser(text) {
+    if (!window.speechSynthesis) return;
+    try {
+      window.speechSynthesis.cancel();
+      setTimeout(() => {
+        const u = new SpeechSynthesisUtterance(String(text));
+        u.lang = "en-US";
+        u.rate = 0.9;
+        u.volume = 1;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const en =
+          voices.find((v) => /en-US/i.test(v.lang)) ||
+          voices.find((v) => /^en/i.test(v.lang));
+        if (en) u.voice = en;
+        try { window.speechSynthesis.resume(); } catch (e) {}
+        window.speechSynthesis.speak(u);
+      }, 80);
+    } catch (e) {}
+  }
+
+  function stopSpeak() {
+    try {
+      const player = $("audioPlayer");
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+    } catch (e) {}
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+
+  function currentEn() {
+    if (!queue.length) return "";
+    const w = wordById(queue[queueIndex]);
+    return w && w.en ? w.en : "";
   }
 
   function isAvailable(id) {
@@ -476,6 +556,7 @@
   }
 
   function showDone() {
+    stopSpeak();
     $("flash").style.display = "none";
     $("actions").classList.remove("show");
     $("done").style.display = "block";
@@ -484,6 +565,7 @@
   }
 
   function renderCard() {
+    stopSpeak();
     $("done").style.display = "none";
     $("flash").style.display = "block";
     $("actions").classList.remove("show");
@@ -520,10 +602,12 @@
     revealed = true;
     $("flash").classList.add("open");
     $("actions").classList.add("show");
+    speak(currentEn());
   }
 
   function onAnswer(act) {
     if (!queue.length || !revealed) return;
+    stopSpeak();
     const id = queue[queueIndex];
     if (act === "know") {
       knownIds = knownIds.filter((x) => x !== id).concat(id);
@@ -565,11 +649,24 @@
       themeFilter = e.target.value;
       applyFilters(true);
     });
-    $("flash").addEventListener("click", onReveal);
+    $("flash").addEventListener("click", (e) => {
+      if (e.target.closest("#btnSpeak")) return;
+      onReveal();
+    });
+    $("btnSpeak").addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!revealed) return;
+      speak(currentEn());
+    });
     $("actions").addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-act]");
       if (!btn) return;
       onAnswer(btn.dataset.act);
+    });
+    window.addEventListener("pagehide", stopSpeak);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") stopSpeak();
     });
     $("btnReload").addEventListener("click", () => {
       const scopeIds = new Set(scopedWords().map((w) => w.id));
@@ -632,6 +729,10 @@
     fillFilters();
     rebuildQueue();
     bind();
+    if (window.speechSynthesis) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
     renderCard();
     if (syncCodeValue.length >= 4) await downloadProgress({ automatic: true });
     bootDone = true;
