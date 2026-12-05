@@ -68,6 +68,12 @@
     font-weight: 700; font-size: 0.78rem; cursor: pointer; font-family: inherit;
   }
   .flash .speak-btn:hover { background: #f2fbf8; }
+  .flash .speak-status {
+    display: none; margin-top: 8px; font-size: 0.75rem; color: var(--muted);
+    min-height: 1.2em;
+  }
+  .flash.open .speak-status.show { display: block; }
+  .flash .speak-status.err { color: #c0392b; }
   .flash.open .en-row { display: flex; }
   .flash.open .hint { display: none; }
   .actions { display: none; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
@@ -152,6 +158,7 @@
       <div class="en" id="cardEn"></div>
       <button type="button" class="speak-btn" id="btnSpeak" aria-label="朗读英文">朗读</button>
     </div>
+    <div class="speak-status" id="speakStatus" aria-live="polite"></div>
   </div>
   <audio id="audioPlayer" preload="none"></audio>
 
@@ -219,19 +226,69 @@
     return String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
   }
 
+  let speakGen = 0;
+
+  function setSpeakStatus(msg, isErr) {
+    const el = $("speakStatus");
+    if (!el) return;
+    if (!msg) {
+      el.textContent = "";
+      el.classList.remove("show", "err");
+      return;
+    }
+    el.textContent = msg;
+    el.classList.add("show");
+    el.classList.toggle("err", !!isErr);
+  }
+
   /**
-   * 翻开必有声：先同步 speechSynthesis（保留用户手势，手机关键），
-   * 有道 dictvoice 作可选增强；有道失败不影响浏览器朗读。
+   * 同一次用户手势内优先 audio.play() 有道 dictvoice（type=2 → type=1）；
+   * 仅当 play() reject / onerror 全失败时再 speechSynthesis 回退。
+   * 禁止有道 onplay 无条件 cancel 系统声（会两边都没声）。
    */
   function speak(text) {
     if (!text) return;
     stopSpeak();
-    speakWithBrowser(text);
-    enhanceWithYoudao(text);
+    const gen = ++speakGen;
+    setSpeakStatus("正在朗读…", false);
+    const urls = [
+      "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2",
+      "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=1",
+    ];
+    let idx = 0;
+    let attempt = 0;
+    const tryUrl = () => {
+      if (gen !== speakGen) return;
+      if (idx >= urls.length) {
+        const ok = speakWithBrowser(text, gen);
+        if (!ok) setSpeakStatus("朗读失败", true);
+        return;
+      }
+      const myAttempt = ++attempt;
+      const player = $("audioPlayer");
+      const url = urls[idx++];
+      const fail = () => {
+        if (gen !== speakGen || myAttempt !== attempt) return;
+        tryUrl();
+      };
+      player.onerror = fail;
+      player.onplay = null; // 勿在有道开播时 cancel 系统声
+      player.onended = () => {
+        if (gen !== speakGen) return;
+        setSpeakStatus("", false);
+      };
+      player.oncanplay = null;
+      player.src = url;
+      player.load();
+      // 必须在同一次用户手势里同步调用 play()，否则手机/微信会拦截
+      const p = player.play();
+      if (p && typeof p.catch === "function") p.catch(fail);
+    };
+    tryUrl();
   }
 
-  function speakWithBrowser(text) {
-    if (!window.speechSynthesis) return;
+  function speakWithBrowser(text, gen) {
+    if (!window.speechSynthesis) return false;
     try {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(String(text));
@@ -243,45 +300,31 @@
         voices.find((v) => /en-US/i.test(v.lang)) ||
         voices.find((v) => /^en/i.test(v.lang));
       if (en) u.voice = en;
-      try { window.speechSynthesis.resume(); } catch (e) {}
-      // 必须同步 speak，不可 setTimeout，否则会丢点击手势导致手机无声
-      window.speechSynthesis.speak(u);
-    } catch (e) {}
-  }
-
-  function enhanceWithYoudao(text) {
-    const urls = [
-      "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2",
-      "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=1",
-    ];
-    let idx = 0;
-    const tryUrl = () => {
-      if (idx >= urls.length) return; // 有道全失败：浏览器 TTS 已在播，无需再处理
-      const player = $("audioPlayer");
-      const url = urls[idx++];
-      player.onerror = () => tryUrl();
-      player.onplay = () => {
-        // 有道真正开播后再停浏览器声，避免双声；失败则浏览器继续
-        if (window.speechSynthesis) {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
-        }
+      u.onend = () => {
+        if (gen !== speakGen) return;
+        setSpeakStatus("", false);
       };
-      player.oncanplay = null;
-      player.src = url;
-      player.load();
-      const p = player.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => tryUrl());
-      }
-    };
-    tryUrl();
+      u.onerror = () => {
+        if (gen !== speakGen) return;
+        setSpeakStatus("朗读失败", true);
+      };
+      try { window.speechSynthesis.resume(); } catch (e) {}
+      // 回退路径也尽量同步 speak，避免再丢一次手势
+      window.speechSynthesis.speak(u);
+      setSpeakStatus("正在朗读…", false);
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   function stopSpeak() {
+    speakGen += 1;
     try {
       const player = $("audioPlayer");
       player.onerror = null;
       player.onplay = null;
+      player.onended = null;
       player.pause();
       player.removeAttribute("src");
       player.load();
@@ -289,6 +332,7 @@
     if (window.speechSynthesis) {
       try { window.speechSynthesis.cancel(); } catch (e) {}
     }
+    setSpeakStatus("", false);
   }
 
   function currentEn() {
