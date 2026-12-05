@@ -219,6 +219,7 @@
   let revealed = false;
   let autoUploadTimer = null;
   let bootDone = false;
+  let syncOpId = 0;
 
   function todayKey() {
     const d = new Date();
@@ -419,9 +420,22 @@
     } catch (e) {}
   }
 
-  function setSyncStatus(msg) {
+  function nextSyncOp() {
+    syncOpId += 1;
+    return syncOpId;
+  }
+
+  function setSyncStatus(msg, opId) {
+    if (opId != null && opId !== syncOpId) return;
     const el = $("syncStatus");
-    if (el) el.textContent = msg || "";
+    if (!el) return;
+    const next = msg || "";
+    if (el.textContent === next) return;
+    el.textContent = next;
+  }
+
+  function syncedStatusText() {
+    return `已同步 · ${new Date().toLocaleTimeString()}`;
   }
 
   function syncHeaders(extra) {
@@ -487,7 +501,10 @@
   async function uploadProgress({ automatic = false } = {}) {
     const code = resolveSyncCode({ prompt: !automatic });
     if (!code) return;
-    setSyncStatus("正在上传…");
+    // 手动上传时取消排队中的自动上传，避免状态来回覆盖
+    if (!automatic) clearTimeout(autoUploadTimer);
+    const opId = nextSyncOp();
+    if (!automatic) setSyncStatus("正在上传…", opId);
     const stampedAt = new Date().toISOString();
     try {
       const response = await fetch(`${SB_URL}/rest/v1/vocab_progress?on_conflict=sync_code`, {
@@ -502,10 +519,10 @@
       if (!response.ok) throw new Error((await response.text()) || `HTTP ${response.status}`);
       touchLocalUpdatedAt(stampedAt);
       save({ skipCloud: true, bumpClock: false });
-      setSyncStatus(`${automatic ? "已自动上传" : "已上传"} · ${new Date().toLocaleTimeString()}`);
+      setSyncStatus(syncedStatusText(), opId);
       if (!automatic) alert("已上传到云端。另一台设备用同一同步码点「拉取」即可。");
     } catch (error) {
-      setSyncStatus("上传失败");
+      setSyncStatus("上传失败", opId);
       if (!automatic) alert(`上传失败：${error.message || error}`);
     }
   }
@@ -513,7 +530,10 @@
   async function downloadProgress({ automatic = false } = {}) {
     const code = resolveSyncCode({ prompt: !automatic });
     if (!code) return false;
-    setSyncStatus("正在拉取…");
+    // 新拉取抢占排队中的自动上传；本机更新回传会在下方重新 queue
+    clearTimeout(autoUploadTimer);
+    const opId = nextSyncOp();
+    if (!automatic) setSyncStatus("正在拉取…", opId);
     try {
       const url = `${SB_URL}/rest/v1/vocab_progress?sync_code=eq.${encodeURIComponent(code)}&select=payload,updated_at`;
       const response = await fetch(url, { headers: syncHeaders() });
@@ -522,12 +542,12 @@
       const row = rows[0];
       const data = row && row.payload;
       if (!data || data.app !== APP_ID) {
-        setSyncStatus("云端暂无记录");
+        setSyncStatus("云端暂无记录", opId);
         if (!automatic) alert("云端还没有这个同步码的主题词进度，请先在已有记录的设备上上传。");
         return false;
       }
       if (data.dataVersion !== DATA_VERSION) {
-        setSyncStatus("云端词表版本不匹配");
+        setSyncStatus("云端词表版本不匹配", opId);
         if (!automatic) {
           alert("云端进度对应的词表版本与当前页不一致，已跳过拉取，避免串词。请在本机重新背后上传覆盖。");
         }
@@ -540,7 +560,7 @@
         cloudUpdatedAt &&
         Date.parse(localUpdatedAt) > Date.parse(cloudUpdatedAt)
       ) {
-        setSyncStatus("本机更新，已保留本地进度");
+        // 不写中间态，直接排队回传；成功后统一显示「已同步」
         queueAutoUpload();
         return false;
       }
@@ -551,11 +571,11 @@
       else touchLocalUpdatedAt();
       save({ skipCloud: true, bumpClock: false });
       renderCard();
-      setSyncStatus(`已拉取 · ${new Date().toLocaleTimeString()}`);
+      setSyncStatus(syncedStatusText(), opId);
       if (!automatic) alert(`云端进度已恢复：已会 ${knownIds.length} 词。`);
       return true;
     } catch (error) {
-      setSyncStatus("拉取失败");
+      setSyncStatus("拉取失败", opId);
       if (!automatic) alert(`拉取失败：${error.message || error}`);
       return false;
     }
@@ -812,8 +832,8 @@
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
     renderCard();
-    if (syncCodeValue.length >= 4) await downloadProgress({ automatic: true });
     bootDone = true;
+    if (syncCodeValue.length >= 4) await downloadProgress({ automatic: true });
   }
 
   boot();
