@@ -40,7 +40,9 @@
   .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #36b59d, #2a9a85); transition: width 0.25s; }
   .flash {
     background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    box-shadow: 0 12px 36px rgba(42,154,133,0.1); min-height: 260px; padding: 24px 18px;
+    box-shadow: 0 12px 36px rgba(42,154,133,0.1);
+    /* 预留翻开英文后的高度，避免下方词表被顶得乱跳 */
+    min-height: 340px; padding: 24px 18px 36px;
     text-align: center; cursor: pointer; position: relative;
   }
   .flash .tag {
@@ -68,16 +70,23 @@
     font-weight: 700; font-size: 0.78rem; cursor: pointer; font-family: inherit;
   }
   .flash .speak-btn:hover { background: #f2fbf8; }
+  /* overlay：不占文档流，朗读提示不会撑开卡片 */
   .flash .speak-status {
-    display: none; margin-top: 8px; font-size: 0.75rem; color: var(--muted);
-    min-height: 1.2em;
+    position: absolute; left: 14px; right: 14px; bottom: 10px;
+    margin: 0; font-size: 0.75rem; color: var(--muted);
+    opacity: 0; pointer-events: none; text-align: center;
+    transition: opacity 0.15s ease;
   }
-  .flash.open .speak-status.show { display: block; }
+  .flash .speak-status.show { opacity: 1; }
   .flash .speak-status.err { color: #c0392b; }
   .flash.open .en-row { display: flex; }
   .flash.open .hint { display: none; }
-  .actions { display: none; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
-  .actions.show { display: grid; }
+  /* 始终占位，翻开时仅显隐，避免答题按钮弹出把词表顶下去 */
+  .actions {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px;
+    visibility: hidden; pointer-events: none;
+  }
+  .actions.show { visibility: visible; pointer-events: auto; }
   .actions button { padding: 12px 6px; border: 0; border-radius: 12px; font-weight: 700; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
   .act-forgot { background: #fdecea; color: #c0392b; }
   .act-vague { background: #fff6e5; color: #b8860b; }
@@ -227,6 +236,8 @@
   }
 
   let speakGen = 0;
+  /** 词表点选后是否轻微滚到卡片；默认关，避免页面来回跳 */
+  const SCROLL_CARD_ON_LIST_PICK = false;
 
   function setSpeakStatus(msg, isErr) {
     const el = $("speakStatus");
@@ -615,6 +626,7 @@
     stopSpeak();
     $("flash").style.display = "none";
     $("actions").classList.remove("show");
+    $("actions").style.display = "none"; // 完成态不占答题区高度
     $("done").style.display = "block";
     $("cardProgress").textContent = "完成";
     $("progressFill").style.width = "100%";
@@ -624,6 +636,7 @@
     stopSpeak();
     $("done").style.display = "none";
     $("flash").style.display = "block";
+    $("actions").style.display = "";
     $("actions").classList.remove("show");
     $("flash").classList.remove("open");
     revealed = false;
@@ -758,7 +771,13 @@
       }
       queueIndex = queue.indexOf(id);
       renderCard();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      // 禁止 window.scrollTo(顶)；仅可选轻微滚到卡片（默认关）
+      if (SCROLL_CARD_ON_LIST_PICK) {
+        const card = $("flash");
+        if (card && typeof card.scrollIntoView === "function") {
+          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
     });
     document.addEventListener("keydown", (e) => {
       if (e.target.matches("input, select, textarea")) return;
