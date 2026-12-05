@@ -403,20 +403,34 @@
   function load() {
     try {
       const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      if (data.dataVersion !== DATA_VERSION) {
-        if (typeof data.syncCode === "string" && data.syncCode.trim().length >= 4) {
-          syncCodeValue = data.syncCode.trim();
-        }
-        return;
+      const versionMismatch =
+        data.dataVersion != null && data.dataVersion !== DATA_VERSION;
+      // dataVersion 不匹配时仍保留本机进度，只提示；勿静默清空
+      if (Array.isArray(data.knownIds)) {
+        knownIds = data.knownIds.map(Number).filter((id) => wordById(id));
       }
-      if (Array.isArray(data.knownIds)) knownIds = data.knownIds.map(Number);
-      if (data.reviewSchedule) reviewSchedule = data.reviewSchedule;
+      if (data.reviewSchedule && typeof data.reviewSchedule === "object") {
+        const next = {};
+        for (const [k, v] of Object.entries(data.reviewSchedule)) {
+          const id = Number(k);
+          if (id && wordById(id) && typeof v === "string") next[id] = v;
+        }
+        reviewSchedule = next;
+      }
       if (typeof data.majorFilter === "string") majorFilter = data.majorFilter;
       if (typeof data.themeFilter === "string") themeFilter = data.themeFilter;
       if (typeof data.syncCode === "string" && data.syncCode.trim().length >= 4) {
         syncCodeValue = data.syncCode.trim();
       }
       if (typeof data.updatedAt === "string" && data.updatedAt) localUpdatedAt = data.updatedAt;
+      if (versionMismatch) {
+        const localCount = knownIds.length;
+        setTimeout(() => {
+          alert(
+            `本机词表版本（${data.dataVersion}）与当前页（${DATA_VERSION}）不一致，已保留本机已会 ${localCount} 词，未清空。建议核对词表后重新上传云端。`
+          );
+        }, 0);
+      }
     } catch (e) {}
   }
 
@@ -474,22 +488,92 @@
     };
   }
 
-  function applyCloudPayload(data) {
-    if (Array.isArray(data.knownIds)) knownIds = data.knownIds.map(Number).filter((id) => wordById(id));
-    if (data.reviewSchedule && typeof data.reviewSchedule === "object") {
-      const next = {};
-      for (const [k, v] of Object.entries(data.reviewSchedule)) {
-        const id = Number(k);
-        if (id && wordById(id) && typeof v === "string") next[id] = v;
-      }
-      reviewSchedule = next;
+  function sanitizeKnownIds(ids) {
+    if (!Array.isArray(ids)) return [];
+    return [...new Set(ids.map(Number).filter((id) => id && wordById(id)))].sort((a, b) => a - b);
+  }
+
+  function sanitizeReviewSchedule(schedule) {
+    const next = {};
+    if (!schedule || typeof schedule !== "object") return next;
+    for (const [k, v] of Object.entries(schedule)) {
+      const id = Number(k);
+      if (id && wordById(id) && typeof v === "string") next[id] = v;
     }
-    if (typeof data.majorFilter === "string") majorFilter = data.majorFilter;
-    if (typeof data.themeFilter === "string") themeFilter = data.themeFilter;
+    return next;
+  }
+
+  function cloudHasProgress(data) {
+    if (!data || typeof data !== "object") return false;
+    if (Array.isArray(data.knownIds) && data.knownIds.length > 0) return true;
+    if (data.reviewSchedule && typeof data.reviewSchedule === "object") {
+      return Object.keys(data.reviewSchedule).length > 0;
+    }
+    return false;
+  }
+
+  function localHasProgress() {
+    return knownIds.length > 0 || Object.keys(reviewSchedule).length > 0;
+  }
+
+  function mergeKnownIds(local, remote) {
+    return sanitizeKnownIds([...(local || []), ...(remote || [])]);
+  }
+
+  /** 复习日程按到期日取较晚者；已会词从日程中去掉 */
+  function mergeReviewSchedule(local, remote, known) {
+    const merged = { ...sanitizeReviewSchedule(local) };
+    const incoming = sanitizeReviewSchedule(remote);
+    for (const [id, due] of Object.entries(incoming)) {
+      if (!merged[id] || String(due) > String(merged[id])) merged[id] = due;
+    }
+    const knownSet = new Set(known || []);
+    for (const id of Object.keys(merged)) {
+      if (knownSet.has(Number(id))) delete merged[id];
+    }
+    return merged;
+  }
+
+  function parseTs(value) {
+    const t = Date.parse(value || "");
+    return Number.isFinite(t) ? t : 0;
+  }
+
+  /**
+   * 合并云端进度（对齐政治页：集合并入，勿无脑 replace）。
+   * 云端无进度时不覆盖本机已有 knownIds / reviewSchedule。
+   * 两边都有进度时按 updatedAt 决定筛选条件归属，进度字段始终并集合并。
+   */
+  function applyCloudPayload(data, { cloudUpdatedAt = "", replaceFilters = false } = {}) {
+    const remoteKnown = sanitizeKnownIds(data.knownIds);
+    const remoteSchedule = sanitizeReviewSchedule(data.reviewSchedule);
+    const remoteHas = remoteKnown.length > 0 || Object.keys(remoteSchedule).length > 0;
+    const localHas = localHasProgress();
+
+    if (!remoteHas && localHas) {
+      // 云端空进度：保留本机，仅同步同步码等非进度字段
+    } else if (!remoteHas && !localHas) {
+      knownIds = [];
+      reviewSchedule = {};
+    } else if (remoteHas && !localHas) {
+      knownIds = remoteKnown;
+      reviewSchedule = mergeReviewSchedule({}, remoteSchedule, knownIds);
+    } else {
+      // 两边都有：并集合并（避免空/少的云端冲掉本机）
+      knownIds = mergeKnownIds(knownIds, remoteKnown);
+      reviewSchedule = mergeReviewSchedule(reviewSchedule, remoteSchedule, knownIds);
+    }
+
+    const cloudNewer = parseTs(cloudUpdatedAt) >= parseTs(localUpdatedAt);
+    if (replaceFilters || cloudNewer || !localHas) {
+      if (typeof data.majorFilter === "string") majorFilter = data.majorFilter;
+      if (typeof data.themeFilter === "string") themeFilter = data.themeFilter;
+    }
     if (typeof data.syncCode === "string" && data.syncCode.trim().length >= 4) {
       syncCodeValue = data.syncCode.trim();
       if ($("syncCode")) $("syncCode").value = syncCodeValue;
     }
+    return { skippedEmptyCloud: !remoteHas && localHas, merged: remoteHas && localHas };
   }
 
   function queueAutoUpload() {
@@ -549,30 +633,58 @@
       if (data.dataVersion !== DATA_VERSION) {
         setSyncStatus("云端词表版本不匹配", opId);
         if (!automatic) {
-          alert("云端进度对应的词表版本与当前页不一致，已跳过拉取，避免串词。请在本机重新背后上传覆盖。");
+          alert(
+            `云端词表版本（${data.dataVersion}）与当前页（${DATA_VERSION}）不一致，已跳过拉取，本机进度未改动。请在本机重新背后上传覆盖。`
+          );
         }
         return false;
       }
       const cloudUpdatedAt = typeof row.updated_at === "string" ? row.updated_at : "";
+      const remoteHas = cloudHasProgress(data);
+      const localHas = localHasProgress();
+      if (!remoteHas && localHas) {
+        // 云端空/无 knownIds：不得覆盖本机；排队把本机进度回传
+        setSyncStatus("云端无进度，已保留本机", opId);
+        queueAutoUpload();
+        if (!automatic) {
+          alert(`云端该同步码暂无已会进度，已保留本机已会 ${knownIds.length} 词，并准备回传云端。`);
+        }
+        return false;
+      }
       if (
         automatic &&
         localUpdatedAt &&
         cloudUpdatedAt &&
-        Date.parse(localUpdatedAt) > Date.parse(cloudUpdatedAt)
+        parseTs(localUpdatedAt) > parseTs(cloudUpdatedAt)
       ) {
-        // 不写中间态，直接排队回传；成功后统一显示「已同步」
+        // 本机较新：不写中间态，直接排队回传
         queueAutoUpload();
         return false;
       }
-      applyCloudPayload(data);
+      const beforeKnown = knownIds.length;
+      const result = applyCloudPayload(data, {
+        cloudUpdatedAt,
+        replaceFilters: !automatic,
+      });
       fillFilters();
       rebuildQueue();
-      if (cloudUpdatedAt) touchLocalUpdatedAt(cloudUpdatedAt);
+      // 合并后取两边较新时间戳，避免本机看起来“变旧”
+      const newest = Math.max(parseTs(localUpdatedAt), parseTs(cloudUpdatedAt));
+      if (newest) touchLocalUpdatedAt(new Date(newest).toISOString());
       else touchLocalUpdatedAt();
       save({ skipCloud: true, bumpClock: false });
       renderCard();
+      if (result.merged || (remoteHas && beforeKnown > 0 && knownIds.length > beforeKnown)) {
+        queueAutoUpload();
+      }
       setSyncStatus(syncedStatusText(), opId);
-      if (!automatic) alert(`云端进度已恢复：已会 ${knownIds.length} 词。`);
+      if (!automatic) {
+        alert(
+          result.merged
+            ? `已与云端合并：已会 ${knownIds.length} 词。`
+            : `云端进度已恢复：已会 ${knownIds.length} 词。`
+        );
+      }
       return true;
     } catch (error) {
       setSyncStatus("拉取失败", opId);
