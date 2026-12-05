@@ -77,6 +77,18 @@
     padding: 6px 12px; font-weight: 700; font-size: 0.8rem; cursor: pointer; color: var(--muted); font-family: inherit;
   }
   button.tool-primary { background: var(--teal); color: #fff; border-color: transparent; }
+  .sync-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px; margin: 0 0 10px; font-size: 0.8rem;
+  }
+  .sync-bar label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 650; }
+  .sync-bar input {
+    width: 120px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px;
+    font-size: 0.85rem; color: var(--text); font-family: inherit; background: #fff;
+  }
+  .sync-bar .sync-help { width: 100%; margin: 0; color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
+  #syncStatus { color: var(--teal-dark); font-size: 0.75rem; min-height: 1em; }
   .list-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
   .list-panel h2 { margin: 0 0 8px; font-size: 0.9rem; color: var(--teal-dark); }
   .word-row {
@@ -106,6 +118,14 @@
     <label>小主题
       <select id="themeSelect"></select>
     </label>
+  </div>
+
+  <div class="sync-bar" aria-label="跨设备进度同步">
+    <label>同步码 <input id="syncCode" type="password" autocomplete="off" placeholder="至少 4 位" /></label>
+    <button type="button" class="tool tool-primary" id="btnCloudUp">上传</button>
+    <button type="button" class="tool" id="btnCloudDown">拉取</button>
+    <span id="syncStatus" role="status"></span>
+    <p class="sync-help">换设备：旧机先「上传」，新机同同步码「拉取」。主题词进度单独保存，不与首页单词 / 311 / 政治串号。</p>
   </div>
 
   <div class="card-top">
@@ -147,6 +167,11 @@
   const DATA = window.KY_THEME_DATA;
   const STORAGE_KEY = "ky_theme_words_memo_v1";
   const DATA_VERSION = DATA.wordCount;
+  const APP_ID = "ky-theme-words";
+  const SYNC_NAMESPACE = "ky:theme-words:";
+  const DEFAULT_SYNC_CODE = "1234";
+  const SB_URL = "https://drtkvfcjbwvqpgolkwur.supabase.co";
+  const SB_KEY = "sb_publishable_GFoECb3NXu0jHUUP3krFjQ_JgLLeUxH";
   const $ = (id) => document.getElementById(id);
 
   const WORDS = DATA.words;
@@ -156,10 +181,13 @@
   let themeFilter = "";
   let knownIds = [];
   let reviewSchedule = {};
+  let syncCodeValue = DEFAULT_SYNC_CODE;
   let queue = [];
   let queueIndex = 0;
   let sessionTotal = 0;
   let revealed = false;
+  let autoUploadTimer = null;
+  let bootDone = false;
 
   function todayKey() {
     const d = new Date();
@@ -201,7 +229,8 @@
     return "全部主题词";
   }
 
-  function save() {
+  function save({ skipCloud } = {}) {
+    if ($("syncCode")) syncCodeValue = ($("syncCode").value || "").trim() || syncCodeValue;
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
@@ -210,19 +239,147 @@
         reviewSchedule,
         majorFilter,
         themeFilter,
+        syncCode: syncCodeValue,
       })
     );
+    if (!skipCloud) queueAutoUpload();
   }
 
   function load() {
     try {
       const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      if (data.dataVersion !== DATA_VERSION) return;
+      if (data.dataVersion !== DATA_VERSION) {
+        if (typeof data.syncCode === "string" && data.syncCode.trim().length >= 4) {
+          syncCodeValue = data.syncCode.trim();
+        }
+        return;
+      }
       if (Array.isArray(data.knownIds)) knownIds = data.knownIds.map(Number);
       if (data.reviewSchedule) reviewSchedule = data.reviewSchedule;
       if (typeof data.majorFilter === "string") majorFilter = data.majorFilter;
       if (typeof data.themeFilter === "string") themeFilter = data.themeFilter;
+      if (typeof data.syncCode === "string" && data.syncCode.trim().length >= 4) {
+        syncCodeValue = data.syncCode.trim();
+      }
     } catch (e) {}
+  }
+
+  function setSyncStatus(msg) {
+    const el = $("syncStatus");
+    if (el) el.textContent = msg || "";
+  }
+
+  function syncHeaders(extra) {
+    return Object.assign(
+      {
+        apikey: SB_KEY,
+        Authorization: "Bearer " + SB_KEY,
+        "Content-Type": "application/json",
+      },
+      extra || {}
+    );
+  }
+
+  function resolveSyncCode({ prompt = true } = {}) {
+    const code = String(($("syncCode") && $("syncCode").value) || syncCodeValue || "").trim();
+    if (code.length < 4) {
+      if (prompt) alert("请设置至少 4 位的同步码；电脑和手机需要使用同一个同步码。");
+      return "";
+    }
+    syncCodeValue = code;
+    if ($("syncCode")) $("syncCode").value = code;
+    save({ skipCloud: true });
+    return SYNC_NAMESPACE + code;
+  }
+
+  function buildCloudPayload() {
+    return {
+      app: APP_ID,
+      version: 1,
+      dataVersion: DATA_VERSION,
+      knownIds: knownIds.slice(),
+      reviewSchedule: { ...reviewSchedule },
+      majorFilter,
+      themeFilter,
+      syncCode: syncCodeValue,
+    };
+  }
+
+  function applyCloudPayload(data) {
+    if (Array.isArray(data.knownIds)) knownIds = data.knownIds.map(Number).filter((id) => wordById(id));
+    if (data.reviewSchedule && typeof data.reviewSchedule === "object") {
+      const next = {};
+      for (const [k, v] of Object.entries(data.reviewSchedule)) {
+        const id = Number(k);
+        if (id && wordById(id) && typeof v === "string") next[id] = v;
+      }
+      reviewSchedule = next;
+    }
+    if (typeof data.majorFilter === "string") majorFilter = data.majorFilter;
+    if (typeof data.themeFilter === "string") themeFilter = data.themeFilter;
+    if (typeof data.syncCode === "string" && data.syncCode.trim().length >= 4) {
+      syncCodeValue = data.syncCode.trim();
+      if ($("syncCode")) $("syncCode").value = syncCodeValue;
+    }
+  }
+
+  function queueAutoUpload() {
+    if (!bootDone) return;
+    clearTimeout(autoUploadTimer);
+    autoUploadTimer = setTimeout(() => uploadProgress({ automatic: true }), 700);
+  }
+
+  async function uploadProgress({ automatic = false } = {}) {
+    const code = resolveSyncCode({ prompt: !automatic });
+    if (!code) return;
+    setSyncStatus("正在上传…");
+    try {
+      const response = await fetch(`${SB_URL}/rest/v1/vocab_progress?on_conflict=sync_code`, {
+        method: "POST",
+        headers: syncHeaders({ Prefer: "resolution=merge-duplicates,return=minimal" }),
+        body: JSON.stringify({
+          sync_code: code,
+          payload: buildCloudPayload(),
+          updated_at: new Date().toISOString(),
+        }),
+      });
+      if (!response.ok) throw new Error((await response.text()) || `HTTP ${response.status}`);
+      setSyncStatus(`${automatic ? "已自动上传" : "已上传"} · ${new Date().toLocaleTimeString()}`);
+      if (!automatic) alert("已上传到云端。另一台设备用同一同步码点「拉取」即可。");
+    } catch (error) {
+      setSyncStatus("上传失败");
+      if (!automatic) alert(`上传失败：${error.message || error}`);
+    }
+  }
+
+  async function downloadProgress({ automatic = false } = {}) {
+    const code = resolveSyncCode({ prompt: !automatic });
+    if (!code) return false;
+    setSyncStatus("正在拉取…");
+    try {
+      const url = `${SB_URL}/rest/v1/vocab_progress?sync_code=eq.${encodeURIComponent(code)}&select=payload,updated_at`;
+      const response = await fetch(url, { headers: syncHeaders() });
+      if (!response.ok) throw new Error((await response.text()) || `HTTP ${response.status}`);
+      const rows = await response.json();
+      const data = rows[0] && rows[0].payload;
+      if (!data || data.app !== APP_ID) {
+        setSyncStatus("云端暂无记录");
+        if (!automatic) alert("云端还没有这个同步码的主题词进度，请先在已有记录的设备上上传。");
+        return false;
+      }
+      applyCloudPayload(data);
+      fillFilters();
+      rebuildQueue();
+      save({ skipCloud: true });
+      renderCard();
+      setSyncStatus(`已拉取 · ${new Date().toLocaleTimeString()}`);
+      if (!automatic) alert(`云端进度已恢复：已会 ${knownIds.length} 词。`);
+      return true;
+    } catch (error) {
+      setSyncStatus("拉取失败");
+      if (!automatic) alert(`拉取失败：${error.message || error}`);
+      return false;
+    }
   }
 
   function themesForMajor(major) {
@@ -424,13 +581,31 @@
       else if (e.key === "2") onAnswer("vague");
       else if (e.key === "3") onAnswer("know");
     });
+
+    const syncInput = $("syncCode");
+    if (syncInput) {
+      syncInput.value = syncCodeValue;
+      syncInput.addEventListener("change", () => {
+        syncCodeValue = syncInput.value.trim();
+        save({ skipCloud: true });
+        if (bootDone && syncCodeValue.length >= 4) downloadProgress({ automatic: true });
+      });
+    }
+    $("btnCloudUp").addEventListener("click", () => uploadProgress());
+    $("btnCloudDown").addEventListener("click", () => downloadProgress());
   }
 
-  load();
-  fillFilters();
-  rebuildQueue();
-  bind();
-  renderCard();
+  async function boot() {
+    load();
+    fillFilters();
+    rebuildQueue();
+    bind();
+    renderCard();
+    if (syncCodeValue.length >= 4) await downloadProgress({ automatic: true });
+    bootDone = true;
+  }
+
+  boot();
 })();
 </script>
 </body>
