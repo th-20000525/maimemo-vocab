@@ -211,6 +211,8 @@
   let themeFilter = "";
   let knownIds = [];
   let reviewSchedule = {};
+  /** 当前背到的词 id（跨设备同步用；比 queueIndex 稳，因队列会重建） */
+  let currentWordId = null;
   let syncCodeValue = DEFAULT_SYNC_CODE;
   let localUpdatedAt = "";
   let queue = [];
@@ -382,8 +384,33 @@
     localUpdatedAt = iso || new Date().toISOString();
   }
 
+  function sanitizeCurrentWordId(id) {
+    const n = Number(id);
+    return n && wordById(n) ? n : null;
+  }
+
+  /** 把当前队列位置写入 currentWordId（队列空则保留原值，避免被空队列抹掉） */
+  function captureCurrentWordId() {
+    if (!queue.length) return;
+    if (queueIndex < 0 || queueIndex >= queue.length) return;
+    const id = sanitizeCurrentWordId(queue[queueIndex]);
+    if (id) currentWordId = id;
+  }
+
+  /** 重建队列后定位到已保存的词；不在队列里则从队首开始，不抹掉 currentWordId */
+  function seekToCurrentWord() {
+    const id = sanitizeCurrentWordId(currentWordId);
+    if (!id || !queue.length) {
+      queueIndex = 0;
+      return;
+    }
+    const idx = queue.indexOf(id);
+    queueIndex = idx >= 0 ? idx : 0;
+  }
+
   function save({ skipCloud, bumpClock = true } = {}) {
     if ($("syncCode")) syncCodeValue = ($("syncCode").value || "").trim() || syncCodeValue;
+    captureCurrentWordId();
     if (bumpClock) touchLocalUpdatedAt();
     localStorage.setItem(
       STORAGE_KEY,
@@ -391,6 +418,7 @@
         dataVersion: DATA_VERSION,
         knownIds,
         reviewSchedule,
+        currentWordId,
         majorFilter,
         themeFilter,
         syncCode: syncCodeValue,
@@ -417,6 +445,7 @@
         }
         reviewSchedule = next;
       }
+      currentWordId = sanitizeCurrentWordId(data.currentWordId);
       if (typeof data.majorFilter === "string") majorFilter = data.majorFilter;
       if (typeof data.themeFilter === "string") themeFilter = data.themeFilter;
       if (typeof data.syncCode === "string" && data.syncCode.trim().length >= 4) {
@@ -476,12 +505,14 @@
   }
 
   function buildCloudPayload() {
+    captureCurrentWordId();
     return {
       app: APP_ID,
       version: 1,
       dataVersion: DATA_VERSION,
       knownIds: knownIds.slice(),
       reviewSchedule: { ...reviewSchedule },
+      currentWordId,
       majorFilter,
       themeFilter,
       syncCode: syncCodeValue,
@@ -542,13 +573,16 @@
   /**
    * 合并云端进度（对齐政治页：集合并入，勿无脑 replace）。
    * 云端无进度时不覆盖本机已有 knownIds / reviewSchedule。
-   * 两边都有进度时按 updatedAt 决定筛选条件归属，进度字段始终并集合并。
+   * 两边都有进度时按 updatedAt 决定筛选条件 / 背诵位置归属，进度字段始终并集合并。
+   * 位置：取较新 updatedAt 一侧；云端缺 currentWordId 时保留本机并回传。
    */
   function applyCloudPayload(data, { cloudUpdatedAt = "", replaceFilters = false } = {}) {
     const remoteKnown = sanitizeKnownIds(data.knownIds);
     const remoteSchedule = sanitizeReviewSchedule(data.reviewSchedule);
     const remoteHas = remoteKnown.length > 0 || Object.keys(remoteSchedule).length > 0;
     const localHas = localHasProgress();
+    const localPos = sanitizeCurrentWordId(currentWordId);
+    const remotePos = sanitizeCurrentWordId(data && data.currentWordId);
 
     if (!remoteHas && localHas) {
       // 云端空进度：保留本机，仅同步同步码等非进度字段
@@ -569,11 +603,29 @@
       if (typeof data.majorFilter === "string") majorFilter = data.majorFilter;
       if (typeof data.themeFilter === "string") themeFilter = data.themeFilter;
     }
+
+    let positionNeedsUpload = false;
+    if (remotePos && (!localPos || replaceFilters || cloudNewer)) {
+      currentWordId = remotePos;
+    } else if (!remotePos && localPos) {
+      // 云端无位置：保留本机，稍后回传
+      currentWordId = localPos;
+      positionNeedsUpload = true;
+    } else if (remotePos && localPos && !cloudNewer && !replaceFilters) {
+      currentWordId = localPos;
+    } else if (!remotePos && !localPos) {
+      // 两边都无位置：不动
+    }
+
     if (typeof data.syncCode === "string" && data.syncCode.trim().length >= 4) {
       syncCodeValue = data.syncCode.trim();
       if ($("syncCode")) $("syncCode").value = syncCodeValue;
     }
-    return { skippedEmptyCloud: !remoteHas && localHas, merged: remoteHas && localHas };
+    return {
+      skippedEmptyCloud: !remoteHas && localHas,
+      merged: remoteHas && localHas,
+      positionNeedsUpload,
+    };
   }
 
   function queueAutoUpload() {
@@ -674,7 +726,11 @@
       else touchLocalUpdatedAt();
       save({ skipCloud: true, bumpClock: false });
       renderCard();
-      if (result.merged || (remoteHas && beforeKnown > 0 && knownIds.length > beforeKnown)) {
+      if (
+        result.merged ||
+        result.positionNeedsUpload ||
+        (remoteHas && beforeKnown > 0 && knownIds.length > beforeKnown)
+      ) {
         queueAutoUpload();
       }
       setSyncStatus(syncedStatusText(), opId);
@@ -735,6 +791,7 @@
     queueIndex = 0;
     sessionTotal = queue.length;
     revealed = false;
+    seekToCurrentWord();
   }
 
   function updateStats() {
@@ -902,6 +959,8 @@
         sessionTotal = Math.max(sessionTotal, queue.length);
       }
       queueIndex = queue.indexOf(id);
+      currentWordId = sanitizeCurrentWordId(id);
+      save();
       renderCard();
       // 禁止 window.scrollTo(顶)；仅可选轻微滚到卡片（默认关）
       if (SCROLL_CARD_ON_LIST_PICK) {
