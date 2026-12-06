@@ -538,12 +538,23 @@
     if (!data || typeof data !== "object") return false;
     if (Array.isArray(data.knownIds) && data.knownIds.length > 0) return true;
     if (data.reviewSchedule && typeof data.reviewSchedule === "object") {
-      return Object.keys(data.reviewSchedule).length > 0;
+      if (Object.keys(data.reviewSchedule).length > 0) return true;
     }
+    // 仅点选词卡、尚未答题时云端可能只有 currentWordId，仍算有可合并进度
+    if (sanitizeCurrentWordId(data.currentWordId)) return true;
     return false;
   }
 
   function localHasProgress() {
+    return (
+      knownIds.length > 0 ||
+      Object.keys(reviewSchedule).length > 0 ||
+      !!sanitizeCurrentWordId(currentWordId)
+    );
+  }
+
+  /** 仅已会 / 复习日程（不含位置）；用于决定是否清空本机掌握进度 */
+  function localHasMasteryProgress() {
     return knownIds.length > 0 || Object.keys(reviewSchedule).length > 0;
   }
 
@@ -579,17 +590,18 @@
   function applyCloudPayload(data, { cloudUpdatedAt = "", replaceFilters = false } = {}) {
     const remoteKnown = sanitizeKnownIds(data.knownIds);
     const remoteSchedule = sanitizeReviewSchedule(data.reviewSchedule);
-    const remoteHas = remoteKnown.length > 0 || Object.keys(remoteSchedule).length > 0;
-    const localHas = localHasProgress();
+    // 掌握进度与位置分开：云端可能只有 currentWordId（点选未答题）
+    const remoteHasMastery = remoteKnown.length > 0 || Object.keys(remoteSchedule).length > 0;
+    const localHasMastery = localHasMasteryProgress();
     const localPos = sanitizeCurrentWordId(currentWordId);
     const remotePos = sanitizeCurrentWordId(data && data.currentWordId);
 
-    if (!remoteHas && localHas) {
-      // 云端空进度：保留本机，仅同步同步码等非进度字段
-    } else if (!remoteHas && !localHas) {
+    if (!remoteHasMastery && localHasMastery) {
+      // 云端无掌握进度：保留本机 knownIds / reviewSchedule
+    } else if (!remoteHasMastery && !localHasMastery) {
       knownIds = [];
       reviewSchedule = {};
-    } else if (remoteHas && !localHas) {
+    } else if (remoteHasMastery && !localHasMastery) {
       knownIds = remoteKnown;
       reviewSchedule = mergeReviewSchedule({}, remoteSchedule, knownIds);
     } else {
@@ -599,7 +611,7 @@
     }
 
     const cloudNewer = parseTs(cloudUpdatedAt) >= parseTs(localUpdatedAt);
-    if (replaceFilters || cloudNewer || !localHas) {
+    if (replaceFilters || cloudNewer || !localHasMastery) {
       if (typeof data.majorFilter === "string") majorFilter = data.majorFilter;
       if (typeof data.themeFilter === "string") themeFilter = data.themeFilter;
     }
@@ -622,8 +634,9 @@
       if ($("syncCode")) $("syncCode").value = syncCodeValue;
     }
     return {
-      skippedEmptyCloud: !remoteHas && localHas,
-      merged: remoteHas && localHas,
+      // 云端无掌握进度但本机有：需回传已会，避免「仅位置」云端覆盖时间戳后丢掌握
+      skippedEmptyCloud: !remoteHasMastery && localHasMastery,
+      merged: remoteHasMastery && localHasMastery,
       positionNeedsUpload,
     };
   }
@@ -728,6 +741,7 @@
       renderCard();
       if (
         result.merged ||
+        result.skippedEmptyCloud ||
         result.positionNeedsUpload ||
         (remoteHas && beforeKnown > 0 && knownIds.length > beforeKnown)
       ) {
