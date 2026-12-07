@@ -404,13 +404,6 @@
     <div class="flash-card" id="cardTap">
       <span class="card-num" id="cardNum">#1</span>
       <div id="cardBody" class="phrase-card-body">
-        <div class="card-pair-row card-pair-sentence">
-          <div class="card-pair-en card-phrase-source" id="cardPhraseSource" hidden></div>
-          <div class="card-pair-zh card-sentence-zh">
-            <span class="label">整句意思</span>
-            <p id="cardSentenceZh"></p>
-          </div>
-        </div>
         <div class="card-pair-row card-pair-phrase">
           <div class="card-pair-en">
             <span class="label">英文</span>
@@ -422,11 +415,6 @@
             <div id="cardPhraseZh"></div>
           </div>
         </div>
-        <div class="card-phrase-tip" id="cardPhraseTipWrap" hidden>
-          <span class="label" id="cardPhraseTipLabel">推法</span>
-          <p id="cardPhraseTip"></p>
-        </div>
-        <div class="card-phrase-sub" id="cardPhraseSub"></div>
       </div>
       <div class="card-hint" id="cardHint">点击卡片 · 显示释义</div>
     </div>
@@ -443,7 +431,7 @@
   </div>
 </div>
 
-<script src="ky-theme-words-data.js?v=theme-memo-card-1"></script>
+<script src="ky-theme-words-data.js?v=theme-memo-card-2"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -938,27 +926,14 @@
   function paintCardFace(w) {
     const card = $("cardTap");
     card.classList.remove("recall-say", "recall-sentence", "revealed", "sentence-only");
-    $("cardPhraseSource").hidden = true;
-    $("cardPhraseSource").innerHTML = "";
-    const sentZhEl = $("cardSentenceZh");
-    const sentRow = sentZhEl && sentZhEl.closest(".card-pair-sentence");
-    if (sentZhEl) {
-      sentZhEl.textContent = "";
-      const zhWrap = sentZhEl.closest(".card-sentence-zh") || sentZhEl.parentElement;
-      if (zhWrap) zhWrap.hidden = true;
-    }
-    if (sentRow) sentRow.hidden = true;
     $("cardPhraseEn").innerHTML = `<p class="phrase-line">${escapeHtml(w.en)}</p>`;
-    const tipWrap = $("cardPhraseTipWrap");
     if (cardRevealed) {
       card.classList.add("revealed");
-      if (tipWrap) tipWrap.hidden = false;
       $("cardHint").hidden = true;
       $("cardActions").hidden = false;
       return;
     }
     card.classList.add("recall-say");
-    if (tipWrap) tipWrap.hidden = true;
     $("cardHint").hidden = false;
     $("cardHint").textContent = "先想中文意思 · 点一下核对";
     $("cardActions").hidden = true;
@@ -973,9 +948,6 @@
     $("cardHint").hidden = false;
     cardRevealed = false;
     stopSpeak();
-    if (!browse) {
-      // keep queue as-is; answering mutates it
-    }
     updateStats();
     if (!queue.length) {
       showCardDone();
@@ -992,10 +964,6 @@
     $("cardPhrasePos").innerHTML = `${escapeHtml(w.major || "")}<br/>${escapeHtml(w.theme || "")}`;
     $("cardPhraseLabel").textContent = "中文";
     $("cardPhraseZh").textContent = w.zh;
-    const tipLabel = $("cardPhraseTipLabel");
-    if (tipLabel) tipLabel.textContent = "主题";
-    $("cardPhraseTip").textContent = `${w.major || ""} · ${w.theme || ""}`;
-    $("cardPhraseSub").textContent = `#${w.n} · ${w.theme || ""} · 待背 ${queue.length}`;
     paintCardFace(w);
   }
 
