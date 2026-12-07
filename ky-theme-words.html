@@ -4,11 +4,1028 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>一大作文主题词 · 看中文回忆英文</title>
-<meta http-equiv="refresh" content="0; url=./" />
-<link rel="canonical" href="./" />
-<script>location.replace("./");</script>
+<style>
+  :root {
+    --bg: #f4f7f6; --card: #fff; --teal: #36b59d; --teal-dark: #2a9a85;
+    --text: #1f2a2a; --muted: #6b7a7a; --line: #d7e6e1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; color: var(--text);
+    background: radial-gradient(900px 400px at 0% -10%, #d9f3ec 0%, transparent 50%), var(--bg);
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 12px 12px 32px; }
+  header { margin-bottom: 10px; }
+  h1 { margin: 0; font-size: 1.15rem; }
+  .sub { color: var(--muted); font-size: 0.8rem; margin-top: 4px; line-height: 1.4; }
+  .nav { margin-top: 8px; font-size: 0.82rem; }
+  .nav a { color: var(--teal-dark); font-weight: 650; text-decoration: none; }
+  .nav a:hover { text-decoration: underline; }
+  .stats { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+  .stats b { color: var(--teal-dark); }
+  .filters {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px; margin: 10px 0; display: grid; gap: 8px;
+  }
+  .filters label {
+    display: grid; gap: 4px; font-size: 0.78rem; color: var(--muted); font-weight: 650;
+  }
+  .filters select {
+    width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px;
+    font-size: 0.9rem; color: var(--text); background: #fff; font-family: inherit;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; gap: 8px; }
+  .card-top b { color: var(--teal-dark); }
+  .track { height: 6px; background: #e3efeb; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+  .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #36b59d, #2a9a85); transition: width 0.25s; }
+  .flash {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 12px 36px rgba(42,154,133,0.1);
+    /* 预留翻开英文后的高度，避免下方词表被顶得乱跳 */
+    min-height: 340px; padding: 24px 18px 36px;
+    text-align: center; cursor: pointer; position: relative;
+  }
+  .flash .tag {
+    position: absolute; top: 12px; left: 14px; right: 14px; font-size: 0.72rem; font-weight: 700;
+    color: #fff; background: var(--teal); padding: 3px 10px; border-radius: 999px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: fit-content; max-width: calc(100% - 28px);
+  }
+  .flash .zh {
+    font-size: clamp(1.15rem, 5vw, 1.5rem); font-weight: 750; color: var(--text);
+    line-height: 1.45; margin-top: 28px;
+  }
+  .flash .hint { margin-top: 16px; font-size: 0.82rem; color: var(--muted); }
+  .flash .en-row {
+    display: none; margin-top: 14px; padding: 12px 14px; text-align: left;
+    background: #e8f6f2; border: 1px solid #b9e2d6; border-radius: 12px;
+    align-items: flex-start; gap: 10px;
+  }
+  .flash .en {
+    flex: 1; min-width: 0; font-size: 1rem; line-height: 1.5;
+    color: var(--teal-dark); font-weight: 700;
+  }
+  .flash .speak-btn {
+    flex-shrink: 0; appearance: none; border: 1px solid #9fd4c5; background: #fff;
+    color: var(--teal-dark); border-radius: 8px; padding: 6px 10px;
+    font-weight: 700; font-size: 0.78rem; cursor: pointer; font-family: inherit;
+  }
+  .flash .speak-btn:hover { background: #f2fbf8; }
+  /* overlay：不占文档流，朗读提示不会撑开卡片 */
+  .flash .speak-status {
+    position: absolute; left: 14px; right: 14px; bottom: 10px;
+    margin: 0; font-size: 0.75rem; color: var(--muted);
+    opacity: 0; pointer-events: none; text-align: center;
+    transition: opacity 0.15s ease;
+  }
+  .flash .speak-status.show { opacity: 1; }
+  .flash .speak-status.err { color: #c0392b; }
+  .flash.open .en-row { display: flex; }
+  .flash.open .hint { display: none; }
+  /* 始终占位，翻开时仅显隐，避免答题按钮弹出把词表顶下去 */
+  .actions {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px;
+    visibility: hidden; pointer-events: none;
+  }
+  .actions.show { visibility: visible; pointer-events: auto; }
+  .actions button { padding: 12px 6px; border: 0; border-radius: 12px; font-weight: 700; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
+  .act-forgot { background: #fdecea; color: #c0392b; }
+  .act-vague { background: #fff6e5; color: #b8860b; }
+  .act-know { background: #e8f6f2; color: #1a7a66; }
+  .done {
+    display: none; text-align: center; padding: 28px 16px; background: var(--card);
+    border: 1px dashed var(--line); border-radius: 14px; color: var(--muted);
+  }
+  .done b { display: block; color: var(--teal-dark); margin-bottom: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+  button.tool {
+    appearance: none; border: 1px solid var(--line); background: #fff; border-radius: 8px;
+    padding: 6px 12px; font-weight: 700; font-size: 0.8rem; cursor: pointer; color: var(--muted); font-family: inherit;
+  }
+  button.tool-primary { background: var(--teal); color: #fff; border-color: transparent; }
+  .sync-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px; margin: 0 0 10px; font-size: 0.8rem;
+  }
+  .sync-bar label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 650; }
+  .sync-bar input {
+    width: 120px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px;
+    font-size: 0.85rem; color: var(--text); font-family: inherit; background: #fff;
+  }
+  .sync-bar .sync-help { width: 100%; margin: 0; color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
+  #syncStatus { color: var(--teal-dark); font-size: 0.75rem; min-height: 1em; }
+  .list-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .list-panel h2 { margin: 0 0 8px; font-size: 0.9rem; color: var(--teal-dark); }
+  .word-row {
+    display: grid; grid-template-columns: 36px 1fr; gap: 8px; padding: 8px 4px;
+    border-bottom: 1px solid #eef4f2; font-size: 0.82rem; cursor: pointer;
+  }
+  .word-row:last-child { border-bottom: 0; }
+  .word-row.known { opacity: 0.55; }
+  .word-row .idx { color: var(--teal-dark); font-weight: 700; }
+  .word-row .zh { font-weight: 650; color: var(--text); }
+  .word-row .en { color: var(--muted); margin-top: 2px; font-size: 0.78rem; }
+</style>
 </head>
 <body>
-<p>主题词已迁至首页，正在跳转… <a href="./">打开首页</a></p>
+<div class="wrap">
+  <header>
+    <h1>一大作文主题词 · 看中文回忆英文</h1>
+    <div class="sub">筛选版（非首页）· 先看中文 → 点卡片翻出英文 · 可按大类 / 小主题筛选 · 共 1115 条</div>
+    <div class="sub" style="margin-top:6px;">
+      <a href="./" style="color:var(--teal-dark);font-weight:650;text-decoration:none;">← 返回墨墨卡片首页</a>
+      · <a href="vocab.html" style="color:var(--teal-dark);font-weight:650;text-decoration:none;">红宝书短语卡</a>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="filters">
+    <label>大类
+      <select id="majorSelect"></select>
+    </label>
+    <label>小主题
+      <select id="themeSelect"></select>
+    </label>
+  </div>
+
+  <div class="sync-bar" aria-label="跨设备进度同步">
+    <label>同步码 <input id="syncCode" type="password" autocomplete="off" placeholder="至少 4 位" /></label>
+    <button type="button" class="tool tool-primary" id="btnCloudUp">上传</button>
+    <button type="button" class="tool" id="btnCloudDown">拉取</button>
+    <span id="syncStatus" role="status"></span>
+    <p class="sync-help">换设备：旧机先「上传」，新机同同步码「拉取」。主题词进度单独保存，不与红宝书短语卡 / 311 / 政治串号。</p>
+  </div>
+
+  <div class="card-top">
+    <span>进度 <b id="cardProgress">0 / 0</b></span>
+    <button type="button" class="tool" id="btnResetScope">清空当前范围已会</button>
+  </div>
+  <div class="track"><div class="fill" id="progressFill"></div></div>
+
+  <div class="flash" id="flash">
+    <span class="tag" id="scopeTag">全部</span>
+    <div class="zh" id="cardZh"></div>
+    <div class="hint" id="cardHint">点击卡片 · 显示英文</div>
+    <div class="en-row" id="cardEnRow">
+      <div class="en" id="cardEn"></div>
+      <button type="button" class="speak-btn" id="btnSpeak" aria-label="朗读英文">朗读</button>
+    </div>
+    <div class="speak-status" id="speakStatus" aria-live="polite"></div>
+  </div>
+  <audio id="audioPlayer" preload="none"></audio>
+
+  <div class="actions" id="actions">
+    <button type="button" class="act-forgot" data-act="forgot">不认识</button>
+    <button type="button" class="act-vague" data-act="vague">熟悉</button>
+    <button type="button" class="act-know" data-act="know">认识</button>
+  </div>
+
+  <div class="done" id="done">
+    <b id="doneTitle">当前范围背完了</b>
+    <span>可切换大类 / 小主题继续，或点「重新背当前范围」。</span>
+    <div class="row">
+      <button type="button" class="tool tool-primary" id="btnReload">重新背当前范围</button>
+    </div>
+  </div>
+
+  <div class="list-panel">
+    <h2 id="listTitle">词表</h2>
+    <div id="wordList"></div>
+  </div>
+</div>
+
+<script src="ky-theme-words-data.js"></script>
+<script>
+(function () {
+  const DATA = window.KY_THEME_DATA;
+  const STORAGE_KEY = "ky_theme_words_memo_v1";
+  const DATA_VERSION = DATA.wordCount;
+  const APP_ID = "ky-theme-words";
+  const SYNC_NAMESPACE = "ky:theme-words:";
+  const DEFAULT_SYNC_CODE = "1234";
+  const SB_URL = "https://drtkvfcjbwvqpgolkwur.supabase.co";
+  const SB_KEY = "sb_publishable_GFoECb3NXu0jHUUP3krFjQ_JgLLeUxH";
+  const $ = (id) => document.getElementById(id);
+
+  const WORDS = DATA.words;
+  const MAJORS = DATA.majors;
+
+  let majorFilter = "";
+  let themeFilter = "";
+  let knownIds = [];
+  let reviewSchedule = {};
+  /** 当前背到的词 id（跨设备同步用；比 queueIndex 稳，因队列会重建） */
+  let currentWordId = null;
+  let syncCodeValue = DEFAULT_SYNC_CODE;
+  let localUpdatedAt = "";
+  let queue = [];
+  let queueIndex = 0;
+  let sessionTotal = 0;
+  let revealed = false;
+  let autoUploadTimer = null;
+  let bootDone = false;
+  let syncOpId = 0;
+
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function addDays(dateKey, days) {
+    const [y, mo, da] = dateKey.split("-").map(Number);
+    const t = new Date(y, mo - 1, da + days);
+    return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  }
+
+  let speakGen = 0;
+  /** 词表点选后是否轻微滚到卡片；默认关，避免页面来回跳 */
+  const SCROLL_CARD_ON_LIST_PICK = false;
+
+  function setSpeakStatus(msg, isErr) {
+    const el = $("speakStatus");
+    if (!el) return;
+    if (!msg) {
+      el.textContent = "";
+      el.classList.remove("show", "err");
+      return;
+    }
+    el.textContent = msg;
+    el.classList.add("show");
+    el.classList.toggle("err", !!isErr);
+  }
+
+  /**
+   * 同一次用户手势内优先 audio.play() 有道 dictvoice（type=2 → type=1）；
+   * 仅当 play() reject / onerror 全失败时再 speechSynthesis 回退。
+   * 禁止有道 onplay 无条件 cancel 系统声（会两边都没声）。
+   */
+  function speak(text) {
+    if (!text) return;
+    stopSpeak();
+    const gen = ++speakGen;
+    setSpeakStatus("正在朗读…", false);
+    const urls = [
+      "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2",
+      "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=1",
+    ];
+    let idx = 0;
+    let attempt = 0;
+    const tryUrl = () => {
+      if (gen !== speakGen) return;
+      if (idx >= urls.length) {
+        const ok = speakWithBrowser(text, gen);
+        if (!ok) setSpeakStatus("朗读失败", true);
+        return;
+      }
+      const myAttempt = ++attempt;
+      const player = $("audioPlayer");
+      const url = urls[idx++];
+      const fail = () => {
+        if (gen !== speakGen || myAttempt !== attempt) return;
+        tryUrl();
+      };
+      player.onerror = fail;
+      player.onplay = null; // 勿在有道开播时 cancel 系统声
+      player.onended = () => {
+        if (gen !== speakGen) return;
+        setSpeakStatus("", false);
+      };
+      player.oncanplay = null;
+      player.src = url;
+      player.load();
+      // 必须在同一次用户手势里同步调用 play()，否则手机/微信会拦截
+      const p = player.play();
+      if (p && typeof p.catch === "function") p.catch(fail);
+    };
+    tryUrl();
+  }
+
+  function speakWithBrowser(text, gen) {
+    if (!window.speechSynthesis) return false;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text));
+      u.lang = "en-US";
+      u.rate = 0.9;
+      u.volume = 1;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const en =
+        voices.find((v) => /en-US/i.test(v.lang)) ||
+        voices.find((v) => /^en/i.test(v.lang));
+      if (en) u.voice = en;
+      u.onend = () => {
+        if (gen !== speakGen) return;
+        setSpeakStatus("", false);
+      };
+      u.onerror = () => {
+        if (gen !== speakGen) return;
+        setSpeakStatus("朗读失败", true);
+      };
+      try { window.speechSynthesis.resume(); } catch (e) {}
+      // 回退路径也尽量同步 speak，避免再丢一次手势
+      window.speechSynthesis.speak(u);
+      setSpeakStatus("正在朗读…", false);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function stopSpeak() {
+    speakGen += 1;
+    try {
+      const player = $("audioPlayer");
+      player.onerror = null;
+      player.onplay = null;
+      player.onended = null;
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+    } catch (e) {}
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    setSpeakStatus("", false);
+  }
+
+  function currentEn() {
+    if (!queue.length) return "";
+    const w = wordById(queue[queueIndex]);
+    return w && w.en ? w.en : "";
+  }
+
+  function isAvailable(id) {
+    if (knownIds.includes(id)) return false;
+    const due = reviewSchedule[id];
+    if (!due) return true;
+    return due <= todayKey();
+  }
+
+  function wordById(id) {
+    return WORDS.find((w) => w.id === id);
+  }
+
+  function scopedWords() {
+    return WORDS.filter((w) => {
+      if (majorFilter && w.major !== majorFilter) return false;
+      if (themeFilter && w.theme !== themeFilter) return false;
+      return true;
+    });
+  }
+
+  function scopeLabel() {
+    if (themeFilter) return themeFilter;
+    if (majorFilter) return majorFilter.replace(/^[一二三四五六七八九十]+、/, "");
+    return "全部主题词";
+  }
+
+  function touchLocalUpdatedAt(iso) {
+    localUpdatedAt = iso || new Date().toISOString();
+  }
+
+  function sanitizeCurrentWordId(id) {
+    const n = Number(id);
+    return n && wordById(n) ? n : null;
+  }
+
+  /** 把当前队列位置写入 currentWordId（队列空则保留原值，避免被空队列抹掉） */
+  function captureCurrentWordId() {
+    if (!queue.length) return;
+    if (queueIndex < 0 || queueIndex >= queue.length) return;
+    const id = sanitizeCurrentWordId(queue[queueIndex]);
+    if (id) currentWordId = id;
+  }
+
+  /** 重建队列后定位到已保存的词；不在队列里则从队首开始，不抹掉 currentWordId */
+  function seekToCurrentWord() {
+    const id = sanitizeCurrentWordId(currentWordId);
+    if (!id || !queue.length) {
+      queueIndex = 0;
+      return;
+    }
+    const idx = queue.indexOf(id);
+    queueIndex = idx >= 0 ? idx : 0;
+  }
+
+  function save({ skipCloud, bumpClock = true } = {}) {
+    if ($("syncCode")) syncCodeValue = ($("syncCode").value || "").trim() || syncCodeValue;
+    captureCurrentWordId();
+    if (bumpClock) touchLocalUpdatedAt();
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        dataVersion: DATA_VERSION,
+        knownIds,
+        reviewSchedule,
+        currentWordId,
+        majorFilter,
+        themeFilter,
+        syncCode: syncCodeValue,
+        updatedAt: localUpdatedAt,
+      })
+    );
+    if (!skipCloud) queueAutoUpload();
+  }
+
+  function load() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      const versionMismatch =
+        data.dataVersion != null && data.dataVersion !== DATA_VERSION;
+      // dataVersion 不匹配时仍保留本机进度，只提示；勿静默清空
+      if (Array.isArray(data.knownIds)) {
+        knownIds = data.knownIds.map(Number).filter((id) => wordById(id));
+      }
+      if (data.reviewSchedule && typeof data.reviewSchedule === "object") {
+        const next = {};
+        for (const [k, v] of Object.entries(data.reviewSchedule)) {
+          const id = Number(k);
+          if (id && wordById(id) && typeof v === "string") next[id] = v;
+        }
+        reviewSchedule = next;
+      }
+      currentWordId = sanitizeCurrentWordId(data.currentWordId);
+      if (typeof data.majorFilter === "string") majorFilter = data.majorFilter;
+      if (typeof data.themeFilter === "string") themeFilter = data.themeFilter;
+      if (typeof data.syncCode === "string" && data.syncCode.trim().length >= 4) {
+        syncCodeValue = data.syncCode.trim();
+      }
+      if (typeof data.updatedAt === "string" && data.updatedAt) localUpdatedAt = data.updatedAt;
+      if (versionMismatch) {
+        const localCount = knownIds.length;
+        setTimeout(() => {
+          alert(
+            `本机词表版本（${data.dataVersion}）与当前页（${DATA_VERSION}）不一致，已保留本机已会 ${localCount} 词，未清空。建议核对词表后重新上传云端。`
+          );
+        }, 0);
+      }
+    } catch (e) {}
+  }
+
+  function nextSyncOp() {
+    syncOpId += 1;
+    return syncOpId;
+  }
+
+  function setSyncStatus(msg, opId) {
+    if (opId != null && opId !== syncOpId) return;
+    const el = $("syncStatus");
+    if (!el) return;
+    const next = msg || "";
+    if (el.textContent === next) return;
+    el.textContent = next;
+  }
+
+  function syncedStatusText() {
+    return `已同步 · ${new Date().toLocaleTimeString()}`;
+  }
+
+  function syncHeaders(extra) {
+    return Object.assign(
+      {
+        apikey: SB_KEY,
+        Authorization: "Bearer " + SB_KEY,
+        "Content-Type": "application/json",
+      },
+      extra || {}
+    );
+  }
+
+  function resolveSyncCode({ prompt = true } = {}) {
+    const code = String(($("syncCode") && $("syncCode").value) || syncCodeValue || "").trim();
+    if (code.length < 4) {
+      if (prompt) alert("请设置至少 4 位的同步码；电脑和手机需要使用同一个同步码。");
+      return "";
+    }
+    syncCodeValue = code;
+    if ($("syncCode")) $("syncCode").value = code;
+    save({ skipCloud: true, bumpClock: false });
+    return SYNC_NAMESPACE + code;
+  }
+
+  function buildCloudPayload() {
+    captureCurrentWordId();
+    return {
+      app: APP_ID,
+      version: 1,
+      dataVersion: DATA_VERSION,
+      knownIds: knownIds.slice(),
+      reviewSchedule: { ...reviewSchedule },
+      currentWordId,
+      majorFilter,
+      themeFilter,
+      syncCode: syncCodeValue,
+    };
+  }
+
+  function sanitizeKnownIds(ids) {
+    if (!Array.isArray(ids)) return [];
+    return [...new Set(ids.map(Number).filter((id) => id && wordById(id)))].sort((a, b) => a - b);
+  }
+
+  function sanitizeReviewSchedule(schedule) {
+    const next = {};
+    if (!schedule || typeof schedule !== "object") return next;
+    for (const [k, v] of Object.entries(schedule)) {
+      const id = Number(k);
+      if (id && wordById(id) && typeof v === "string") next[id] = v;
+    }
+    return next;
+  }
+
+  function cloudHasProgress(data) {
+    if (!data || typeof data !== "object") return false;
+    if (Array.isArray(data.knownIds) && data.knownIds.length > 0) return true;
+    if (data.reviewSchedule && typeof data.reviewSchedule === "object") {
+      if (Object.keys(data.reviewSchedule).length > 0) return true;
+    }
+    // 仅点选词卡、尚未答题时云端可能只有 currentWordId，仍算有可合并进度
+    if (sanitizeCurrentWordId(data.currentWordId)) return true;
+    return false;
+  }
+
+  function localHasProgress() {
+    return (
+      knownIds.length > 0 ||
+      Object.keys(reviewSchedule).length > 0 ||
+      !!sanitizeCurrentWordId(currentWordId)
+    );
+  }
+
+  /** 仅已会 / 复习日程（不含位置）；用于决定是否清空本机掌握进度 */
+  function localHasMasteryProgress() {
+    return knownIds.length > 0 || Object.keys(reviewSchedule).length > 0;
+  }
+
+  function mergeKnownIds(local, remote) {
+    return sanitizeKnownIds([...(local || []), ...(remote || [])]);
+  }
+
+  /** 复习日程按到期日取较晚者；已会词从日程中去掉 */
+  function mergeReviewSchedule(local, remote, known) {
+    const merged = { ...sanitizeReviewSchedule(local) };
+    const incoming = sanitizeReviewSchedule(remote);
+    for (const [id, due] of Object.entries(incoming)) {
+      if (!merged[id] || String(due) > String(merged[id])) merged[id] = due;
+    }
+    const knownSet = new Set(known || []);
+    for (const id of Object.keys(merged)) {
+      if (knownSet.has(Number(id))) delete merged[id];
+    }
+    return merged;
+  }
+
+  function parseTs(value) {
+    const t = Date.parse(value || "");
+    return Number.isFinite(t) ? t : 0;
+  }
+
+  /**
+   * 合并云端进度（对齐政治页：集合并入，勿无脑 replace）。
+   * 云端无进度时不覆盖本机已有 knownIds / reviewSchedule。
+   * 两边都有进度时按 updatedAt 决定筛选条件 / 背诵位置归属，进度字段始终并集合并。
+   * 位置：取较新 updatedAt 一侧；云端缺 currentWordId 时保留本机并回传。
+   */
+  function applyCloudPayload(data, { cloudUpdatedAt = "", replaceFilters = false } = {}) {
+    const remoteKnown = sanitizeKnownIds(data.knownIds);
+    const remoteSchedule = sanitizeReviewSchedule(data.reviewSchedule);
+    // 掌握进度与位置分开：云端可能只有 currentWordId（点选未答题）
+    const remoteHasMastery = remoteKnown.length > 0 || Object.keys(remoteSchedule).length > 0;
+    const localHasMastery = localHasMasteryProgress();
+    const localPos = sanitizeCurrentWordId(currentWordId);
+    const remotePos = sanitizeCurrentWordId(data && data.currentWordId);
+
+    if (!remoteHasMastery && localHasMastery) {
+      // 云端无掌握进度：保留本机 knownIds / reviewSchedule
+    } else if (!remoteHasMastery && !localHasMastery) {
+      knownIds = [];
+      reviewSchedule = {};
+    } else if (remoteHasMastery && !localHasMastery) {
+      knownIds = remoteKnown;
+      reviewSchedule = mergeReviewSchedule({}, remoteSchedule, knownIds);
+    } else {
+      // 两边都有：并集合并（避免空/少的云端冲掉本机）
+      knownIds = mergeKnownIds(knownIds, remoteKnown);
+      reviewSchedule = mergeReviewSchedule(reviewSchedule, remoteSchedule, knownIds);
+    }
+
+    const cloudNewer = parseTs(cloudUpdatedAt) >= parseTs(localUpdatedAt);
+    if (replaceFilters || cloudNewer || !localHasMastery) {
+      if (typeof data.majorFilter === "string") majorFilter = data.majorFilter;
+      if (typeof data.themeFilter === "string") themeFilter = data.themeFilter;
+    }
+
+    let positionNeedsUpload = false;
+    if (remotePos && (!localPos || replaceFilters || cloudNewer)) {
+      currentWordId = remotePos;
+    } else if (!remotePos && localPos) {
+      // 云端无位置：保留本机，稍后回传
+      currentWordId = localPos;
+      positionNeedsUpload = true;
+    } else if (remotePos && localPos && !cloudNewer && !replaceFilters) {
+      currentWordId = localPos;
+    } else if (!remotePos && !localPos) {
+      // 两边都无位置：不动
+    }
+
+    if (typeof data.syncCode === "string" && data.syncCode.trim().length >= 4) {
+      syncCodeValue = data.syncCode.trim();
+      if ($("syncCode")) $("syncCode").value = syncCodeValue;
+    }
+    return {
+      // 云端无掌握进度但本机有：需回传已会，避免「仅位置」云端覆盖时间戳后丢掌握
+      skippedEmptyCloud: !remoteHasMastery && localHasMastery,
+      merged: remoteHasMastery && localHasMastery,
+      positionNeedsUpload,
+    };
+  }
+
+  function queueAutoUpload() {
+    if (!bootDone) return;
+    clearTimeout(autoUploadTimer);
+    autoUploadTimer = setTimeout(() => uploadProgress({ automatic: true }), 700);
+  }
+
+  async function uploadProgress({ automatic = false } = {}) {
+    const code = resolveSyncCode({ prompt: !automatic });
+    if (!code) return;
+    // 手动上传时取消排队中的自动上传，避免状态来回覆盖
+    if (!automatic) clearTimeout(autoUploadTimer);
+    const opId = nextSyncOp();
+    if (!automatic) setSyncStatus("正在上传…", opId);
+    const stampedAt = new Date().toISOString();
+    try {
+      const response = await fetch(`${SB_URL}/rest/v1/vocab_progress?on_conflict=sync_code`, {
+        method: "POST",
+        headers: syncHeaders({ Prefer: "resolution=merge-duplicates,return=minimal" }),
+        body: JSON.stringify({
+          sync_code: code,
+          payload: buildCloudPayload(),
+          updated_at: stampedAt,
+        }),
+      });
+      if (!response.ok) throw new Error((await response.text()) || `HTTP ${response.status}`);
+      touchLocalUpdatedAt(stampedAt);
+      save({ skipCloud: true, bumpClock: false });
+      setSyncStatus(syncedStatusText(), opId);
+      if (!automatic) alert("已上传到云端。另一台设备用同一同步码点「拉取」即可。");
+    } catch (error) {
+      setSyncStatus("上传失败", opId);
+      if (!automatic) alert(`上传失败：${error.message || error}`);
+    }
+  }
+
+  async function downloadProgress({ automatic = false } = {}) {
+    const code = resolveSyncCode({ prompt: !automatic });
+    if (!code) return false;
+    // 新拉取抢占排队中的自动上传；本机更新回传会在下方重新 queue
+    clearTimeout(autoUploadTimer);
+    const opId = nextSyncOp();
+    if (!automatic) setSyncStatus("正在拉取…", opId);
+    try {
+      const url = `${SB_URL}/rest/v1/vocab_progress?sync_code=eq.${encodeURIComponent(code)}&select=payload,updated_at`;
+      const response = await fetch(url, { headers: syncHeaders() });
+      if (!response.ok) throw new Error((await response.text()) || `HTTP ${response.status}`);
+      const rows = await response.json();
+      const row = rows[0];
+      const data = row && row.payload;
+      if (!data || data.app !== APP_ID) {
+        setSyncStatus("云端暂无记录", opId);
+        if (!automatic) alert("云端还没有这个同步码的主题词进度，请先在已有记录的设备上上传。");
+        return false;
+      }
+      if (data.dataVersion !== DATA_VERSION) {
+        setSyncStatus("云端词表版本不匹配", opId);
+        if (!automatic) {
+          alert(
+            `云端词表版本（${data.dataVersion}）与当前页（${DATA_VERSION}）不一致，已跳过拉取，本机进度未改动。请在本机重新背后上传覆盖。`
+          );
+        }
+        return false;
+      }
+      const cloudUpdatedAt = typeof row.updated_at === "string" ? row.updated_at : "";
+      const remoteHas = cloudHasProgress(data);
+      const localHas = localHasProgress();
+      if (!remoteHas && localHas) {
+        // 云端空/无 knownIds：不得覆盖本机；排队把本机进度回传
+        setSyncStatus("云端无进度，已保留本机", opId);
+        queueAutoUpload();
+        if (!automatic) {
+          alert(`云端该同步码暂无已会进度，已保留本机已会 ${knownIds.length} 词，并准备回传云端。`);
+        }
+        return false;
+      }
+      if (
+        automatic &&
+        localUpdatedAt &&
+        cloudUpdatedAt &&
+        parseTs(localUpdatedAt) > parseTs(cloudUpdatedAt)
+      ) {
+        // 本机较新：不写中间态，直接排队回传
+        queueAutoUpload();
+        return false;
+      }
+      const beforeKnown = knownIds.length;
+      const result = applyCloudPayload(data, {
+        cloudUpdatedAt,
+        replaceFilters: !automatic,
+      });
+      fillFilters();
+      rebuildQueue();
+      // 合并后取两边较新时间戳，避免本机看起来“变旧”
+      const newest = Math.max(parseTs(localUpdatedAt), parseTs(cloudUpdatedAt));
+      if (newest) touchLocalUpdatedAt(new Date(newest).toISOString());
+      else touchLocalUpdatedAt();
+      save({ skipCloud: true, bumpClock: false });
+      renderCard();
+      if (
+        result.merged ||
+        result.skippedEmptyCloud ||
+        result.positionNeedsUpload ||
+        (remoteHas && beforeKnown > 0 && knownIds.length > beforeKnown)
+      ) {
+        queueAutoUpload();
+      }
+      setSyncStatus(syncedStatusText(), opId);
+      if (!automatic) {
+        alert(
+          result.merged
+            ? `已与云端合并：已会 ${knownIds.length} 词。`
+            : `云端进度已恢复：已会 ${knownIds.length} 词。`
+        );
+      }
+      return true;
+    } catch (error) {
+      setSyncStatus("拉取失败", opId);
+      if (!automatic) alert(`拉取失败：${error.message || error}`);
+      return false;
+    }
+  }
+
+  function themesForMajor(major) {
+    if (!major) return DATA.themes;
+    return DATA.themes.filter((t) => t.major === major);
+  }
+
+  function fillFilters() {
+    const majorSel = $("majorSelect");
+    majorSel.innerHTML =
+      `<option value="">全部大类（${WORDS.length}）</option>` +
+      MAJORS.map((m) => {
+        const n = WORDS.filter((w) => w.major === m).length;
+        return `<option value="${escapeHtml(m)}">${escapeHtml(m)}（${n}）</option>`;
+      }).join("");
+    majorSel.value = majorFilter;
+
+    const themeSel = $("themeSelect");
+    const themes = themesForMajor(majorFilter);
+    const themeCount = (theme) =>
+      WORDS.filter((w) => (!majorFilter || w.major === majorFilter) && w.theme === theme).length;
+    themeSel.innerHTML =
+      `<option value="">全部小主题（${scopedWords().length || WORDS.filter((w) => !majorFilter || w.major === majorFilter).length}）</option>` +
+      themes
+        .map((t) => `<option value="${escapeHtml(t.theme)}">${escapeHtml(t.theme)}（${themeCount(t.theme)}）</option>`)
+        .join("");
+    if (themeFilter && !themes.some((t) => t.theme === themeFilter)) themeFilter = "";
+    themeSel.value = themeFilter;
+  }
+
+  function rebuildQueue() {
+    const scope = scopedWords();
+    const due = Object.keys(reviewSchedule)
+      .map(Number)
+      .filter((id) => {
+        const w = wordById(id);
+        return w && scope.some((s) => s.id === id) && isAvailable(id) && reviewSchedule[id] <= todayKey();
+      })
+      .sort((a, b) => a - b);
+    const rest = scope.filter((w) => isAvailable(w.id) && !due.includes(w.id)).map((w) => w.id);
+    queue = due.concat(rest);
+    queueIndex = 0;
+    sessionTotal = queue.length;
+    revealed = false;
+    seekToCurrentWord();
+  }
+
+  function updateStats() {
+    const scope = scopedWords();
+    const known = scope.filter((w) => knownIds.includes(w.id)).length;
+    $("stats").innerHTML = `${escapeHtml(scopeLabel())} · 已会 <b>${known}</b> / ${scope.length} · 待背 <b>${queue.length}</b> · 全库 ${DATA.wordCount}`;
+  }
+
+  function renderList() {
+    const scope = scopedWords();
+    $("listTitle").textContent = scopeLabel() + " · 词表（" + scope.length + "）";
+    $("wordList").innerHTML = scope
+      .map((w, i) => {
+        const cls = knownIds.includes(w.id) ? "word-row known" : "word-row";
+        return `<div class="${cls}" data-id="${w.id}"><div class="idx">${i + 1}</div><div><div class="zh">${escapeHtml(w.zh)}</div><div class="en">${escapeHtml(w.en)}</div></div></div>`;
+      })
+      .join("");
+  }
+
+  function showDone() {
+    stopSpeak();
+    $("flash").style.display = "none";
+    $("actions").classList.remove("show");
+    $("actions").style.display = "none"; // 完成态不占答题区高度
+    $("done").style.display = "block";
+    $("cardProgress").textContent = "完成";
+    $("progressFill").style.width = "100%";
+  }
+
+  function renderCard() {
+    stopSpeak();
+    $("done").style.display = "none";
+    $("flash").style.display = "block";
+    $("actions").style.display = "";
+    $("actions").classList.remove("show");
+    $("flash").classList.remove("open");
+    revealed = false;
+
+    if (!queue.length) {
+      showDone();
+      updateStats();
+      renderList();
+      return;
+    }
+
+    if (queueIndex >= queue.length) queueIndex = 0;
+    const w = wordById(queue[queueIndex]);
+    if (!w) {
+      queue.splice(queueIndex, 1);
+      renderCard();
+      return;
+    }
+
+    const done = sessionTotal - queue.length;
+    $("cardProgress").textContent = `${done + 1} / ${sessionTotal}`;
+    $("progressFill").style.width = (sessionTotal ? Math.round((done / sessionTotal) * 100) : 0) + "%";
+    $("scopeTag").textContent = (w.theme || scopeLabel()) + " · #" + w.n;
+    $("cardZh").textContent = w.zh;
+    $("cardEn").textContent = w.en;
+    updateStats();
+    renderList();
+  }
+
+  function onReveal() {
+    if (!queue.length || revealed) return;
+    revealed = true;
+    $("flash").classList.add("open");
+    $("actions").classList.add("show");
+    speak(currentEn());
+  }
+
+  function onAnswer(act) {
+    if (!queue.length || !revealed) return;
+    stopSpeak();
+    const id = queue[queueIndex];
+    if (act === "know") {
+      knownIds = knownIds.filter((x) => x !== id).concat(id);
+      delete reviewSchedule[id];
+      queue.splice(queueIndex, 1);
+    } else if (act === "vague") {
+      // 从列表重开已会词后点「熟悉」时，需移出 knownIds，否则 isAvailable 会永久排除
+      knownIds = knownIds.filter((x) => x !== id);
+      reviewSchedule[id] = addDays(todayKey(), 0);
+      queue.splice(queueIndex, 1);
+      queue.push(id);
+    } else {
+      // 同上：点「不认识」也必须清掉已会标记，否则刷新后不再入队
+      knownIds = knownIds.filter((x) => x !== id);
+      reviewSchedule[id] = addDays(todayKey(), 1);
+      queue.splice(queueIndex, 1);
+      const insertAt = Math.min(queue.length, 2 + Math.floor(Math.random() * 3));
+      queue.splice(insertAt, 0, id);
+    }
+    save();
+    revealed = false;
+    renderCard();
+  }
+
+  function applyFilters(rebuild) {
+    fillFilters();
+    if (rebuild) rebuildQueue();
+    save();
+    renderCard();
+  }
+
+  function bind() {
+    $("majorSelect").addEventListener("change", (e) => {
+      majorFilter = e.target.value;
+      themeFilter = "";
+      applyFilters(true);
+    });
+    $("themeSelect").addEventListener("change", (e) => {
+      themeFilter = e.target.value;
+      applyFilters(true);
+    });
+    $("flash").addEventListener("click", (e) => {
+      if (e.target.closest("#btnSpeak")) return;
+      onReveal();
+    });
+    $("btnSpeak").addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!revealed) {
+        onReveal(); // 未翻开：先翻开（内含朗读）
+        return;
+      }
+      speak(currentEn()); // 已翻开：可再读
+    });
+    $("actions").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-act]");
+      if (!btn) return;
+      onAnswer(btn.dataset.act);
+    });
+    window.addEventListener("pagehide", stopSpeak);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") stopSpeak();
+    });
+    $("btnReload").addEventListener("click", () => {
+      const scopeIds = new Set(scopedWords().map((w) => w.id));
+      knownIds = knownIds.filter((id) => !scopeIds.has(id));
+      Object.keys(reviewSchedule).forEach((k) => {
+        if (scopeIds.has(+k)) delete reviewSchedule[k];
+      });
+      rebuildQueue();
+      save();
+      renderCard();
+    });
+    $("btnResetScope").addEventListener("click", () => {
+      if (!confirm("清空当前筛选范围的已会记录？")) return;
+      const scopeIds = new Set(scopedWords().map((w) => w.id));
+      knownIds = knownIds.filter((id) => !scopeIds.has(id));
+      Object.keys(reviewSchedule).forEach((k) => {
+        if (scopeIds.has(+k)) delete reviewSchedule[k];
+      });
+      rebuildQueue();
+      save();
+      renderCard();
+    });
+    $("wordList").addEventListener("click", (e) => {
+      const row = e.target.closest(".word-row");
+      if (!row) return;
+      const id = +row.dataset.id;
+      if (!queue.includes(id)) {
+        queue.unshift(id);
+        sessionTotal = Math.max(sessionTotal, queue.length);
+      }
+      queueIndex = queue.indexOf(id);
+      currentWordId = sanitizeCurrentWordId(id);
+      save();
+      renderCard();
+      // 禁止 window.scrollTo(顶)；仅可选轻微滚到卡片（默认关）
+      if (SCROLL_CARD_ON_LIST_PICK) {
+        const card = $("flash");
+        if (card && typeof card.scrollIntoView === "function") {
+          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.target.matches("input, select, textarea")) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (!revealed) onReveal();
+      } else if (e.key === "1") onAnswer("forgot");
+      else if (e.key === "2") onAnswer("vague");
+      else if (e.key === "3") onAnswer("know");
+    });
+
+    const syncInput = $("syncCode");
+    if (syncInput) {
+      syncInput.value = syncCodeValue;
+      syncInput.addEventListener("change", () => {
+        syncCodeValue = syncInput.value.trim();
+        save({ skipCloud: true });
+        if (bootDone && syncCodeValue.length >= 4) downloadProgress({ automatic: true });
+      });
+    }
+    $("btnCloudUp").addEventListener("click", () => uploadProgress());
+    $("btnCloudDown").addEventListener("click", () => downloadProgress());
+  }
+
+  async function boot() {
+    load();
+    fillFilters();
+    rebuildQueue();
+    bind();
+    if (window.speechSynthesis) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+    renderCard();
+    bootDone = true;
+    if (syncCodeValue.length >= 4) await downloadProgress({ automatic: true });
+  }
+
+  boot();
+})();
+</script>
 </body>
 </html>

@@ -1,402 +1,516 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-layout-rev="sentence-row-on-top-v1">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta name="app-layout" content="sentence-row-on-top-v1" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>一大作文主题词 · 看中文回忆英文</title>
+<title>一大作文主题词 · 墨墨卡片</title>
 <style>
   :root {
-    --bg: #f4f7f6; --card: #fff; --teal: #36b59d; --teal-dark: #2a9a85;
-    --text: #1f2a2a; --muted: #6b7a7a; --line: #d7e6e1;
+    --bg: #f4f7f6;
+    --card: #fff;
+    --teal: #36b59d;
+    --teal-dark: #2a9a85;
+    --text: #1f2a2a;
+    --muted: #6b7a7a;
+    --line: #d7e6e1;
+    --danger: #d96b5c;
+    --ok-bg: #e8f6f2;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; color: var(--text);
-    background: radial-gradient(900px 400px at 0% -10%, #d9f3ec 0%, transparent 50%), var(--bg);
+    margin: 0;
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1000px 500px at 0% -10%, #d9f3ec 0%, transparent 50%),
+      var(--bg);
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 12px 12px 32px; }
-  header { margin-bottom: 10px; }
-  h1 { margin: 0; font-size: 1.15rem; }
-  .sub { color: var(--muted); font-size: 0.8rem; margin-top: 4px; line-height: 1.4; }
-  .nav { margin-top: 8px; font-size: 0.82rem; }
-  .nav a { color: var(--teal-dark); font-weight: 650; text-decoration: none; }
-  .nav a:hover { text-decoration: underline; }
-  .stats { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 12px 12px 72px; }
+  header { display: flex; justify-content: space-between; gap: 10px; align-items: flex-end; margin-bottom: 8px; }
+  h1 { margin: 0; font-size: 1.1rem; }
+  .sub { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+  .stats { text-align: right; font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
   .stats b { color: var(--teal-dark); }
-  .filters {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    padding: 10px; margin: 10px 0; display: grid; gap: 8px;
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
   }
-  .filters label {
-    display: grid; gap: 4px; font-size: 0.78rem; color: var(--muted); font-weight: 650;
+  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  input[type=number] {
+    width: 72px; padding: 5px 8px; border: 1px solid var(--line);
+    border-radius: 6px; font-size: 0.85rem;
   }
-  .filters select {
-    width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px;
-    font-size: 0.9rem; color: var(--text); background: #fff; font-family: inherit;
+  button {
+    appearance: none; border: 0; border-radius: 7px; padding: 6px 10px;
+    font-weight: 700; font-family: inherit; cursor: pointer; font-size: 0.8rem;
   }
-  .card-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; gap: 8px; }
-  .card-top b { color: var(--teal-dark); }
-  .track { height: 6px; background: #e3efeb; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
-  .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #36b59d, #2a9a85); transition: width 0.25s; }
-  .flash {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    box-shadow: 0 12px 36px rgba(42,154,133,0.1);
-    /* 预留翻开英文后的高度，避免下方词表被顶得乱跳 */
-    min-height: 340px; padding: 24px 18px 36px;
-    text-align: center; cursor: pointer; position: relative;
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-ghost { background: #fff; border: 1px solid var(--line); color: var(--muted); }
+  .btn-danger { background: #f8e8e5; color: var(--danger); }
+  .btn-ok { background: var(--teal); color: #fff; }
+  .hint { color: var(--muted); font-size: 0.78rem; margin-top: 6px; line-height: 1.4; }
+  .auto-bak {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 0.78rem; color: var(--muted); font-weight: 600;
   }
-  .flash .tag {
-    position: absolute; top: 12px; left: 14px; right: 14px; font-size: 0.72rem; font-weight: 700;
-    color: #fff; background: var(--teal); padding: 3px 10px; border-radius: 999px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: fit-content; max-width: calc(100% - 28px);
+  .auto-bak input { width: 14px; height: 14px; accent-color: var(--teal); }
+  .btn-restore {
+    background: #fff; border: 1px solid var(--teal); color: var(--teal-dark);
+    padding: 3px 8px; font-size: 0.75rem; border-radius: 6px; font-weight: 700;
   }
-  .flash .zh {
-    font-size: clamp(1.15rem, 5vw, 1.5rem); font-weight: 750; color: var(--text);
-    line-height: 1.45; margin-top: 28px;
+
+  .list { display: flex; flex-direction: column; gap: 3px; }
+  .item {
+    display: grid;
+    grid-template-columns: 36px minmax(140px, 22%) minmax(72px, 10%) 28px 1fr;
+    gap: 8px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 5px 8px;
+    min-height: 0;
+    cursor: pointer;
   }
-  .flash .hint { margin-top: 16px; font-size: 0.82rem; color: var(--muted); }
-  .flash .en-row {
-    display: none; margin-top: 14px; padding: 12px 14px; text-align: left;
-    background: #e8f6f2; border: 1px solid #b9e2d6; border-radius: 12px;
-    align-items: flex-start; gap: 10px;
+  .item.known-mark { background: var(--ok-bg); border-color: #b9e2d6; }
+  .num { color: var(--teal-dark); font-weight: 700; font-size: 0.85rem; }
+  .word-block { min-width: 0; }
+  .word { font-size: 0.98rem; font-weight: 750; color: var(--teal-dark); line-height: 1.2; }
+  .phonetic { color: var(--muted); font-size: 0.75rem; line-height: 1.2; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pos {
+    display: inline-block; padding: 1px 7px; border-radius: 999px;
+    background: #e8f6f2; color: var(--teal-dark); font-size: 0.75rem; font-weight: 600;
+    white-space: nowrap;
   }
-  .flash .en {
-    flex: 1; min-width: 0; font-size: 1rem; line-height: 1.5;
-    color: var(--teal-dark); font-weight: 700;
+  .meaning {
+    margin: 0; padding: 4px 8px; border-radius: 6px;
+    border: 1px dashed var(--line); background: #fbfdfc; color: var(--muted);
+    cursor: pointer; user-select: none; font-size: 0.86rem; line-height: 1.3;
+    min-height: 28px; display: flex; align-items: center;
   }
-  .flash .speak-btn {
-    flex-shrink: 0; appearance: none; border: 1px solid #9fd4c5; background: #fff;
-    color: var(--teal-dark); border-radius: 8px; padding: 6px 10px;
-    font-weight: 700; font-size: 0.78rem; cursor: pointer; font-family: inherit;
+  .meaning:hover { border-color: var(--teal); }
+  .meaning.open {
+    border-style: solid; border-color: #f0d2a0; background: #fff8ec; color: var(--text);
+    flex-direction: column; align-items: flex-start; gap: 2px;
   }
-  .flash .speak-btn:hover { background: #f2fbf8; }
-  /* overlay：不占文档流，朗读提示不会撑开卡片 */
-  .flash .speak-status {
-    position: absolute; left: 14px; right: 14px; bottom: 10px;
-    margin: 0; font-size: 0.75rem; color: var(--muted);
-    opacity: 0; pointer-events: none; text-align: center;
-    transition: opacity 0.15s ease;
+  .meaning .pos-line, .card-meaning .pos-line { display: block; line-height: 1.35; }
+  .meaning .pos-v, .card-meaning .pos-v { color: #d64545; font-weight: 650; }      /* 动 红 */
+  .meaning .pos-n, .card-meaning .pos-n { color: #1f9d55; font-weight: 650; }      /* 名 绿 */
+  .meaning .pos-adj, .card-meaning .pos-adj { color: #c99700; font-weight: 650; }  /* 形 黄 */
+  .meaning .pos-adv, .card-meaning .pos-adv { color: #6b5ce7; font-weight: 650; }  /* 副 */
+  .meaning .pos-other, .card-meaning .pos-other { color: var(--text); }
+  .check {
+    display: flex; align-items: center; justify-content: center;
   }
-  .flash .speak-status.show { opacity: 1; }
-  .flash .speak-status.err { color: #c0392b; }
-  .flash.open .en-row { display: flex; }
-  .flash.open .hint { display: none; }
-  /* 始终占位，翻开时仅显隐，避免答题按钮弹出把词表顶下去 */
-  .actions {
-    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px;
-    visibility: hidden; pointer-events: none;
+  .check input { width: 16px; height: 16px; accent-color: var(--teal); cursor: pointer; margin: 0; }
+
+  .footer-bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.95); border-top: 1px solid var(--line);
+    backdrop-filter: blur(8px); padding: 8px 12px;
   }
-  .actions.show { visibility: visible; pointer-events: auto; }
-  .actions button { padding: 12px 6px; border: 0; border-radius: 12px; font-weight: 700; font-size: 0.85rem; cursor: pointer; font-family: inherit; }
-  .act-forgot { background: #fdecea; color: #c0392b; }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  }
+  .footer-inner .left { color: var(--muted); font-size: 0.82rem; }
+  .footer-inner .left b { color: var(--teal-dark); }
+  .empty { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 0.9rem; }
+
+  @media (max-width: 720px) {
+    .item {
+      grid-template-columns: 28px 1fr 28px;
+      grid-template-areas:
+        "num word check"
+        "pos pos pos"
+        "mean mean mean";
+    }
+    .num { grid-area: num; }
+    .word-block { grid-area: word; }
+    .pos { grid-area: pos; }
+    .check { grid-area: check; }
+    .meaning { grid-area: mean; margin-top: 2px; }
+  }
+
+  .card-mode { margin-bottom: 12px; }
+  .card-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px; font-size: 0.85rem; color: var(--muted);
+  }
+  .card-top b { color: var(--teal-dark); font-size: 1rem; }
+  .card-stage {
+    display: grid; grid-template-columns: 44px 1fr 44px; gap: 8px; align-items: center;
+  }
+  .card-stage[hidden] { display: none; }
+  .card-nav {
+    height: 100%; min-height: 120px; border-radius: 14px; font-size: 1.6rem; line-height: 1;
+    background: #fff; border: 1px solid var(--line); color: var(--teal-dark);
+  }
+  .card-nav:hover:not(:disabled) { border-color: var(--teal); background: var(--ok-bg); }
+  .card-nav:disabled { opacity: 0.35; cursor: default; }
+  .flash-card {
+    background: var(--card);
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 40px rgba(42, 154, 133, 0.12);
+    min-height: 280px;
+    padding: 28px 16px 16px;
+    display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+    cursor: pointer; user-select: none;
+    position: relative;
+  }
+  .phrase-card-body { width: 100%; text-align: left; padding: 8px 4px 0; display: flex; flex-direction: column; gap: 10px; }
+  .card-pair-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .flash-card.revealed .card-pair-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .card-pair-en, .card-pair-zh {
+    padding: 12px 14px; border-radius: 14px;
+    min-width: 0;
+  }
+  .card-pair-en {
+    background: #f8fcfa; border: 1px solid var(--line);
+  }
+  .card-pair-sentence .card-pair-en {
+    background: #f4f8ff; border: 1px solid #d5e2f5;
+  }
+  /* Covered + has 原句: only the sentence is shown (短语 row hidden). */
+  .flash-card.sentence-only .card-pair-phrase { display: none; }
+  .card-pair-en .label, .card-pair-zh .label {
+    display: block; margin-bottom: 4px; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.04em; color: var(--muted);
+  }
+  .card-phrase-en {
+    font-size: clamp(1.05rem, 3.8vw, 1.4rem); font-weight: 750; color: var(--teal-dark);
+    line-height: 1.45;
+  }
+  .card-phrase-en .phrase-line {
+    margin: 0; letter-spacing: 0.01em;
+    word-spacing: 0.02em;
+  }
+  .card-phrase-en .phrase-head {
+    display: inline; padding: 2px 7px; margin: 0;
+    border-radius: 8px; background: #dff5ee; border: 1px solid #b9e2d6;
+  }
+  .card-phrase-en .phrase-head-word { font-weight: 800; color: var(--teal-dark); }
+  .card-phrase-pos {
+    margin-top: 8px; font-size: 0.86rem; line-height: 1.35; color: var(--muted);
+  }
+  .card-phrase-pos .pos-phonetic { color: var(--muted); font-weight: 500; }
+  .card-phrase-pos:empty { display: none; margin: 0; }
+  .card-phrase-pos .pos-word { font-weight: 700; color: var(--teal-dark); margin-right: 6px; }
+  .card-phrase-pos .pos-tag { font-weight: 600; color: #5a7a72; }
+  .card-phrase-pos .pos-hint { font-weight: 500; color: var(--muted); }
+  .card-pair-zh { display: none; font-size: 1.02rem; line-height: 1.5; color: var(--text); }
+  .flash-card.revealed .card-pair-zh { display: block; }
+  .card-phrase-zh { background: #fff8ec; border: 1px solid #f0d2a0; }
+  .card-sentence-zh { background: #eef4ff; border: 1px solid #d5e2f5; }
+  .card-phrase-zh p, .card-sentence-zh p, .card-phrase-tip p, .card-phrase-source p { margin: 0; }
+  .card-phrase-tip {
+    padding: 12px 14px; border-radius: 14px;
+    font-size: 0.98rem; line-height: 1.5; color: var(--text);
+    background: #f3faf6; border: 1px solid #cfe6d9;
+  }
+  .card-phrase-tip[hidden] { display: none; }
+  .card-phrase-tip .label {
+    display: block; margin-bottom: 4px; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.04em; color: var(--muted);
+  }
+  .card-phrase-tip .tip-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+  }
+  .card-phrase-tip .tip-line {
+    display: block;
+    margin: 0;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .card-phrase-tip .tip-k {
+    font-weight: 750;
+    color: var(--teal-dark);
+  }
+  .card-phrase-sub { margin-top: 2px; font-size: 0.78rem; color: var(--muted); text-align: center; }
+  .card-phrase-source {
+    font-size: 0.95rem; line-height: 1.55; color: var(--text);
+  }
+  .card-phrase-source[hidden] { display: none; }
+  @media (max-width: 560px) {
+    .card-pair-en, .card-pair-zh { padding: 10px; }
+    .card-phrase-en { font-size: clamp(0.95rem, 3.6vw, 1.15rem); }
+    .card-pair-zh { font-size: 0.95rem; }
+    .flash-card.revealed .card-pair-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+      gap: 8px;
+    }
+  }
+  .recall-blank {
+    display: inline;
+    margin: 0 1px;
+    padding: 1px 5px 2px;
+    border-bottom: 2px solid var(--teal-dark);
+    border-radius: 4px;
+    background: #d8efe8;
+    color: var(--teal-dark);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    vertical-align: baseline;
+    white-space: pre-wrap;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .recall-phrase { color: #d64545; font-weight: 750; }
+  .card-recall-mask { color: var(--muted); letter-spacing: 0.08em; font-weight: 700; }
+  .flash-card.recall-say .card-hint,
+  .flash-card.recall-sentence .card-hint {
+    color: var(--teal-dark); font-weight: 700; font-size: 0.92rem;
+  }
+  .flash-card .card-num {
+    position: absolute; top: 12px; left: 14px; font-size: 0.75rem; color: var(--muted); font-weight: 700;
+  }
+  .flash-card .card-word-head { width: 100%; margin-bottom: 0; }
+  .flash-card .card-word {
+    font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 800; color: var(--teal-dark); line-height: 1.15;
+  }
+  .flash-card .card-phonetic { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
+  .flash-card .card-pos {
+    margin-top: 8px; display: inline-block; padding: 2px 10px; border-radius: 999px;
+    background: #e8f6f2; color: var(--teal-dark); font-size: 0.8rem; font-weight: 600;
+  }
+  .flash-card .card-phrase-label {
+    width: 100%; text-align: left; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.04em; color: var(--muted); margin-bottom: 10px;
+  }
+  .flash-card .card-phrase-item {
+    width: 100%; box-sizing: border-box;
+    padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
+    background: #f8fcfa; font-size: clamp(0.95rem, 3.2vw, 1.1rem); font-weight: 650;
+    color: var(--text); line-height: 1.4; text-align: left;
+    display: flex; align-items: center; min-height: 100%;
+  }
+  .flash-card .card-hint { margin-top: 12px; font-size: 0.82rem; color: var(--muted); text-align: center; }
+  .card-actions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;
+  }
+  .card-actions[hidden] { display: none; }
+  .card-actions button {
+    padding: 12px 8px; border-radius: 12px; font-size: 0.85rem; border: 0;
+  }
   .act-vague { background: #fff6e5; color: #b8860b; }
   .act-know { background: #e8f6f2; color: #1a7a66; }
-  .done {
-    display: none; text-align: center; padding: 28px 16px; background: var(--card);
+  .card-done {
+    text-align: center; padding: 32px 16px; background: var(--card);
     border: 1px dashed var(--line); border-radius: 14px; color: var(--muted);
   }
-  .done b { display: block; color: var(--teal-dark); margin-bottom: 8px; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
-  button.tool {
-    appearance: none; border: 1px solid var(--line); background: #fff; border-radius: 8px;
-    padding: 6px 12px; font-weight: 700; font-size: 0.8rem; cursor: pointer; color: var(--muted); font-family: inherit;
+  .card-done b { display: block; color: var(--teal-dark); font-size: 1.05rem; margin-bottom: 8px; }
+  .list-only { display: none !important; }
+  body.list-active .list-only { display: revert; }
+  body.card-active .list-only,
+  body.phrase-active .list-only { display: none !important; }
+  body.card-active .footer-bar { display: none !important; }
+  #phraseModeBlock { display: none; margin-bottom: 12px; }
+  body.phrase-active #phraseModeBlock { display: block; }
+  body.phrase-active #cardModeBlock { display: none !important; }
+  body.phrase-active .list-only { display: none !important; }
+  body.phrase-active .footer-bar { display: none !important; }
+  body.phrase-active .panel .phrase-hint { display: block; }
+  body.phrase-active .panel > .row { display: none !important; }
+  .phrase-hint { display: none; }
+  .phrase-section-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .phrase-section-tabs button {
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+    background: #fff; color: var(--muted); font-weight: 700; font-size: 0.8rem; cursor: pointer;
   }
-  button.tool-primary { background: var(--teal); color: #fff; border-color: transparent; }
-  .sync-bar {
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    padding: 10px; margin: 0 0 10px; font-size: 0.8rem;
+  .phrase-section-tabs button.active {
+    background: var(--teal); color: #fff; border-color: transparent;
   }
-  .sync-bar label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 650; }
-  .sync-bar input {
-    width: 120px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px;
-    font-size: 0.85rem; color: var(--text); font-family: inherit; background: #fff;
+  .phrase-flash .card-word { font-size: clamp(1rem, 4vw, 1.25rem); line-height: 1.45; }
+  body.phrase-active .phrase-list-panel.phrase-list-only {
+    margin-top: 8px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px; max-height: min(70vh, 720px); overflow-y: auto;
   }
-  .sync-bar .sync-help { width: 100%; margin: 0; color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
-  #syncStatus { color: var(--teal-dark); font-size: 0.75rem; min-height: 1em; }
-  .list-panel { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
-  .list-panel h2 { margin: 0 0 8px; font-size: 0.9rem; color: var(--teal-dark); }
-  .word-row {
-    display: grid; grid-template-columns: 36px 1fr; gap: 8px; padding: 8px 4px;
-    border-bottom: 1px solid #eef4f2; font-size: 0.82rem; cursor: pointer;
+  .phrase-list-panel h2 { margin: 0 0 8px; font-size: 0.88rem; color: var(--teal-dark); }
+  .phrase-row {
+    display: grid; grid-template-columns: 28px 1fr; gap: 8px; padding: 8px 4px;
+    border-bottom: 1px solid #eef4f2; font-size: 0.85rem;
   }
-  .word-row:last-child { border-bottom: 0; }
-  .word-row.known { opacity: 0.55; }
-  .word-row .idx { color: var(--teal-dark); font-weight: 700; }
-  .word-row .zh { font-weight: 650; color: var(--text); }
-  .word-row .en { color: var(--muted); margin-top: 2px; font-size: 0.78rem; }
+  .phrase-row .idx { color: var(--teal-dark); font-weight: 700; }
+  .phrase-row .en { font-weight: 650; }
+  .phrase-row .zh { color: var(--muted); font-size: 0.76rem; margin-top: 1px; }
 </style>
+
 </head>
-<body>
+<body class="card-active">
 <div class="wrap">
   <header>
-    <h1>一大作文主题词 · 看中文回忆英文</h1>
-    <div class="sub">先看中文 → 点卡片翻出英文 · 可按大类 / 小主题筛选 · 共 1115 条</div>
-    <div class="stats" id="stats"></div>
+    <div>
+      <h1>一大作文主题词 · 墨墨卡片</h1>
+      <div class="sub" style="margin-top:6px;line-height:1.5;">
+        约 1115 条 · 原版卡片格式 · 数据来自主题词表
+        <br />
+        <a href="vocab.html" style="color:var(--teal-dark);font-weight:650;text-decoration:none;">红宝书短语卡 →</a>
+        · <a href="phrases.html" style="color:var(--teal-dark);font-weight:650;text-decoration:none;">作文短语 →</a>
+        · <a href="ky-theme-words.html" style="color:var(--teal-dark);font-weight:650;text-decoration:none;">筛选版主题词 →</a>
+      </div>
+    </div>
   </header>
 
-  <div class="filters">
-    <label>大类
-      <select id="majorSelect"></select>
-    </label>
-    <label>小主题
-      <select id="themeSelect"></select>
-    </label>
-  </div>
-
-  <div class="sync-bar" aria-label="跨设备进度同步">
-    <label>同步码 <input id="syncCode" type="password" autocomplete="off" placeholder="至少 4 位" /></label>
-    <button type="button" class="tool tool-primary" id="btnCloudUp">上传</button>
-    <button type="button" class="tool" id="btnCloudDown">拉取</button>
-    <span id="syncStatus" role="status"></span>
-    <p class="sync-help">换设备：旧机先「上传」，新机同同步码「拉取」。主题词进度单独保存，不与红宝书短语卡 / 311 / 政治串号。</p>
-  </div>
-
-  <div class="card-top">
-    <span>进度 <b id="cardProgress">0 / 0</b></span>
-    <button type="button" class="tool" id="btnResetScope">清空当前范围已会</button>
-  </div>
-  <div class="track"><div class="fill" id="progressFill"></div></div>
-
-  <div class="flash" id="flash">
-    <span class="tag" id="scopeTag">全部</span>
-    <div class="zh" id="cardZh"></div>
-    <div class="hint" id="cardHint">点击卡片 · 显示英文</div>
-    <div class="en-row" id="cardEnRow">
-      <div class="en" id="cardEn"></div>
-      <button type="button" class="speak-btn" id="btnSpeak" aria-label="朗读英文">朗读</button>
-    </div>
-    <div class="speak-status" id="speakStatus" aria-live="polite"></div>
-  </div>
-  <audio id="audioPlayer" preload="none"></audio>
-
-  <div class="actions" id="actions">
-    <button type="button" class="act-forgot" data-act="forgot">不认识</button>
-    <button type="button" class="act-vague" data-act="vague">熟悉</button>
-    <button type="button" class="act-know" data-act="know">认识</button>
-  </div>
-
-  <div class="done" id="done">
-    <b id="doneTitle">当前范围背完了</b>
-    <span>可切换大类 / 小主题继续，或点「重新背当前范围」。</span>
+  <div class="panel">
     <div class="row">
-      <button type="button" class="tool tool-primary" id="btnReload">重新背当前范围</button>
+      <button class="btn-ghost" type="button" id="btnViewKnown">查看已会</button>
+      <button class="btn-ghost" type="button" id="btnResetKnown">清空已会记录</button>
+    </div>
+    <div class="row" style="margin-top:8px;">
+      <label>同步码 <input id="syncCode" type="text" placeholder="自己设一个密码" style="width:160px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;" /></label>
+      <button class="btn-primary" type="button" id="btnCloudUp">上传云端</button>
+      <button class="btn-ghost" type="button" id="btnCloudDown">拉取云端</button>
+      <span id="localSaveStatus" style="font-size:0.78rem;color:var(--teal-dark);"></span>
+      <span id="syncStatus" style="font-size:0.78rem;color:var(--muted);"></span>
+    </div>
+    <audio id="audioPlayer" preload="none"></audio>
+    <div class="hint" style="display:block;font-size:0.8rem;color:var(--muted);">
+      看英文短语 → 点卡片核对中文；空格揭晓 · 1 熟悉 · 2 认识。进度与筛选版主题词共用。
     </div>
   </div>
 
-  <div class="list-panel">
-    <h2 id="listTitle">词表</h2>
-    <div id="wordList"></div>
+  <div id="cardModeBlock" class="card-mode">
+    <div class="card-top">
+      <span id="dailyGoalStatus">今日已刷 <b>0</b></span>
+      <span>已会 <b id="cardKnownCount">0</b> · 本轮 <b id="cardTotalCount">—</b> 条</span>
+      <span class="row">
+        <label>词条 # <input id="cycleJump" type="number" min="1" placeholder="编号" /></label>
+        <button type="button" class="btn-ghost" id="btnCycleJump" style="padding:4px 10px;">开始</button>
+        <button type="button" class="btn-ghost" id="btnCardReplay" style="padding:4px 10px;">重读</button>
+      </span>
+    </div>
+    <div class="card-stage" id="cardStage">
+    <button type="button" class="card-nav" id="btnCardPrev" title="上一个词（←）">‹</button>
+    <div class="flash-card" id="cardTap">
+      <span class="card-num" id="cardNum">#1</span>
+      <div id="cardBody" class="phrase-card-body">
+        <div class="card-pair-row card-pair-sentence">
+          <div class="card-pair-en card-phrase-source" id="cardPhraseSource" hidden></div>
+          <div class="card-pair-zh card-sentence-zh">
+            <span class="label">整句意思</span>
+            <p id="cardSentenceZh"></p>
+          </div>
+        </div>
+        <div class="card-pair-row card-pair-phrase">
+          <div class="card-pair-en">
+            <span class="label">英文</span>
+            <div class="card-phrase-en" id="cardPhraseEn"></div>
+            <div class="card-phrase-pos" id="cardPhrasePos"></div>
+          </div>
+          <div class="card-pair-zh card-phrase-zh">
+            <span class="label" id="cardPhraseLabel">中文</span>
+            <div id="cardPhraseZh"></div>
+          </div>
+        </div>
+        <div class="card-phrase-tip" id="cardPhraseTipWrap" hidden>
+          <span class="label" id="cardPhraseTipLabel">推法</span>
+          <p id="cardPhraseTip"></p>
+        </div>
+        <div class="card-phrase-sub" id="cardPhraseSub"></div>
+      </div>
+      <div class="card-hint" id="cardHint">点击卡片 · 显示释义</div>
+    </div>
+    <button type="button" class="card-nav" id="btnCardNext" title="下一个词（→）">›</button>
+    </div>
+    <div class="card-actions" id="cardActions" hidden>
+      <button type="button" class="act-vague" data-card-act="vague">熟悉</button>
+      <button type="button" class="act-know" data-card-act="know">认识</button>
+    </div>
+    <div class="card-done" id="cardDone" hidden>
+      <b>全部主题词都认识了</b>
+      <span id="cardDoneText"></span>
+    </div>
   </div>
 </div>
 
-<script src="ky-theme-words-data.js"></script>
+<script src="ky-theme-words-data.js?v=theme-memo-card-1"></script>
 <script>
 (function () {
+  const $ = (id) => document.getElementById(id);
   const DATA = window.KY_THEME_DATA;
-  const STORAGE_KEY = "ky_theme_words_memo_v1";
+  if (!DATA || !Array.isArray(DATA.words)) {
+    document.body.innerHTML = "<p style='padding:24px;font-family:sans-serif;'>主题词数据未加载，请检查 ky-theme-words-data.js 后强刷。</p>";
+    return;
+  }
+  const WORDS = DATA.words.slice();
   const DATA_VERSION = DATA.wordCount;
+  const STORAGE_KEY = "ky_theme_words_memo_v1";
   const APP_ID = "ky-theme-words";
   const SYNC_NAMESPACE = "ky:theme-words:";
-  const DEFAULT_SYNC_CODE = "1234";
   const SB_URL = "https://drtkvfcjbwvqpgolkwur.supabase.co";
   const SB_KEY = "sb_publishable_GFoECb3NXu0jHUUP3krFjQ_JgLLeUxH";
-  const $ = (id) => document.getElementById(id);
 
-  const WORDS = DATA.words;
-  const MAJORS = DATA.majors;
-
-  let majorFilter = "";
-  let themeFilter = "";
   let knownIds = [];
   let reviewSchedule = {};
-  /** 当前背到的词 id（跨设备同步用；比 queueIndex 稳，因队列会重建） */
   let currentWordId = null;
-  let syncCodeValue = DEFAULT_SYNC_CODE;
+  let syncCodeValue = "";
   let localUpdatedAt = "";
+  let majorFilter = "";
+  let themeFilter = "";
   let queue = [];
   let queueIndex = 0;
   let sessionTotal = 0;
-  let revealed = false;
-  let autoUploadTimer = null;
+  let cardRevealed = false;
   let bootDone = false;
+  let autoUploadTimer = null;
   let syncOpId = 0;
+  let dailyLearnedDate = "";
+  let dailyLearnedCount = 0;
+  let audioEl = null;
 
   function todayKey() {
     const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
   }
-
   function addDays(dateKey, days) {
     const [y, mo, da] = dateKey.split("-").map(Number);
     const t = new Date(y, mo - 1, da + days);
-    return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+    return [t.getFullYear(), String(t.getMonth() + 1).padStart(2, "0"), String(t.getDate()).padStart(2, "0")].join("-");
   }
-
   function escapeHtml(s) {
-    return String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
-
-  let speakGen = 0;
-  /** 词表点选后是否轻微滚到卡片；默认关，避免页面来回跳 */
-  const SCROLL_CARD_ON_LIST_PICK = false;
-
-  function setSpeakStatus(msg, isErr) {
-    const el = $("speakStatus");
-    if (!el) return;
-    if (!msg) {
-      el.textContent = "";
-      el.classList.remove("show", "err");
-      return;
-    }
-    el.textContent = msg;
-    el.classList.add("show");
-    el.classList.toggle("err", !!isErr);
+  function wordById(id) {
+    return WORDS.find((w) => w.id === Number(id));
   }
-
-  /**
-   * 同一次用户手势内优先 audio.play() 有道 dictvoice（type=2 → type=1）；
-   * 仅当 play() reject / onerror 全失败时再 speechSynthesis 回退。
-   * 禁止有道 onplay 无条件 cancel 系统声（会两边都没声）。
-   */
-  function speak(text) {
-    if (!text) return;
-    stopSpeak();
-    const gen = ++speakGen;
-    setSpeakStatus("正在朗读…", false);
-    const urls = [
-      "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2",
-      "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=1",
-    ];
-    let idx = 0;
-    let attempt = 0;
-    const tryUrl = () => {
-      if (gen !== speakGen) return;
-      if (idx >= urls.length) {
-        const ok = speakWithBrowser(text, gen);
-        if (!ok) setSpeakStatus("朗读失败", true);
-        return;
-      }
-      const myAttempt = ++attempt;
-      const player = $("audioPlayer");
-      const url = urls[idx++];
-      const fail = () => {
-        if (gen !== speakGen || myAttempt !== attempt) return;
-        tryUrl();
-      };
-      player.onerror = fail;
-      player.onplay = null; // 勿在有道开播时 cancel 系统声
-      player.onended = () => {
-        if (gen !== speakGen) return;
-        setSpeakStatus("", false);
-      };
-      player.oncanplay = null;
-      player.src = url;
-      player.load();
-      // 必须在同一次用户手势里同步调用 play()，否则手机/微信会拦截
-      const p = player.play();
-      if (p && typeof p.catch === "function") p.catch(fail);
-    };
-    tryUrl();
-  }
-
-  function speakWithBrowser(text, gen) {
-    if (!window.speechSynthesis) return false;
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text));
-      u.lang = "en-US";
-      u.rate = 0.9;
-      u.volume = 1;
-      const voices = window.speechSynthesis.getVoices() || [];
-      const en =
-        voices.find((v) => /en-US/i.test(v.lang)) ||
-        voices.find((v) => /^en/i.test(v.lang));
-      if (en) u.voice = en;
-      u.onend = () => {
-        if (gen !== speakGen) return;
-        setSpeakStatus("", false);
-      };
-      u.onerror = () => {
-        if (gen !== speakGen) return;
-        setSpeakStatus("朗读失败", true);
-      };
-      try { window.speechSynthesis.resume(); } catch (e) {}
-      // 回退路径也尽量同步 speak，避免再丢一次手势
-      window.speechSynthesis.speak(u);
-      setSpeakStatus("正在朗读…", false);
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function stopSpeak() {
-    speakGen += 1;
-    try {
-      const player = $("audioPlayer");
-      player.onerror = null;
-      player.onplay = null;
-      player.onended = null;
-      player.pause();
-      player.removeAttribute("src");
-      player.load();
-    } catch (e) {}
-    if (window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-    }
-    setSpeakStatus("", false);
-  }
-
-  function currentEn() {
-    if (!queue.length) return "";
-    const w = wordById(queue[queueIndex]);
-    return w && w.en ? w.en : "";
-  }
-
   function isAvailable(id) {
     if (knownIds.includes(id)) return false;
     const due = reviewSchedule[id];
-    if (!due) return true;
-    return due <= todayKey();
+    if (due && due > todayKey()) return false;
+    return true;
   }
-
-  function wordById(id) {
-    return WORDS.find((w) => w.id === id);
-  }
-
-  function scopedWords() {
-    return WORDS.filter((w) => {
-      if (majorFilter && w.major !== majorFilter) return false;
-      if (themeFilter && w.theme !== themeFilter) return false;
-      return true;
-    });
-  }
-
-  function scopeLabel() {
-    if (themeFilter) return themeFilter;
-    if (majorFilter) return majorFilter.replace(/^[一二三四五六七八九十]+、/, "");
-    return "全部主题词";
-  }
-
-  function touchLocalUpdatedAt(iso) {
-    localUpdatedAt = iso || new Date().toISOString();
-  }
-
   function sanitizeCurrentWordId(id) {
     const n = Number(id);
     return n && wordById(n) ? n : null;
   }
-
-  /** 把当前队列位置写入 currentWordId（队列空则保留原值，避免被空队列抹掉） */
   function captureCurrentWordId() {
-    if (!queue.length) return;
-    if (queueIndex < 0 || queueIndex >= queue.length) return;
-    const id = sanitizeCurrentWordId(queue[queueIndex]);
+    const id = queue.length ? queue[Math.min(queueIndex, queue.length - 1)] : null;
     if (id) currentWordId = id;
   }
-
-  /** 重建队列后定位到已保存的词；不在队列里则从队首开始，不抹掉 currentWordId */
   function seekToCurrentWord() {
     const id = sanitizeCurrentWordId(currentWordId);
     if (!id || !queue.length) {
@@ -406,33 +520,70 @@
     const idx = queue.indexOf(id);
     queueIndex = idx >= 0 ? idx : 0;
   }
+  function touchLocalUpdatedAt(iso) {
+    localUpdatedAt = iso || new Date().toISOString();
+  }
+  function rollDailyCounter() {
+    const t = todayKey();
+    if (dailyLearnedDate !== t) {
+      dailyLearnedDate = t;
+      dailyLearnedCount = 0;
+    }
+  }
+  function recordDailyStudied(n) {
+    rollDailyCounter();
+    dailyLearnedCount += n;
+    updateDailyGoalUI();
+  }
+  function updateDailyGoalUI() {
+    rollDailyCounter();
+    const el = $("dailyGoalStatus");
+    if (el) el.innerHTML = `今日已刷 <b>${dailyLearnedCount}</b>`;
+  }
+
+  function rebuildQueue() {
+    const due = Object.keys(reviewSchedule)
+      .map(Number)
+      .filter((id) => wordById(id) && isAvailable(id) && reviewSchedule[id] <= todayKey())
+      .sort((a, b) => a - b);
+    const rest = WORDS.filter((w) => isAvailable(w.id) && !due.includes(w.id)).map((w) => w.id);
+    queue = due.concat(rest);
+    queueIndex = 0;
+    sessionTotal = queue.length;
+    cardRevealed = false;
+    seekToCurrentWord();
+  }
 
   function save({ skipCloud, bumpClock = true } = {}) {
     if ($("syncCode")) syncCodeValue = ($("syncCode").value || "").trim() || syncCodeValue;
     captureCurrentWordId();
     if (bumpClock) touchLocalUpdatedAt();
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({
-        dataVersion: DATA_VERSION,
-        knownIds,
-        reviewSchedule,
-        currentWordId,
-        majorFilter,
-        themeFilter,
-        syncCode: syncCodeValue,
-        updatedAt: localUpdatedAt,
-      })
-    );
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          dataVersion: DATA_VERSION,
+          knownIds,
+          reviewSchedule,
+          currentWordId,
+          majorFilter,
+          themeFilter,
+          syncCode: syncCodeValue,
+          updatedAt: localUpdatedAt,
+          dailyLearnedDate,
+          dailyLearnedCount,
+        })
+      );
+    } catch (e) {
+      console.warn("localStorage save failed", e);
+    }
     if (!skipCloud) queueAutoUpload();
   }
 
   function load() {
     try {
       const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      const versionMismatch =
-        data.dataVersion != null && data.dataVersion !== DATA_VERSION;
-      // dataVersion 不匹配时仍保留本机进度，只提示；勿静默清空
+      const versionMismatch = data.dataVersion != null && data.dataVersion !== DATA_VERSION;
       if (Array.isArray(data.knownIds)) {
         knownIds = data.knownIds.map(Number).filter((id) => wordById(id));
       }
@@ -451,6 +602,8 @@
         syncCodeValue = data.syncCode.trim();
       }
       if (typeof data.updatedAt === "string" && data.updatedAt) localUpdatedAt = data.updatedAt;
+      if (data.dailyLearnedDate) dailyLearnedDate = data.dailyLearnedDate;
+      if (typeof data.dailyLearnedCount === "number") dailyLearnedCount = data.dailyLearnedCount;
       if (versionMismatch) {
         const localCount = knownIds.length;
         setTimeout(() => {
@@ -466,7 +619,6 @@
     syncOpId += 1;
     return syncOpId;
   }
-
   function setSyncStatus(msg, opId) {
     if (opId != null && opId !== syncOpId) return;
     const el = $("syncStatus");
@@ -475,11 +627,13 @@
     if (el.textContent === next) return;
     el.textContent = next;
   }
-
   function syncedStatusText() {
     return `已同步 · ${new Date().toLocaleTimeString()}`;
   }
-
+  function setLocalSaveStatus() {
+    const el = $("localSaveStatus");
+    if (el) el.textContent = "已保存本地";
+  }
   function syncHeaders(extra) {
     return Object.assign(
       {
@@ -490,7 +644,6 @@
       extra || {}
     );
   }
-
   function resolveSyncCode({ prompt = true } = {}) {
     const code = String(($("syncCode") && $("syncCode").value) || syncCodeValue || "").trim();
     if (code.length < 4) {
@@ -502,7 +655,6 @@
     save({ skipCloud: true, bumpClock: false });
     return SYNC_NAMESPACE + code;
   }
-
   function buildCloudPayload() {
     captureCurrentWordId();
     return {
@@ -517,12 +669,10 @@
       syncCode: syncCodeValue,
     };
   }
-
   function sanitizeKnownIds(ids) {
     if (!Array.isArray(ids)) return [];
     return [...new Set(ids.map(Number).filter((id) => id && wordById(id)))].sort((a, b) => a - b);
   }
-
   function sanitizeReviewSchedule(schedule) {
     const next = {};
     if (!schedule || typeof schedule !== "object") return next;
@@ -532,18 +682,15 @@
     }
     return next;
   }
-
   function cloudHasProgress(data) {
     if (!data || typeof data !== "object") return false;
     if (Array.isArray(data.knownIds) && data.knownIds.length > 0) return true;
     if (data.reviewSchedule && typeof data.reviewSchedule === "object") {
       if (Object.keys(data.reviewSchedule).length > 0) return true;
     }
-    // 仅点选词卡、尚未答题时云端可能只有 currentWordId，仍算有可合并进度
     if (sanitizeCurrentWordId(data.currentWordId)) return true;
     return false;
   }
-
   function localHasProgress() {
     return (
       knownIds.length > 0 ||
@@ -551,21 +698,17 @@
       !!sanitizeCurrentWordId(currentWordId)
     );
   }
-
-  /** 仅已会 / 复习日程（不含位置）；用于决定是否清空本机掌握进度 */
   function localHasMasteryProgress() {
     return knownIds.length > 0 || Object.keys(reviewSchedule).length > 0;
   }
-
   function mergeKnownIds(local, remote) {
-    return sanitizeKnownIds([...(local || []), ...(remote || [])]);
+    return [...new Set([].concat(local || [], remote || []).map(Number).filter((id) => id && wordById(id)))].sort(
+      (a, b) => a - b
+    );
   }
-
-  /** 复习日程按到期日取较晚者；已会词从日程中去掉 */
   function mergeReviewSchedule(local, remote, known) {
-    const merged = { ...sanitizeReviewSchedule(local) };
-    const incoming = sanitizeReviewSchedule(remote);
-    for (const [id, due] of Object.entries(incoming)) {
+    const merged = Object.assign({}, local || {});
+    for (const [id, due] of Object.entries(remote || {})) {
       if (!merged[id] || String(due) > String(merged[id])) merged[id] = due;
     }
     const knownSet = new Set(known || []);
@@ -574,29 +717,20 @@
     }
     return merged;
   }
-
   function parseTs(value) {
     const t = Date.parse(value || "");
     return Number.isFinite(t) ? t : 0;
   }
-
-  /**
-   * 合并云端进度（对齐政治页：集合并入，勿无脑 replace）。
-   * 云端无进度时不覆盖本机已有 knownIds / reviewSchedule。
-   * 两边都有进度时按 updatedAt 决定筛选条件 / 背诵位置归属，进度字段始终并集合并。
-   * 位置：取较新 updatedAt 一侧；云端缺 currentWordId 时保留本机并回传。
-   */
   function applyCloudPayload(data, { cloudUpdatedAt = "", replaceFilters = false } = {}) {
     const remoteKnown = sanitizeKnownIds(data.knownIds);
     const remoteSchedule = sanitizeReviewSchedule(data.reviewSchedule);
-    // 掌握进度与位置分开：云端可能只有 currentWordId（点选未答题）
     const remoteHasMastery = remoteKnown.length > 0 || Object.keys(remoteSchedule).length > 0;
     const localHasMastery = localHasMasteryProgress();
     const localPos = sanitizeCurrentWordId(currentWordId);
     const remotePos = sanitizeCurrentWordId(data && data.currentWordId);
 
     if (!remoteHasMastery && localHasMastery) {
-      // 云端无掌握进度：保留本机 knownIds / reviewSchedule
+      // keep local mastery
     } else if (!remoteHasMastery && !localHasMastery) {
       knownIds = [];
       reviewSchedule = {};
@@ -604,7 +738,6 @@
       knownIds = remoteKnown;
       reviewSchedule = mergeReviewSchedule({}, remoteSchedule, knownIds);
     } else {
-      // 两边都有：并集合并（避免空/少的云端冲掉本机）
       knownIds = mergeKnownIds(knownIds, remoteKnown);
       reviewSchedule = mergeReviewSchedule(reviewSchedule, remoteSchedule, knownIds);
     }
@@ -619,13 +752,10 @@
     if (remotePos && (!localPos || replaceFilters || cloudNewer)) {
       currentWordId = remotePos;
     } else if (!remotePos && localPos) {
-      // 云端无位置：保留本机，稍后回传
       currentWordId = localPos;
       positionNeedsUpload = true;
     } else if (remotePos && localPos && !cloudNewer && !replaceFilters) {
       currentWordId = localPos;
-    } else if (!remotePos && !localPos) {
-      // 两边都无位置：不动
     }
 
     if (typeof data.syncCode === "string" && data.syncCode.trim().length >= 4) {
@@ -633,23 +763,19 @@
       if ($("syncCode")) $("syncCode").value = syncCodeValue;
     }
     return {
-      // 云端无掌握进度但本机有：需回传已会，避免「仅位置」云端覆盖时间戳后丢掌握
       skippedEmptyCloud: !remoteHasMastery && localHasMastery,
       merged: remoteHasMastery && localHasMastery,
       positionNeedsUpload,
     };
   }
-
   function queueAutoUpload() {
     if (!bootDone) return;
     clearTimeout(autoUploadTimer);
     autoUploadTimer = setTimeout(() => uploadProgress({ automatic: true }), 700);
   }
-
   async function uploadProgress({ automatic = false } = {}) {
     const code = resolveSyncCode({ prompt: !automatic });
     if (!code) return;
-    // 手动上传时取消排队中的自动上传，避免状态来回覆盖
     if (!automatic) clearTimeout(autoUploadTimer);
     const opId = nextSyncOp();
     if (!automatic) setSyncStatus("正在上传…", opId);
@@ -668,17 +794,15 @@
       touchLocalUpdatedAt(stampedAt);
       save({ skipCloud: true, bumpClock: false });
       setSyncStatus(syncedStatusText(), opId);
-      if (!automatic) alert("已上传到云端。另一台设备用同一同步码点「拉取」即可。");
+      if (!automatic) alert("已上传到云端。另一台设备用同一同步码点「拉取云端」即可。");
     } catch (error) {
       setSyncStatus("上传失败", opId);
       if (!automatic) alert(`上传失败：${error.message || error}`);
     }
   }
-
   async function downloadProgress({ automatic = false } = {}) {
     const code = resolveSyncCode({ prompt: !automatic });
     if (!code) return false;
-    // 新拉取抢占排队中的自动上传；本机更新回传会在下方重新 queue
     clearTimeout(autoUploadTimer);
     const opId = nextSyncOp();
     if (!automatic) setSyncStatus("正在拉取…", opId);
@@ -703,50 +827,31 @@
         }
         return false;
       }
-      const cloudUpdatedAt = typeof row.updated_at === "string" ? row.updated_at : "";
-      const remoteHas = cloudHasProgress(data);
-      const localHas = localHasProgress();
-      if (!remoteHas && localHas) {
-        // 云端空/无 knownIds：不得覆盖本机；排队把本机进度回传
-        setSyncStatus("云端无进度，已保留本机", opId);
+      const beforeKnown = knownIds.length;
+      const result = applyCloudPayload(data, {
+        cloudUpdatedAt: (row && row.updated_at) || "",
+        replaceFilters: !automatic,
+      });
+      rebuildQueue();
+      save({ skipCloud: true, bumpClock: false });
+      renderCard({ browse: true });
+      setLocalSaveStatus();
+      if (result.skippedEmptyCloud || result.positionNeedsUpload) {
+        setSyncStatus(syncedStatusText(), opId);
         queueAutoUpload();
         if (!automatic) {
           alert(`云端该同步码暂无已会进度，已保留本机已会 ${knownIds.length} 词，并准备回传云端。`);
         }
-        return false;
-      }
-      if (
-        automatic &&
-        localUpdatedAt &&
-        cloudUpdatedAt &&
-        parseTs(localUpdatedAt) > parseTs(cloudUpdatedAt)
-      ) {
-        // 本机较新：不写中间态，直接排队回传
-        queueAutoUpload();
-        return false;
-      }
-      const beforeKnown = knownIds.length;
-      const result = applyCloudPayload(data, {
-        cloudUpdatedAt,
-        replaceFilters: !automatic,
-      });
-      fillFilters();
-      rebuildQueue();
-      // 合并后取两边较新时间戳，避免本机看起来“变旧”
-      const newest = Math.max(parseTs(localUpdatedAt), parseTs(cloudUpdatedAt));
-      if (newest) touchLocalUpdatedAt(new Date(newest).toISOString());
-      else touchLocalUpdatedAt();
-      save({ skipCloud: true, bumpClock: false });
-      renderCard();
-      if (
-        result.merged ||
-        result.skippedEmptyCloud ||
-        result.positionNeedsUpload ||
-        (remoteHas && beforeKnown > 0 && knownIds.length > beforeKnown)
-      ) {
-        queueAutoUpload();
+        return true;
       }
       setSyncStatus(syncedStatusText(), opId);
+      const remoteHas = cloudHasProgress(data);
+      if (
+        !automatic &&
+        (remoteHas && beforeKnown > 0 && knownIds.length > beforeKnown)
+      ) {
+        // merged path message below
+      }
       if (!automatic) {
         alert(
           result.merged
@@ -762,265 +867,307 @@
     }
   }
 
-  function themesForMajor(major) {
-    if (!major) return DATA.themes;
-    return DATA.themes.filter((t) => t.major === major);
+  function stopSpeak() {
+    try {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    } catch (e) {}
+    if (audioEl) {
+      try {
+        audioEl.pause();
+        audioEl.removeAttribute("src");
+        audioEl.load();
+      } catch (e) {}
+    }
   }
-
-  function fillFilters() {
-    const majorSel = $("majorSelect");
-    majorSel.innerHTML =
-      `<option value="">全部大类（${WORDS.length}）</option>` +
-      MAJORS.map((m) => {
-        const n = WORDS.filter((w) => w.major === m).length;
-        return `<option value="${escapeHtml(m)}">${escapeHtml(m)}（${n}）</option>`;
-      }).join("");
-    majorSel.value = majorFilter;
-
-    const themeSel = $("themeSelect");
-    const themes = themesForMajor(majorFilter);
-    const themeCount = (theme) =>
-      WORDS.filter((w) => (!majorFilter || w.major === majorFilter) && w.theme === theme).length;
-    themeSel.innerHTML =
-      `<option value="">全部小主题（${scopedWords().length || WORDS.filter((w) => !majorFilter || w.major === majorFilter).length}）</option>` +
-      themes
-        .map((t) => `<option value="${escapeHtml(t.theme)}">${escapeHtml(t.theme)}（${themeCount(t.theme)}）</option>`)
-        .join("");
-    if (themeFilter && !themes.some((t) => t.theme === themeFilter)) themeFilter = "";
-    themeSel.value = themeFilter;
+  function speakWithBrowser(text) {
+    if (!window.speechSynthesis || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
   }
-
-  function rebuildQueue() {
-    const scope = scopedWords();
-    const due = Object.keys(reviewSchedule)
-      .map(Number)
-      .filter((id) => {
-        const w = wordById(id);
-        return w && scope.some((s) => s.id === id) && isAvailable(id) && reviewSchedule[id] <= todayKey();
-      })
-      .sort((a, b) => a - b);
-    const rest = scope.filter((w) => isAvailable(w.id) && !due.includes(w.id)).map((w) => w.id);
-    queue = due.concat(rest);
-    queueIndex = 0;
-    sessionTotal = queue.length;
-    revealed = false;
-    seekToCurrentWord();
+  function speakWord(text) {
+    const t = String(text || "").trim();
+    if (!t) return;
+    stopSpeak();
+    audioEl = $("audioPlayer");
+    if (audioEl) {
+      const url =
+        "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(t) + "&type=2";
+      const onFail = () => speakWithBrowser(t);
+      try {
+        audioEl.onerror = onFail;
+        audioEl.onended = null;
+        audioEl.src = url;
+        const p = audioEl.play();
+        if (p && typeof p.catch === "function") p.catch(onFail);
+        return;
+      } catch (e) {
+        onFail();
+        return;
+      }
+    }
+    speakWithBrowser(t);
   }
 
   function updateStats() {
-    const scope = scopedWords();
-    const known = scope.filter((w) => knownIds.includes(w.id)).length;
-    $("stats").innerHTML = `${escapeHtml(scopeLabel())} · 已会 <b>${known}</b> / ${scope.length} · 待背 <b>${queue.length}</b> · 全库 ${DATA.wordCount}`;
+    const knownEl = $("cardKnownCount");
+    const totalEl = $("cardTotalCount");
+    if (knownEl) knownEl.textContent = String(knownIds.length);
+    if (totalEl) totalEl.textContent = String(WORDS.length);
+    updateDailyGoalUI();
   }
 
-  function renderList() {
-    const scope = scopedWords();
-    $("listTitle").textContent = scopeLabel() + " · 词表（" + scope.length + "）";
-    $("wordList").innerHTML = scope
-      .map((w, i) => {
-        const cls = knownIds.includes(w.id) ? "word-row known" : "word-row";
-        return `<div class="${cls}" data-id="${w.id}"><div class="idx">${i + 1}</div><div><div class="zh">${escapeHtml(w.zh)}</div><div class="en">${escapeHtml(w.en)}</div></div></div>`;
-      })
-      .join("");
-  }
-
-  function showDone() {
+  function showCardDone() {
     stopSpeak();
-    $("flash").style.display = "none";
-    $("actions").classList.remove("show");
-    $("actions").style.display = "none"; // 完成态不占答题区高度
-    $("done").style.display = "block";
-    $("cardProgress").textContent = "完成";
-    $("progressFill").style.width = "100%";
+    $("cardStage").hidden = true;
+    $("cardActions").hidden = true;
+    $("cardDone").hidden = false;
+    $("cardDoneText").textContent = `已会 ${knownIds.length} / ${WORDS.length}。可点「清空已会记录」重来，或到筛选版按主题继续。`;
+    updateStats();
   }
 
-  function renderCard() {
-    stopSpeak();
-    $("done").style.display = "none";
-    $("flash").style.display = "block";
-    $("actions").style.display = "";
-    $("actions").classList.remove("show");
-    $("flash").classList.remove("open");
-    revealed = false;
+  function currentWord() {
+    if (!queue.length) return null;
+    if (queueIndex >= queue.length) queueIndex = 0;
+    return wordById(queue[queueIndex]);
+  }
 
-    if (!queue.length) {
-      showDone();
-      updateStats();
-      renderList();
+  function paintCardFace(w) {
+    const card = $("cardTap");
+    card.classList.remove("recall-say", "recall-sentence", "revealed", "sentence-only");
+    $("cardPhraseSource").hidden = true;
+    $("cardPhraseSource").innerHTML = "";
+    const sentZhEl = $("cardSentenceZh");
+    const sentRow = sentZhEl && sentZhEl.closest(".card-pair-sentence");
+    if (sentZhEl) {
+      sentZhEl.textContent = "";
+      const zhWrap = sentZhEl.closest(".card-sentence-zh") || sentZhEl.parentElement;
+      if (zhWrap) zhWrap.hidden = true;
+    }
+    if (sentRow) sentRow.hidden = true;
+    $("cardPhraseEn").innerHTML = `<p class="phrase-line">${escapeHtml(w.en)}</p>`;
+    const tipWrap = $("cardPhraseTipWrap");
+    if (cardRevealed) {
+      card.classList.add("revealed");
+      if (tipWrap) tipWrap.hidden = false;
+      $("cardHint").hidden = true;
+      $("cardActions").hidden = false;
       return;
     }
+    card.classList.add("recall-say");
+    if (tipWrap) tipWrap.hidden = true;
+    $("cardHint").hidden = false;
+    $("cardHint").textContent = "先想中文意思 · 点一下核对";
+    $("cardActions").hidden = true;
+  }
 
-    if (queueIndex >= queue.length) queueIndex = 0;
-    const w = wordById(queue[queueIndex]);
+  function renderCard(options) {
+    const browse = options && options.browse;
+    $("cardDone").hidden = true;
+    $("cardStage").hidden = false;
+    $("cardActions").hidden = true;
+    $("cardTap").classList.remove("revealed", "recall-say", "recall-sentence", "sentence-only");
+    $("cardHint").hidden = false;
+    cardRevealed = false;
+    stopSpeak();
+    if (!browse) {
+      // keep queue as-is; answering mutates it
+    }
+    updateStats();
+    if (!queue.length) {
+      showCardDone();
+      return;
+    }
+    const w = currentWord();
     if (!w) {
       queue.splice(queueIndex, 1);
-      renderCard();
+      renderCard({ browse: true });
       return;
     }
-
-    const done = sessionTotal - queue.length;
-    $("cardProgress").textContent = `${done + 1} / ${sessionTotal}`;
-    $("progressFill").style.width = (sessionTotal ? Math.round((done / sessionTotal) * 100) : 0) + "%";
-    $("scopeTag").textContent = (w.theme || scopeLabel()) + " · #" + w.n;
-    $("cardZh").textContent = w.zh;
-    $("cardEn").textContent = w.en;
-    updateStats();
-    renderList();
+    currentWordId = w.id;
+    $("cardNum").textContent = `#${w.n}`;
+    $("cardPhrasePos").innerHTML = `${escapeHtml(w.major || "")}<br/>${escapeHtml(w.theme || "")}`;
+    $("cardPhraseLabel").textContent = "中文";
+    $("cardPhraseZh").textContent = w.zh;
+    const tipLabel = $("cardPhraseTipLabel");
+    if (tipLabel) tipLabel.textContent = "主题";
+    $("cardPhraseTip").textContent = `${w.major || ""} · ${w.theme || ""}`;
+    $("cardPhraseSub").textContent = `#${w.n} · ${w.theme || ""} · 待背 ${queue.length}`;
+    paintCardFace(w);
   }
 
-  function onReveal() {
-    if (!queue.length || revealed) return;
-    revealed = true;
-    $("flash").classList.add("open");
-    $("actions").classList.add("show");
-    speak(currentEn());
+  function onCardTap() {
+    if (!queue.length || cardRevealed) return;
+    const w = currentWord();
+    if (!w) return;
+    cardRevealed = true;
+    paintCardFace(w);
+    speakWord(w.en);
   }
 
-  function onAnswer(act) {
-    if (!queue.length || !revealed) return;
-    stopSpeak();
+  function cardAnswer(act) {
+    if (!queue.length) return;
+    if (!cardRevealed) {
+      onCardTap();
+      return;
+    }
     const id = queue[queueIndex];
+    recordDailyStudied(1);
     if (act === "know") {
       knownIds = knownIds.filter((x) => x !== id).concat(id);
       delete reviewSchedule[id];
       queue.splice(queueIndex, 1);
-    } else if (act === "vague") {
-      // 从列表重开已会词后点「熟悉」时，需移出 knownIds，否则 isAvailable 会永久排除
+    } else {
+      // 熟悉：本轮跳到队尾，今日仍可再遇（对齐主题词 SRS）
       knownIds = knownIds.filter((x) => x !== id);
       reviewSchedule[id] = addDays(todayKey(), 0);
       queue.splice(queueIndex, 1);
       queue.push(id);
-    } else {
-      // 同上：点「不认识」也必须清掉已会标记，否则刷新后不再入队
-      knownIds = knownIds.filter((x) => x !== id);
-      reviewSchedule[id] = addDays(todayKey(), 1);
-      queue.splice(queueIndex, 1);
-      const insertAt = Math.min(queue.length, 2 + Math.floor(Math.random() * 3));
-      queue.splice(insertAt, 0, id);
     }
+    if (queueIndex >= queue.length) queueIndex = 0;
     save();
-    revealed = false;
-    renderCard();
+    setLocalSaveStatus();
+    renderCard({ browse: true });
   }
 
-  function applyFilters(rebuild) {
-    fillFilters();
-    if (rebuild) rebuildQueue();
-    save();
-    renderCard();
+  function cardStep(dir) {
+    if (!queue.length) return;
+    queueIndex = (queueIndex + dir + queue.length) % queue.length;
+    currentWordId = queue[queueIndex];
+    save({ skipCloud: true });
+    renderCard({ browse: true });
   }
 
-  function bind() {
-    $("majorSelect").addEventListener("change", (e) => {
-      majorFilter = e.target.value;
-      themeFilter = "";
-      applyFilters(true);
-    });
-    $("themeSelect").addEventListener("change", (e) => {
-      themeFilter = e.target.value;
-      applyFilters(true);
-    });
-    $("flash").addEventListener("click", (e) => {
-      if (e.target.closest("#btnSpeak")) return;
-      onReveal();
-    });
-    $("btnSpeak").addEventListener("click", (e) => {
+  function showKnownList() {
+    if (!knownIds.length) {
+      alert("还没有已会词。");
+      return;
+    }
+    const lines = knownIds
+      .slice()
+      .sort((a, b) => a - b)
+      .map((id) => {
+        const w = wordById(id);
+        return w ? `#${w.n} ${w.en} — ${w.zh}` : `#${id}`;
+      });
+    alert(`已会 ${knownIds.length} 条：\n\n` + lines.slice(0, 80).join("\n") + (lines.length > 80 ? "\n…" : ""));
+  }
+
+  // swipe
+  let cardSwipeBlockTap = false;
+  let cardSwipeStartX = 0;
+  let cardSwipeStartY = 0;
+  const cardTapEl = $("cardTap");
+  cardTapEl.addEventListener(
+    "touchstart",
+    (e) => {
+      const t = e.touches[0];
+      if (!t) return;
+      cardSwipeStartX = t.clientX;
+      cardSwipeStartY = t.clientY;
+      cardSwipeBlockTap = false;
+    },
+    { passive: true }
+  );
+  cardTapEl.addEventListener(
+    "touchend",
+    (e) => {
+      const t = e.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - cardSwipeStartX;
+      const dy = t.clientY - cardSwipeStartY;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        cardSwipeBlockTap = true;
+        cardStep(dx < 0 ? 1 : -1);
+        window.setTimeout(() => {
+          cardSwipeBlockTap = false;
+        }, 320);
+      }
+    },
+    { passive: true }
+  );
+  cardTapEl.onclick = () => {
+    if (cardSwipeBlockTap) return;
+    onCardTap();
+  };
+
+  $("btnCardReplay").onclick = () => {
+    const w = currentWord();
+    if (!w) return;
+    if (!cardRevealed) onCardTap();
+    else speakWord(w.en);
+  };
+  $("btnCycleJump").onclick = () => {
+    const n = parseInt($("cycleJump").value, 10);
+    if (!(n >= 1 && n <= WORDS.length)) {
+      alert(`请输入 1–${WORDS.length} 之间的编号`);
+      return;
+    }
+    const w = WORDS.find((x) => x.n === n) || wordById(n);
+    if (!w) return;
+    if (!queue.includes(w.id)) {
+      queue.unshift(w.id);
+      sessionTotal = Math.max(sessionTotal, queue.length);
+    }
+    queueIndex = queue.indexOf(w.id);
+    currentWordId = w.id;
+    $("cycleJump").value = "";
+    save();
+    renderCard({ browse: true });
+  };
+  $("cardActions").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-card-act]");
+    if (!btn) return;
+    cardAnswer(btn.getAttribute("data-card-act"));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.matches("input, textarea")) return;
+    if (e.code === "Space") {
       e.preventDefault();
-      e.stopPropagation();
-      if (!revealed) {
-        onReveal(); // 未翻开：先翻开（内含朗读）
-        return;
-      }
-      speak(currentEn()); // 已翻开：可再读
-    });
-    $("actions").addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-act]");
-      if (!btn) return;
-      onAnswer(btn.dataset.act);
-    });
-    window.addEventListener("pagehide", stopSpeak);
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") stopSpeak();
-    });
-    $("btnReload").addEventListener("click", () => {
-      const scopeIds = new Set(scopedWords().map((w) => w.id));
-      knownIds = knownIds.filter((id) => !scopeIds.has(id));
-      Object.keys(reviewSchedule).forEach((k) => {
-        if (scopeIds.has(+k)) delete reviewSchedule[k];
-      });
-      rebuildQueue();
-      save();
-      renderCard();
-    });
-    $("btnResetScope").addEventListener("click", () => {
-      if (!confirm("清空当前筛选范围的已会记录？")) return;
-      const scopeIds = new Set(scopedWords().map((w) => w.id));
-      knownIds = knownIds.filter((id) => !scopeIds.has(id));
-      Object.keys(reviewSchedule).forEach((k) => {
-        if (scopeIds.has(+k)) delete reviewSchedule[k];
-      });
-      rebuildQueue();
-      save();
-      renderCard();
-    });
-    $("wordList").addEventListener("click", (e) => {
-      const row = e.target.closest(".word-row");
-      if (!row) return;
-      const id = +row.dataset.id;
-      if (!queue.includes(id)) {
-        queue.unshift(id);
-        sessionTotal = Math.max(sessionTotal, queue.length);
-      }
-      queueIndex = queue.indexOf(id);
-      currentWordId = sanitizeCurrentWordId(id);
-      save();
-      renderCard();
-      // 禁止 window.scrollTo(顶)；仅可选轻微滚到卡片（默认关）
-      if (SCROLL_CARD_ON_LIST_PICK) {
-        const card = $("flash");
-        if (card && typeof card.scrollIntoView === "function") {
-          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-      }
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.target.matches("input, select, textarea")) return;
-      if (e.code === "Space") {
-        e.preventDefault();
-        if (!revealed) onReveal();
-      } else if (e.key === "1") onAnswer("forgot");
-      else if (e.key === "2") onAnswer("vague");
-      else if (e.key === "3") onAnswer("know");
-    });
-
-    const syncInput = $("syncCode");
-    if (syncInput) {
-      syncInput.value = syncCodeValue;
-      syncInput.addEventListener("change", () => {
-        syncCodeValue = syncInput.value.trim();
-        save({ skipCloud: true });
-        if (bootDone && syncCodeValue.length >= 4) downloadProgress({ automatic: true });
-      });
-    }
-    $("btnCloudUp").addEventListener("click", () => uploadProgress());
-    $("btnCloudDown").addEventListener("click", () => downloadProgress());
-  }
-
-  async function boot() {
-    load();
-    fillFilters();
+      onCardTap();
+    } else if (e.key === "1") cardAnswer("vague");
+    else if (e.key === "2") cardAnswer("know");
+    else if (e.key === "ArrowLeft" && !$("cardStage").hidden) cardStep(-1);
+    else if (e.key === "ArrowRight" && !$("cardStage").hidden) cardStep(1);
+  });
+  $("btnCardPrev").onclick = () => cardStep(-1);
+  $("btnCardNext").onclick = () => cardStep(1);
+  $("btnViewKnown").onclick = showKnownList;
+  $("btnResetKnown").onclick = () => {
+    if (!confirm("清空全部主题词已会记录？")) return;
+    knownIds = [];
+    reviewSchedule = {};
+    currentWordId = null;
     rebuildQueue();
-    bind();
-    if (window.speechSynthesis) {
-      window.speechSynthesis.getVoices();
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-    }
-    renderCard();
-    bootDone = true;
-    if (syncCodeValue.length >= 4) await downloadProgress({ automatic: true });
+    save();
+    setLocalSaveStatus();
+    renderCard({ browse: true });
+  };
+  $("btnCloudUp").onclick = () => uploadProgress();
+  $("btnCloudDown").onclick = () => downloadProgress();
+  $("syncCode").addEventListener("change", () => {
+    syncCodeValue = ($("syncCode").value || "").trim();
+    save({ skipCloud: true });
+    if (bootDone && syncCodeValue.length >= 4) downloadProgress({ automatic: true });
+  });
+
+  if (window.speechSynthesis) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
   }
 
-  boot();
+  load();
+  if ($("syncCode") && syncCodeValue) $("syncCode").value = syncCodeValue;
+  rebuildQueue();
+  renderCard({ browse: true });
+  setLocalSaveStatus();
+  bootDone = true;
+  (async function boot() {
+    if (syncCodeValue.length >= 4) await downloadProgress({ automatic: true });
+  })();
 })();
 </script>
 </body>
