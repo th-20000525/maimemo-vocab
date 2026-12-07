@@ -146,14 +146,38 @@
   }
   .card-top b { color: var(--teal-dark); font-size: 1rem; }
   .card-stage {
-    display: grid; grid-template-columns: 44px 1fr 44px; gap: 8px; align-items: center;
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 52px;
+    gap: 8px;
+    align-items: stretch;
   }
   .card-stage[hidden] { display: none; }
   .card-nav {
-    height: 100%; min-height: 120px; border-radius: 14px; font-size: 1.6rem; line-height: 1;
-    background: #fff; border: 1px solid var(--line); color: var(--teal-dark);
+    appearance: none;
+    z-index: 2;
+    align-self: stretch;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--teal-dark);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
   .card-nav:hover:not(:disabled) { border-color: var(--teal); background: var(--ok-bg); }
+  .card-nav:active:not(:disabled) { background: #e8f6f2; }
   .card-nav:disabled { opacity: 0.35; cursor: default; }
   .flash-card {
     background: var(--card);
@@ -162,16 +186,18 @@
     box-shadow: 0 12px 40px rgba(42, 154, 133, 0.12);
     min-height: 280px;
     padding: 28px 16px 16px;
-    display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
     cursor: pointer; user-select: none;
     position: relative;
+    min-width: 0;
   }
   /* 上下简单卡：中文在上，翻开后英文在下 */
   .phrase-card-body {
     width: 100%; text-align: center; padding: 20px 8px 8px;
-    display: flex; flex-direction: column; align-items: stretch; gap: 14px;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
   }
   .card-front-zh {
+    width: 100%; text-align: center;
     font-size: clamp(1.25rem, 4.5vw, 1.7rem); font-weight: 750; color: var(--text);
     line-height: 1.45; padding: 8px 4px;
   }
@@ -180,7 +206,8 @@
     padding: 2px 8px; border-radius: 999px; align-self: center;
   }
   .card-back-en {
-    display: none; text-align: center; padding: 12px 14px; border-radius: 12px;
+    display: none; width: 100%; box-sizing: border-box;
+    text-align: center; padding: 12px 14px; border-radius: 12px;
     background: #e8f6f2; border: 1px solid #b9e2d6;
     font-size: clamp(1.05rem, 3.8vw, 1.3rem); font-weight: 750; color: #c0392b;
     line-height: 1.5;
@@ -491,12 +518,9 @@
   }
 
   function rebuildQueue() {
-    const due = Object.keys(reviewSchedule)
-      .map(Number)
-      .filter((id) => wordById(id) && isAvailable(id) && reviewSchedule[id] <= todayKey())
-      .sort((a, b) => a - b);
-    const rest = WORDS.filter((w) => isAvailable(w.id) && !due.includes(w.id)).map((w) => w.id);
-    queue = due.concat(rest);
+    // Keep data order (id ascending). Do NOT prepend due-review ids to the front —
+    // that made ‹ › jump around (e.g. #5 → #20 → #1) and look “顺序乱套”.
+    queue = WORDS.filter((w) => isAvailable(w.id)).map((w) => w.id);
     queueIndex = 0;
     sessionTotal = queue.length;
     cardRevealed = false;
@@ -921,7 +945,8 @@
       return;
     }
     currentWordId = w.id;
-    $("cardNum").textContent = `#${w.n}`;
+    // Stable browse position (not theme-local w.n, which restarts per theme).
+    $("cardNum").textContent = `${queueIndex + 1}/${queue.length}`;
     paintCardFace(w);
   }
 
@@ -961,9 +986,13 @@
 
   function cardStep(dir) {
     if (!queue.length) return;
-    queueIndex = (queueIndex + dir + queue.length) % queue.length;
+    // Re-sync index from currentWordId so prev/next stays reversible even if
+    // something else nudged queueIndex.
+    seekToCurrentWord();
+    const len = queue.length;
+    queueIndex = (queueIndex + dir % len + len) % len;
     currentWordId = queue[queueIndex];
-    save({ skipCloud: true });
+    save({ skipCloud: true, bumpClock: false });
     renderCard({ browse: true });
   }
 
@@ -1059,8 +1088,17 @@
     else if (e.key === "ArrowLeft" && !$("cardStage").hidden) cardStep(-1);
     else if (e.key === "ArrowRight" && !$("cardStage").hidden) cardStep(1);
   });
-  $("btnCardPrev").onclick = () => cardStep(-1);
-  $("btnCardNext").onclick = () => cardStep(1);
+  function bindCardNav(id, dir) {
+    const btn = $(id);
+    if (!btn) return;
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      cardStep(dir);
+    });
+  }
+  bindCardNav("btnCardPrev", -1);
+  bindCardNav("btnCardNext", 1);
   $("btnViewKnown").onclick = showKnownList;
   $("btnResetKnown").onclick = () => {
     if (!confirm("清空全部主题词已会记录？")) return;
