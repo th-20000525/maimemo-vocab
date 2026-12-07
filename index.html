@@ -518,12 +518,9 @@
   }
 
   function rebuildQueue() {
-    const due = Object.keys(reviewSchedule)
-      .map(Number)
-      .filter((id) => wordById(id) && isAvailable(id) && reviewSchedule[id] <= todayKey())
-      .sort((a, b) => a - b);
-    const rest = WORDS.filter((w) => isAvailable(w.id) && !due.includes(w.id)).map((w) => w.id);
-    queue = due.concat(rest);
+    // Keep data order (id ascending). Do NOT prepend due-review ids to the front —
+    // that made ‹ › jump around (e.g. #5 → #20 → #1) and look “顺序乱套”.
+    queue = WORDS.filter((w) => isAvailable(w.id)).map((w) => w.id);
     queueIndex = 0;
     sessionTotal = queue.length;
     cardRevealed = false;
@@ -948,7 +945,8 @@
       return;
     }
     currentWordId = w.id;
-    $("cardNum").textContent = `#${w.n}`;
+    // Stable browse position (not theme-local w.n, which restarts per theme).
+    $("cardNum").textContent = `${queueIndex + 1}/${queue.length}`;
     paintCardFace(w);
   }
 
@@ -988,9 +986,13 @@
 
   function cardStep(dir) {
     if (!queue.length) return;
-    queueIndex = (queueIndex + dir + queue.length) % queue.length;
+    // Re-sync index from currentWordId so prev/next stays reversible even if
+    // something else nudged queueIndex.
+    seekToCurrentWord();
+    const len = queue.length;
+    queueIndex = (queueIndex + dir % len + len) % len;
     currentWordId = queue[queueIndex];
-    save({ skipCloud: true });
+    save({ skipCloud: true, bumpClock: false });
     renderCard({ browse: true });
   }
 
