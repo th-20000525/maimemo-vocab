@@ -166,58 +166,27 @@
     cursor: pointer; user-select: none;
     position: relative;
   }
-  .phrase-card-body { width: 100%; text-align: left; padding: 8px 4px 0; display: flex; flex-direction: column; gap: 10px; }
-  .card-pair-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    align-items: stretch;
+  /* 上下简单卡：中文在上，翻开后英文在下 */
+  .phrase-card-body {
+    width: 100%; text-align: center; padding: 20px 8px 8px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 14px;
   }
-  .flash-card.revealed .card-pair-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  .card-front-zh {
+    font-size: clamp(1.25rem, 4.5vw, 1.7rem); font-weight: 750; color: var(--text);
+    line-height: 1.45; padding: 8px 4px;
   }
-  .card-pair-en, .card-pair-zh {
-    padding: 12px 14px; border-radius: 14px;
-    min-width: 0;
+  .card-theme-tag {
+    font-size: 0.72rem; font-weight: 700; color: #fff; background: var(--teal);
+    padding: 2px 8px; border-radius: 999px; align-self: center;
   }
-  .card-pair-en {
-    background: #f8fcfa; border: 1px solid var(--line);
+  .card-back-en {
+    display: none; text-align: left; padding: 12px 14px; border-radius: 12px;
+    background: #e8f6f2; border: 1px solid #b9e2d6;
+    font-size: clamp(1.05rem, 3.8vw, 1.3rem); font-weight: 750; color: var(--teal-dark);
+    line-height: 1.5;
   }
-  .card-pair-sentence .card-pair-en {
-    background: #f4f8ff; border: 1px solid #d5e2f5;
-  }
-  /* Covered + has 原句: only the sentence is shown (短语 row hidden). */
-  .flash-card.sentence-only .card-pair-phrase { display: none; }
-  .card-pair-en .label, .card-pair-zh .label {
-    display: block; margin-bottom: 4px; font-size: 0.72rem; font-weight: 700;
-    letter-spacing: 0.04em; color: var(--muted);
-  }
-  .card-phrase-en {
-    font-size: clamp(1.05rem, 3.8vw, 1.4rem); font-weight: 750; color: var(--teal-dark);
-    line-height: 1.45;
-  }
-  .card-phrase-en .phrase-line {
-    margin: 0; letter-spacing: 0.01em;
-    word-spacing: 0.02em;
-  }
-  .card-phrase-en .phrase-head {
-    display: inline; padding: 2px 7px; margin: 0;
-    border-radius: 8px; background: #dff5ee; border: 1px solid #b9e2d6;
-  }
-  .card-phrase-en .phrase-head-word { font-weight: 800; color: var(--teal-dark); }
-  .card-phrase-pos {
-    margin-top: 8px; font-size: 0.86rem; line-height: 1.35; color: var(--muted);
-  }
-  .card-phrase-pos .pos-phonetic { color: var(--muted); font-weight: 500; }
-  .card-phrase-pos:empty { display: none; margin: 0; }
-  .card-phrase-pos .pos-word { font-weight: 700; color: var(--teal-dark); margin-right: 6px; }
-  .card-phrase-pos .pos-tag { font-weight: 600; color: #5a7a72; }
-  .card-phrase-pos .pos-hint { font-weight: 500; color: var(--muted); }
-  .card-pair-zh { display: none; font-size: 1.02rem; line-height: 1.5; color: var(--text); }
-  .flash-card.revealed .card-pair-zh { display: block; }
-  .card-phrase-zh { background: #fff8ec; border: 1px solid #f0d2a0; }
-  .card-sentence-zh { background: #eef4ff; border: 1px solid #d5e2f5; }
-  .card-phrase-zh p, .card-sentence-zh p, .card-phrase-tip p, .card-phrase-source p { margin: 0; }
+  .flash-card.revealed .card-back-en { display: block; }
+  .flash-card.revealed .card-hint { display: none; }
   .card-phrase-tip {
     padding: 12px 14px; border-radius: 14px;
     font-size: 0.98rem; line-height: 1.5; color: var(--text);
@@ -362,7 +331,7 @@
     <div>
       <h1>一大作文主题词 · 墨墨卡片</h1>
       <div class="sub" style="margin-top:6px;line-height:1.5;">
-        约 1115 条 · 原版卡片格式 · 数据来自主题词表
+        约 1115 条 · 看中文回忆英文
         <br />
         <a href="vocab.html" style="color:var(--teal-dark);font-weight:650;text-decoration:none;">红宝书短语卡 →</a>
         · <a href="phrases.html" style="color:var(--teal-dark);font-weight:650;text-decoration:none;">作文短语 →</a>
@@ -385,7 +354,7 @@
     </div>
     <audio id="audioPlayer" preload="none"></audio>
     <div class="hint" style="display:block;font-size:0.8rem;color:var(--muted);">
-      看英文短语 → 点卡片核对中文；空格揭晓 · 1 熟悉 · 2 认识。进度与筛选版主题词共用。
+      看中文 → 点卡片回忆英文；空格揭晓 · 1 熟悉 · 2 认识。
     </div>
   </div>
 
@@ -404,31 +373,11 @@
     <div class="flash-card" id="cardTap">
       <span class="card-num" id="cardNum">#1</span>
       <div id="cardBody" class="phrase-card-body">
-        <div class="card-pair-row card-pair-sentence">
-          <div class="card-pair-en card-phrase-source" id="cardPhraseSource" hidden></div>
-          <div class="card-pair-zh card-sentence-zh">
-            <span class="label">整句意思</span>
-            <p id="cardSentenceZh"></p>
-          </div>
-        </div>
-        <div class="card-pair-row card-pair-phrase">
-          <div class="card-pair-en">
-            <span class="label">英文</span>
-            <div class="card-phrase-en" id="cardPhraseEn"></div>
-            <div class="card-phrase-pos" id="cardPhrasePos"></div>
-          </div>
-          <div class="card-pair-zh card-phrase-zh">
-            <span class="label" id="cardPhraseLabel">中文</span>
-            <div id="cardPhraseZh"></div>
-          </div>
-        </div>
-        <div class="card-phrase-tip" id="cardPhraseTipWrap" hidden>
-          <span class="label" id="cardPhraseTipLabel">推法</span>
-          <p id="cardPhraseTip"></p>
-        </div>
-        <div class="card-phrase-sub" id="cardPhraseSub"></div>
+        <span class="card-theme-tag" id="cardThemeTag"></span>
+        <div class="card-front-zh" id="cardZh"></div>
+        <div class="card-back-en" id="cardEn"></div>
       </div>
-      <div class="card-hint" id="cardHint">点击卡片 · 显示释义</div>
+      <div class="card-hint" id="cardHint">点击卡片 · 显示英文</div>
     </div>
     <button type="button" class="card-nav" id="btnCardNext" title="下一个词（→）">›</button>
     </div>
@@ -443,7 +392,7 @@
   </div>
 </div>
 
-<script src="ky-theme-words-data.js?v=theme-memo-card-1"></script>
+<script src="ky-theme-words-data.js?v=theme-zh-recall-en-3"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -937,45 +886,29 @@
 
   function paintCardFace(w) {
     const card = $("cardTap");
-    card.classList.remove("recall-say", "recall-sentence", "revealed", "sentence-only");
-    $("cardPhraseSource").hidden = true;
-    $("cardPhraseSource").innerHTML = "";
-    const sentZhEl = $("cardSentenceZh");
-    const sentRow = sentZhEl && sentZhEl.closest(".card-pair-sentence");
-    if (sentZhEl) {
-      sentZhEl.textContent = "";
-      const zhWrap = sentZhEl.closest(".card-sentence-zh") || sentZhEl.parentElement;
-      if (zhWrap) zhWrap.hidden = true;
-    }
-    if (sentRow) sentRow.hidden = true;
-    $("cardPhraseEn").innerHTML = `<p class="phrase-line">${escapeHtml(w.en)}</p>`;
-    const tipWrap = $("cardPhraseTipWrap");
+    card.classList.remove("revealed");
+    $("cardZh").textContent = w.zh || "";
+    $("cardEn").textContent = w.en || "";
+    $("cardThemeTag").textContent = (w.theme || "主题词") + " · #" + w.n;
     if (cardRevealed) {
       card.classList.add("revealed");
-      if (tipWrap) tipWrap.hidden = false;
       $("cardHint").hidden = true;
       $("cardActions").hidden = false;
       return;
     }
-    card.classList.add("recall-say");
-    if (tipWrap) tipWrap.hidden = true;
     $("cardHint").hidden = false;
-    $("cardHint").textContent = "先想中文意思 · 点一下核对";
+    $("cardHint").textContent = "先想英文 · 点一下核对";
     $("cardActions").hidden = true;
   }
 
   function renderCard(options) {
-    const browse = options && options.browse;
     $("cardDone").hidden = true;
     $("cardStage").hidden = false;
     $("cardActions").hidden = true;
-    $("cardTap").classList.remove("revealed", "recall-say", "recall-sentence", "sentence-only");
+    $("cardTap").classList.remove("revealed");
     $("cardHint").hidden = false;
     cardRevealed = false;
     stopSpeak();
-    if (!browse) {
-      // keep queue as-is; answering mutates it
-    }
     updateStats();
     if (!queue.length) {
       showCardDone();
@@ -989,13 +922,6 @@
     }
     currentWordId = w.id;
     $("cardNum").textContent = `#${w.n}`;
-    $("cardPhrasePos").innerHTML = `${escapeHtml(w.major || "")}<br/>${escapeHtml(w.theme || "")}`;
-    $("cardPhraseLabel").textContent = "中文";
-    $("cardPhraseZh").textContent = w.zh;
-    const tipLabel = $("cardPhraseTipLabel");
-    if (tipLabel) tipLabel.textContent = "主题";
-    $("cardPhraseTip").textContent = `${w.major || ""} · ${w.theme || ""}`;
-    $("cardPhraseSub").textContent = `#${w.n} · ${w.theme || ""} · 待背 ${queue.length}`;
     paintCardFace(w);
   }
 
