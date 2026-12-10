@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-layout-rev="sentence-row-on-top-v1">
+<html lang="zh-CN" data-layout-rev="theme-card-ux-polish-v1">
 <head>
 <meta charset="UTF-8" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
-<meta name="app-layout" content="sentence-row-on-top-v1" />
+<meta name="app-layout" content="theme-card-ux-polish-v1" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>一大作文主题词 · 墨墨卡片</title>
 <style>
@@ -24,24 +24,43 @@
     margin: 0;
     font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
     color: var(--text);
-    background:
-      radial-gradient(1000px 500px at 0% -10%, #d9f3ec 0%, transparent 50%),
-      var(--bg);
+    background-color: var(--bg);
+    background-image: radial-gradient(900px 480px at 12% 0%, #d9f3ec 0%, rgba(217, 243, 236, 0) 70%);
+    background-repeat: no-repeat;
   }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 12px 12px 72px; }
-  header { display: flex; justify-content: space-between; gap: 10px; align-items: flex-end; margin-bottom: 8px; }
-  h1 { margin: 0; font-size: 1.1rem; }
-  .sub { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 16px 14px 48px; }
+  header { margin-bottom: 10px; }
+  h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.01em; }
+  .sub { color: var(--muted); font-size: 0.8rem; margin-top: 4px; }
   .stats { text-align: right; font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
   .stats b { color: var(--teal-dark); }
   .panel {
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 10px 12px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
-  .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .panel-tools { justify-content: space-between; }
+  .panel-sync {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eef4f2;
+  }
+  .sync-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.82rem; color: var(--muted); font-weight: 600;
+  }
+  .sync-label input[type=text] {
+    width: 148px; padding: 6px 8px; border: 1px solid var(--line);
+    border-radius: 7px; font-size: 0.85rem; font-family: inherit; color: var(--text);
+  }
+  .status-chip {
+    font-size: 0.75rem; color: var(--teal-dark); font-weight: 650;
+    white-space: nowrap;
+  }
+  #syncStatus { font-size: 0.75rem; color: var(--muted); }
   input[type=number] {
     width: 72px; padding: 5px 8px; border: 1px solid var(--line);
     border-radius: 6px; font-size: 0.85rem;
@@ -55,7 +74,15 @@
   .btn-ghost { background: #fff; border: 1px solid var(--line); color: var(--muted); }
   .btn-danger { background: #f8e8e5; color: var(--danger); }
   .btn-ok { background: var(--teal); color: #fff; }
-  .hint { color: var(--muted); font-size: 0.78rem; margin-top: 6px; line-height: 1.4; }
+  .hint { color: var(--muted); font-size: 0.78rem; margin-top: 8px; line-height: 1.45; }
+  .page-links {
+    margin-top: 18px; padding-top: 10px; border-top: 1px solid #e8f0ed;
+    font-size: 0.75rem; color: var(--muted); line-height: 1.5;
+  }
+  .page-links a {
+    color: var(--teal-dark); font-weight: 650; text-decoration: none;
+  }
+  .page-links a:hover { text-decoration: underline; }
   .auto-bak {
     display: inline-flex; align-items: center; gap: 4px;
     font-size: 0.78rem; color: var(--muted); font-weight: 600;
@@ -141,30 +168,50 @@
 
   .card-mode { margin-bottom: 12px; }
   .card-top {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 10px; font-size: 0.85rem; color: var(--muted);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+    margin-bottom: 12px; font-size: 0.82rem; color: var(--muted);
   }
-  .card-top b { color: var(--teal-dark); font-size: 1rem; }
+  .card-top .stat-group {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+    min-width: 0;
+  }
+  .card-top .stat-pill {
+    display: inline-flex; align-items: baseline; gap: 4px;
+    padding: 3px 8px; border-radius: 999px; background: #eef7f4;
+    color: var(--muted); white-space: nowrap;
+  }
+  .card-top .stat-pill b { color: var(--teal-dark); font-size: 0.92rem; }
+  .card-top .jump-group {
+    margin-left: auto;
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  }
+  .card-top .jump-group label {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem;
+  }
+  .card-top .jump-group input[type=number] {
+    width: 64px; padding: 4px 6px;
+  }
   .card-stage {
     display: grid;
-    grid-template-columns: 52px minmax(0, 1fr) 52px;
-    gap: 8px;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 10px;
     align-items: stretch;
   }
   .card-stage[hidden] { display: none; }
   .card-nav {
     appearance: none;
     z-index: 2;
-    align-self: stretch;
+    align-self: center;
     width: 100%;
-    min-height: 0;
+    height: 120px;
+    max-height: 40%;
     margin: 0;
     padding: 0;
-    border-radius: 14px;
+    border-radius: 12px;
     border: 1px solid var(--line);
     background: #fff;
     color: var(--teal-dark);
-    font-size: 1.75rem;
+    font-size: 1.6rem;
     font-weight: 700;
     line-height: 1;
     font-family: inherit;
@@ -183,13 +230,15 @@
     background: var(--card);
     border-radius: 18px;
     border: 1px solid var(--line);
-    box-shadow: 0 12px 40px rgba(42, 154, 133, 0.12);
+    box-shadow: 0 8px 28px rgba(42, 154, 133, 0.10);
     min-height: 280px;
     padding: 28px 16px 16px;
     display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
     cursor: pointer; user-select: none;
     position: relative;
     min-width: 0;
+    overflow: hidden;
+    isolation: isolate;
   }
   /* 上下简单卡：中文在上，翻开后英文在下 */
   .phrase-card-body {
@@ -254,6 +303,10 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
       gap: 8px;
     }
+    .card-stage { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 6px; }
+    .card-nav { height: 96px; font-size: 1.35rem; border-radius: 10px; }
+    .card-top .jump-group { margin-left: 0; width: 100%; }
+    .sync-label input[type=text] { width: 128px; }
   }
   .recall-blank {
     display: inline;
@@ -308,8 +361,8 @@
   .card-actions button {
     padding: 12px 8px; border-radius: 12px; font-size: 0.85rem; border: 0;
   }
-  .act-vague { background: #fff6e5; color: #b8860b; }
-  .act-know { background: #e8f6f2; color: #1a7a66; }
+  .act-vague { background: #fff8ec; color: #9a7410; border: 1px solid #ead9b0 !important; }
+  .act-know { background: #e8f6f2; color: #1a7a66; border: 1px solid #b9e2d6 !important; }
   .card-done {
     text-align: center; padding: 32px 16px; background: var(--card);
     border: 1px dashed var(--line); border-radius: 14px; color: var(--muted);
@@ -355,58 +408,55 @@
 <body class="card-active">
 <div class="wrap">
   <header>
-    <div>
-      <h1>一大作文主题词 · 墨墨卡片</h1>
-      <div class="sub" style="margin-top:6px;line-height:1.5;">
-        约 1115 条 · 看中文回忆英文
-        <br />
-        <a href="vocab.html" style="color:var(--teal-dark);font-weight:650;text-decoration:none;">红宝书短语卡 →</a>
-        · <a href="phrases.html" style="color:var(--teal-dark);font-weight:650;text-decoration:none;">作文短语 →</a>
-        · <a href="ky-theme-words.html" style="color:var(--teal-dark);font-weight:650;text-decoration:none;">筛选版主题词 →</a>
-      </div>
-    </div>
+    <h1>一大作文主题词 · 墨墨卡片</h1>
+    <div class="sub">看中文回忆英文 · 全库 <span id="libraryCount">—</span> 条</div>
   </header>
 
   <div class="panel">
-    <div class="row">
-      <button class="btn-ghost" type="button" id="btnViewKnown">查看已会</button>
-      <button class="btn-ghost" type="button" id="btnResetKnown">清空已会记录</button>
+    <div class="row panel-tools">
+      <div class="row">
+        <button class="btn-ghost" type="button" id="btnViewKnown">查看已会</button>
+        <button class="btn-ghost" type="button" id="btnResetKnown">清空已会</button>
+      </div>
     </div>
-    <div class="row" style="margin-top:8px;">
-      <label>同步码 <input id="syncCode" type="text" placeholder="自己设一个密码" style="width:160px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;" /></label>
+    <div class="row panel-sync">
+      <label class="sync-label">同步码 <input id="syncCode" type="text" placeholder="自己设一个密码" autocomplete="off" /></label>
       <button class="btn-primary" type="button" id="btnCloudUp">上传云端</button>
       <button class="btn-ghost" type="button" id="btnCloudDown">拉取云端</button>
-      <span id="localSaveStatus" style="font-size:0.78rem;color:var(--teal-dark);"></span>
-      <span id="syncStatus" style="font-size:0.78rem;color:var(--muted);"></span>
+      <span class="status-chip" id="localSaveStatus"></span>
+      <span id="syncStatus"></span>
     </div>
     <audio id="audioPlayer" preload="none"></audio>
-    <div class="hint" style="display:block;font-size:0.8rem;color:var(--muted);">
-      看中文 → 点卡片回忆英文；空格揭晓 · 1 熟悉 · 2 认识。
+    <div class="hint">
+      看中文 → 点卡片回忆英文；空格揭晓 · 1 熟悉 · 2 认识。进度与筛选版共用。
     </div>
   </div>
 
   <div id="cardModeBlock" class="card-mode">
     <div class="card-top">
-      <span id="dailyGoalStatus">今日已刷 <b>0</b></span>
-      <span>已会 <b id="cardKnownCount">0</b> · 本轮 <b id="cardTotalCount">—</b> 条</span>
-      <span class="row">
-        <label>词条 # <input id="cycleJump" type="number" min="1" placeholder="编号" /></label>
+      <div class="stat-group">
+        <span class="stat-pill" id="dailyGoalStatus">今日 <b>0</b></span>
+        <span class="stat-pill">已会 <b id="cardKnownCount">0</b></span>
+        <span class="stat-pill" title="待背队列长度；卡片角标为队列进度">待背 <b id="cardPendingCount">—</b></span>
+      </div>
+      <span class="jump-group">
+        <label>跳到 <input id="cycleJump" type="number" min="1" placeholder="编号" aria-label="词条编号" /></label>
         <button type="button" class="btn-ghost" id="btnCycleJump" style="padding:4px 10px;">开始</button>
         <button type="button" class="btn-ghost" id="btnCardReplay" style="padding:4px 10px;">重读</button>
       </span>
     </div>
     <div class="card-stage" id="cardStage">
-    <button type="button" class="card-nav" id="btnCardPrev" title="上一个词（←）">‹</button>
+    <button type="button" class="card-nav" id="btnCardPrev" title="上一个词（←）" aria-label="上一个词">‹</button>
     <div class="flash-card" id="cardTap">
-      <span class="card-num" id="cardNum">#1</span>
+      <span class="card-num" id="cardNum">1/—</span>
       <div id="cardBody" class="phrase-card-body">
         <span class="card-theme-tag" id="cardThemeTag"></span>
         <div class="card-front-zh" id="cardZh"></div>
         <div class="card-back-en" id="cardEn"></div>
       </div>
-      <div class="card-hint" id="cardHint">点击卡片 · 显示英文</div>
+      <div class="card-hint" id="cardHint">先想英文 · 点一下核对</div>
     </div>
-    <button type="button" class="card-nav" id="btnCardNext" title="下一个词（→）">›</button>
+    <button type="button" class="card-nav" id="btnCardNext" title="下一个词（→）" aria-label="下一个词">›</button>
     </div>
     <div class="card-actions" id="cardActions" hidden>
       <button type="button" class="act-vague" data-card-act="vague">熟悉</button>
@@ -417,9 +467,16 @@
       <span id="cardDoneText"></span>
     </div>
   </div>
+
+  <nav class="page-links" aria-label="其他页面">
+    其他：
+    <a href="ky-theme-words.html">筛选版主题词</a>
+    · <a href="vocab.html">红宝书短语卡</a>
+    · <a href="phrases.html">作文短语</a>
+  </nav>
 </div>
 
-<script src="ky-theme-words-data.js?v=theme-zh-recall-en-3"></script>
+<script src="ky-theme-words-data.js?v=theme-card-ux-polish-1"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -514,7 +571,7 @@
   function updateDailyGoalUI() {
     rollDailyCounter();
     const el = $("dailyGoalStatus");
-    if (el) el.innerHTML = `今日已刷 <b>${dailyLearnedCount}</b>`;
+    if (el) el.innerHTML = `今日 <b>${dailyLearnedCount}</b>`;
   }
 
   function rebuildQueue() {
@@ -887,9 +944,11 @@
 
   function updateStats() {
     const knownEl = $("cardKnownCount");
-    const totalEl = $("cardTotalCount");
+    const pendingEl = $("cardPendingCount");
+    const libraryEl = $("libraryCount");
     if (knownEl) knownEl.textContent = String(knownIds.length);
-    if (totalEl) totalEl.textContent = String(WORDS.length);
+    if (pendingEl) pendingEl.textContent = String(queue.length);
+    if (libraryEl) libraryEl.textContent = String(WORDS.length);
     updateDailyGoalUI();
   }
 
@@ -913,7 +972,7 @@
     card.classList.remove("revealed");
     $("cardZh").textContent = w.zh || "";
     $("cardEn").textContent = w.en || "";
-    $("cardThemeTag").textContent = (w.theme || "主题词") + " · #" + w.n;
+    $("cardThemeTag").textContent = w.theme || "主题词";
     if (cardRevealed) {
       card.classList.add("revealed");
       $("cardHint").hidden = true;
@@ -945,9 +1004,10 @@
       return;
     }
     currentWordId = w.id;
-    // Stable browse position (not theme-local w.n, which restarts per theme).
+    // Stable browse position in pending queue (not theme-local w.n).
     $("cardNum").textContent = `${queueIndex + 1}/${queue.length}`;
     paintCardFace(w);
+    updateStats();
   }
 
   function onCardTap() {
