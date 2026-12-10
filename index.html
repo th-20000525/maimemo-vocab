@@ -502,6 +502,8 @@
   let themeFilter = "";
   let queue = [];
   let queueIndex = 0;
+  /** 本轮开始时的稳定序号（标记熟悉/认识后角标分母与原位不跳） */
+  let sessionOrder = [];
   let sessionTotal = 0;
   let cardRevealed = false;
   let bootDone = false;
@@ -579,9 +581,20 @@
     // that made ‹ › jump around (e.g. #5 → #20 → #1) and look “顺序乱套”.
     queue = WORDS.filter((w) => isAvailable(w.id)).map((w) => w.id);
     queueIndex = 0;
-    sessionTotal = queue.length;
+    // Freeze full-queue indices for the session so corner n/m does not shrink mid-study.
+    sessionOrder = queue.slice();
+    sessionTotal = sessionOrder.length;
     cardRevealed = false;
     seekToCurrentWord();
+  }
+
+  /** 角标：用本轮冻结的全队列序号，避免认识/熟悉后 m 实时变小、n 乱跳 */
+  function cardProgressLabel(id) {
+    const total = sessionTotal || sessionOrder.length || queue.length;
+    let pos = sessionOrder.indexOf(id);
+    if (pos < 0) pos = queue.indexOf(id);
+    if (pos < 0) pos = queueIndex;
+    return `${pos + 1}/${total || "—"}`;
   }
 
   function save({ skipCloud, bumpClock = true } = {}) {
@@ -1004,8 +1017,7 @@
       return;
     }
     currentWordId = w.id;
-    // Stable browse position in pending queue (not theme-local w.n).
-    $("cardNum").textContent = `${queueIndex + 1}/${queue.length}`;
+    $("cardNum").textContent = cardProgressLabel(w.id);
     paintCardFace(w);
     updateStats();
   }
@@ -1030,15 +1042,15 @@
     if (act === "know") {
       knownIds = knownIds.filter((x) => x !== id).concat(id);
       delete reviewSchedule[id];
+      // 移出待背队列，但 sessionOrder 不变 → 其余词角标序号稳定
       queue.splice(queueIndex, 1);
+      if (queueIndex >= queue.length) queueIndex = 0;
     } else {
-      // 熟悉：本轮跳到队尾，今日仍可再遇（对齐主题词 SRS）
+      // 熟悉：写入今日可再遇，但不要甩到队尾——否则 ‹ › 左右顺序乱套
       knownIds = knownIds.filter((x) => x !== id);
       reviewSchedule[id] = addDays(todayKey(), 0);
-      queue.splice(queueIndex, 1);
-      queue.push(id);
+      if (queue.length > 1) queueIndex = (queueIndex + 1) % queue.length;
     }
-    if (queueIndex >= queue.length) queueIndex = 0;
     save();
     setLocalSaveStatus();
     renderCard({ browse: true });
@@ -1050,7 +1062,7 @@
     // something else nudged queueIndex.
     seekToCurrentWord();
     const len = queue.length;
-    queueIndex = (queueIndex + dir % len + len) % len;
+    queueIndex = ((queueIndex + dir) % len + len) % len;
     currentWordId = queue[queueIndex];
     save({ skipCloud: true, bumpClock: false });
     renderCard({ browse: true });
@@ -1125,7 +1137,8 @@
     if (!w) return;
     if (!queue.includes(w.id)) {
       queue.unshift(w.id);
-      sessionTotal = Math.max(sessionTotal, queue.length);
+      if (!sessionOrder.includes(w.id)) sessionOrder.unshift(w.id);
+      sessionTotal = Math.max(sessionTotal, sessionOrder.length);
     }
     queueIndex = queue.indexOf(w.id);
     currentWordId = w.id;
