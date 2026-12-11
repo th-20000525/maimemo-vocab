@@ -2,11 +2,11 @@
   // 兼容误写成 push([..]) 的批次脚本：把嵌套数组摊平，避免 166 题变成 2 个无效元素
   const bank = (window.QUESTION_BANK || []).flatMap(q => (Array.isArray(q) ? q : [q])).filter(q => q && typeof q === "object" && q.id);
   const bankIndex = new Map(bank.map((q, i) => [q.id, i]));
-  const QUESTION_BANK_REVISION = "politics-docx-batches-20261210-batch5";
+  const QUESTION_BANK_REVISION = "politics-docx-batches-20261211-batch6-all114";
   // 仅本 revision 新吸收的题：升级 revision 时只解除/并入这些 id，保留旧批次已剔除进度
   const newAbsorbDocIds = new Set(bank.filter(q => (
-    q.sourceDocument === "考研政治错题解析（第五批24题）"
-    || /^politics-docx-batch5-/.test(String(q.id || ""))
+    q.sourceDocument === "考研政治错题解析（通俗助记版）"
+    || /^politics-docx-batch6-/.test(String(q.id || ""))
   )).map(q => q.id));
   if (!window.StudyListQueue) {
     const showBootError = () => {
