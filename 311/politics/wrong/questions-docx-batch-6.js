@@ -868,6 +868,24 @@ window.QUESTION_BANK.push(...[
     "category": "党的领导与自我革命",
     "subjectLabel": "新思想",
     "type": "single",
+    "stem": "二十届五中全会《决定》明确指出，全面从严治党的根本性任务是",
+    "options": {
+      "A": "从严治吏",
+      "B": "增强党性",
+      "C": "正风肃纪",
+      "D": "加强党内法规制度建设"
+    },
+    "answer": "B",
+    "analysis": "选B。根本性任务＝增强党性，B对。和前面定位对照：从严惩治是关键，党内法规制度建设是长远之策、根本之策，正风肃纪是抓手之一，但“根本性任务”专属增强党性。\n钩子：根本性任务＝增强党性。\nA错在{{从严治吏}}：与正确项相比不符合题干设问，见上文解析。\nC错在{{正风肃纪}}：和前面定位对照：从严惩治是关键，党内法规制度建设是长远之策、根本之策，正风肃纪是抓手之一，但“根本性任务”专属增强党性。\nD错在{{加强党内法规制度建设}}：与正确项相比不符合题干设问，见上文解析。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 101,
+    "number": 1271
+  },
+  {
+    "id": "politics-docx-batch6-050",
+    "category": "党的领导与自我革命",
+    "subjectLabel": "新思想",
+    "type": "single",
     "stem": "全面从严治党的治本之策是",
     "options": {
       "A": "加强纪律建设",
@@ -879,10 +897,46 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A。治本之策＝纪律建设，A对。注意和上一组别混：法规制度建设是“长远之策、根本之策”，纪律建设是“治本之策”，措辞不同、归属不同。\n钩子：治本之策＝纪律建设；长远根本之策＝法规制度。\nB错在{{加强党内法规制度建设}}：与正确项相比不符合题干设问，见上文解析。\nC错在{{加强作风建设}}：与正确项相比不符合题干设问，见上文解析。\nD错在{{加强思想建设}}：与正确项相比不符合题干设问，见上文解析。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 102,
-    "number": 1271
+    "number": 1272
   },
   {
-    "id": "politics-docx-batch6-050",
+    "id": "politics-docx-batch6-051",
+    "category": "高质量发展与经济建设",
+    "subjectLabel": "新思想",
+    "type": "single",
+    "stem": "“十五五”规划提出“五个以”等要求，其中作为主题的是",
+    "options": {
+      "A": "经济建设",
+      "B": "推动高质量发展",
+      "C": "改革创新",
+      "D": "满足人民日益增长的美好生活需要"
+    },
+    "answer": "B",
+    "analysis": "选B。“十五五”发展的主题是推动高质量发展，B对。改革创新是动力，满足人民需要是目的/落脚点，经济建设是中心，题干问“主题”选高质量发展。\n钩子：规划主题＝高质量发展；动力是改革创新。\nA错在{{经济建设}}：改革创新是动力，满足人民需要是目的/落脚点，经济建设是中心，题干问“主题”选高质量发展。\nC错在{{改革创新}}：改革创新是动力，满足人民需要是目的/落脚点，经济建设是中心，题干问“主题”选高质量发展。\nD错在{{满足人民日益增长的美好生活需要}}：与正确项相比不符合题干设问，见上文解析。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 103,
+    "number": 1273
+  },
+  {
+    "id": "politics-docx-batch6-052",
+    "category": "高质量发展与经济建设",
+    "subjectLabel": "新思想",
+    "type": "single",
+    "stem": "促进服务业优质高效发展的基本路径是",
+    "options": {
+      "A": "扩能提质",
+      "B": "需求牵引",
+      "C": "改革攻坚",
+      "D": "科技赋能"
+    },
+    "answer": "A",
+    "analysis": "选A。服务业发展的基本路径是扩能提质（扩大供给能力、提升质量），A对。需求牵引、改革攻坚、科技赋能都是配套手段，题干问“基本路径”选扩能提质。\n钩子：服务业基本路径＝扩能提质。\nB错在{{需求牵引}}：需求牵引、改革攻坚、科技赋能都是配套手段，题干问“基本路径”选扩能提质。\nC错在{{改革攻坚}}：需求牵引、改革攻坚、科技赋能都是配套手段，题干问“基本路径”选扩能提质。\nD错在{{科技赋能}}：需求牵引、改革攻坚、科技赋能都是配套手段，题干问“基本路径”选扩能提质。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 104,
+    "number": 1274
+  },
+  {
+    "id": "politics-docx-batch6-053",
     "category": "生态文明与绿色发展",
     "subjectLabel": "新思想",
     "type": "single",
@@ -897,10 +951,46 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A。生态安全里首要地位是自然保护地，A对。双碳、生物多样性、国土绿化都是重要举措，但排在首位的是自然保护地体系。\n钩子：生态安全首要＝自然保护地。\nB错在{{碳达峰碳中和}}：与正确项相比不符合题干设问，见上文解析。\nC错在{{生物多样性保护}}：与正确项相比不符合题干设问，见上文解析。\nD错在{{大规模国土绿化}}：与正确项相比不符合题干设问，见上文解析。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 105,
-    "number": 1272
+    "number": 1275
   },
   {
-    "id": "politics-docx-batch6-051",
+    "id": "politics-docx-batch6-054",
+    "category": "生态文明与绿色发展",
+    "subjectLabel": "新思想",
+    "type": "single",
+    "stem": "《美丽中国建设“十五五”规划》中，作为牵引的是",
+    "options": {
+      "A": "碳达峰碳中和",
+      "B": "健全生态文明制度体系",
+      "C": "统筹产业结构调整、污染治理、生态保护、应对气候变化",
+      "D": "协同推进降碳、减污、扩绿、增长"
+    },
+    "answer": "A",
+    "analysis": "选A。美丽中国建设以碳达峰碳中和为牵引，A对。制度体系是保障，“统筹产业、污染、生态、气候”是布局，“降碳减污扩绿增长”是协同推进的方向。\n钩子：美丽中国牵引＝双碳；制度是保障。\nB错在{{健全生态文明制度体系}}：与正确项相比不符合题干设问，见上文解析。\nC错在{{统筹产业结构调整、污染治理、生态保护、应对气候变化}}：与正确项相比不符合题干设问，见上文解析。\nD错在{{协同推进降碳、减污、扩绿、增长}}：与正确项相比不符合题干设问，见上文解析。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 106,
+    "number": 1276
+  },
+  {
+    "id": "politics-docx-batch6-055",
+    "category": "生态文明与绿色发展",
+    "subjectLabel": "新思想",
+    "type": "single",
+    "stem": "美丽中国建设要牢牢把握的主线是",
+    "options": {
+      "A": "加快建设新型能源体系",
+      "B": "持续深入推进污染防治攻坚",
+      "C": "全面改善生态环境质量",
+      "D": "加快形成绿色生产生活方式"
+    },
+    "answer": "C",
+    "analysis": "选C。主线是全面改善生态环境质量，C对。污染防治攻坚是战役，能源体系、绿色生产生活方式是配套举措，题干问“主线”选改善环境质量。\n钩子：美丽中国主线＝全面改善生态环境质量。\nA错在{{加快建设新型能源体系}}：与正确项相比不符合题干设问，见上文解析。\nB错在{{持续深入推进污染防治攻坚}}：与正确项相比不符合题干设问，见上文解析。\nD错在{{加快形成绿色生产生活方式}}：与正确项相比不符合题干设问，见上文解析。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 107,
+    "number": 1277
+  },
+  {
+    "id": "politics-docx-batch6-056",
     "category": "民生保障与共同富裕",
     "subjectLabel": "新思想",
     "type": "single",
@@ -915,10 +1005,28 @@ window.QUESTION_BANK.push(...[
     "analysis": "选D。三农问题饭碗为先，一号文件首位是提升农业综合生产能力和质量效益（先把粮袋子攥牢），D对。农民增收、和美乡村、常态化帮扶都是后续部署。\n钩子：一号文件首位＝提升农业综合生产能力和质量效益。\nA错在{{积极促进农民稳定增收}}：与正确项相比不符合题干设问，见上文解析。\nB错在{{因地制宜推进宜居宜业和美乡村建设}}：与正确项相比不符合题干设问，见上文解析。\nC错在{{常态化精准帮扶}}：与正确项相比不符合题干设问，见上文解析。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 108,
-    "number": 1273
+    "number": 1278
   },
   {
-    "id": "politics-docx-batch6-052",
+    "id": "politics-docx-batch6-057",
+    "category": "民生保障与共同富裕",
+    "subjectLabel": "新思想",
+    "type": "single",
+    "stem": "维护农民土地承包经营权的关键是",
+    "options": {
+      "A": "坚持集体所有制不动摇",
+      "B": "坚持农民主体地位",
+      "C": "坚持承包地所有权、承包权、经营权“三权分置”",
+      "D": "现有农村土地承包关系保持稳定并长久不变"
+    },
+    "answer": "D",
+    "analysis": "选D。维护承包经营权的关键，是现有土地承包关系保持稳定并长久不变，D对。三权分置是制度安排，集体所有是基础，农民主体是立场，题干问“关键”选承包关系长久稳定。\n钩子：承包权关键＝承包关系稳定长久不变。\nA错在{{坚持集体所有制不动摇}}：与正确项相比不符合题干设问，见上文解析。\nB错在{{坚持农民主体地位}}：与正确项相比不符合题干设问，见上文解析。\nC错在{{坚持承包地所有权、承包权、经营权“三权分置”}}：与正确项相比不符合题干设问，见上文解析。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 109,
+    "number": 1279
+  },
+  {
+    "id": "politics-docx-batch6-058",
     "category": "改革开放与发展动力",
     "subjectLabel": "新思想",
     "type": "single",
@@ -933,10 +1041,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选C。激发新区活力的重点是要素资源合理集聚（人、钱、产业、技术往一处聚），C对。改革创新是动力，战略定力和历史耐心是心态，开拓思路是要求。\n钩子：雄安活力重点＝要素资源合理集聚。\nA错在{{开拓思路}}：改革创新是动力，战略定力和历史耐心是心态，开拓思路是要求。\nB错在{{改革创新}}：改革创新是动力，战略定力和历史耐心是心态，开拓思路是要求。\nD错在{{保持战略定力和历史耐心}}：与正确项相比不符合题干设问，见上文解析。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 110,
-    "number": 1274
+    "number": 1280
   },
   {
-    "id": "politics-docx-batch6-053",
+    "id": "politics-docx-batch6-059",
     "category": "党的领导与自我革命",
     "subjectLabel": "新思想",
     "type": "single",
@@ -951,10 +1059,28 @@ window.QUESTION_BANK.push(...[
     "analysis": "选D。新时代社会工作突出抓好“三新”党建：新经济组织、新社会组织、新就业群体党的建设，D对。党建引领基层治理是大方向，凝聚服务群众是落脚点，行业协会管理是具体事务。\n钩子：社会工作突出抓＝三新党建。\nA错在{{凝聚服务群众工作}}：与正确项相比不符合题干设问，见上文解析。\nB错在{{党建引领基层治理和基层政权建设}}：与正确项相比不符合题干设问，见上文解析。\nC错在{{行业协会商会换届规范和负责人管理}}：与正确项相比不符合题干设问，见上文解析。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 111,
-    "number": 1275
+    "number": 1281
   },
   {
-    "id": "politics-docx-batch6-054",
+    "id": "politics-docx-batch6-060",
+    "category": "国家安全、国防与祖国统一",
+    "subjectLabel": "新思想",
+    "type": "single",
+    "stem": "巩固提高一体化国家战略体系和能力，是",
+    "options": {
+      "A": "高质量推进国防和军队现代化的检验标准",
+      "B": "高质量推进国防和军队现代化的根本指向",
+      "C": "高质量推进国防和军队现代化的必由之路",
+      "D": "高质量推进国防和军队现代化的方向和底色"
+    },
+    "answer": "C",
+    "analysis": "选C。一体化国家战略体系和能力是国防军队现代化的必由之路，C对。检验标准、根本指向、方向底色是其他配套定位，题干固定搭配选“必由之路”。\n钩子：一体化战略体系＝必由之路。\nA错在{{高质量推进国防和军队现代化的检验标准}}：与正确项相比不符合题干设问，见上文解析。\nB错在{{高质量推进国防和军队现代化的根本指向}}：与正确项相比不符合题干设问，见上文解析。\nD错在{{高质量推进国防和军队现代化的方向和底色}}：与正确项相比不符合题干设问，见上文解析。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 112,
+    "number": 1282
+  },
+  {
+    "id": "politics-docx-batch6-061",
     "category": "法治思想与法律基础",
     "subjectLabel": "思修",
     "type": "single",
@@ -969,10 +1095,28 @@ window.QUESTION_BANK.push(...[
     "analysis": "选D。九五普法的抓手是贯彻实施法治宣传教育法（依法普法），D对。新方式、新模式、新平台都是手段层面，抓手落在这部法律的实施上。\n钩子：九五普法抓手＝贯彻法治宣传教育法。\nA错在{{探索法治宣传教育新方式}}：与正确项相比不符合题干设问，见上文解析。\nB错在{{加快构建精准普法的新模式}}：与正确项相比不符合题干设问，见上文解析。\nC错在{{拓展法治宣传教育新平台}}：与正确项相比不符合题干设问，见上文解析。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 113,
-    "number": 1276
+    "number": 1283
   },
   {
-    "id": "politics-docx-batch6-055",
+    "id": "politics-docx-batch6-062",
+    "category": "民主政治与全面依法治国",
+    "subjectLabel": "新思想",
+    "type": "single",
+    "stem": "“坚持在法治轨道上全面建设社会主义现代化国家”，这是全面依法治国的",
+    "options": {
+      "A": "根本保证",
+      "B": "时代使命",
+      "C": "关键所在",
+      "D": "工作布局"
+    },
+    "answer": "B",
+    "analysis": "选B。在法治轨道上全面建设现代化国家，是全面依法治国的时代使命，B对。根本保证、关键所在、工作布局对应其他“坚持”，题干这一条固定配“时代使命”。\n钩子：法治轨道建现代化＝时代使命。\nA错在{{根本保证}}：根本保证、关键所在、工作布局对应其他“坚持”，题干这一条固定配“时代使命”。\nC错在{{关键所在}}：根本保证、关键所在、工作布局对应其他“坚持”，题干这一条固定配“时代使命”。\nD错在{{工作布局}}：根本保证、关键所在、工作布局对应其他“坚持”，题干这一条固定配“时代使命”。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 114,
+    "number": 1284
+  },
+  {
+    "id": "politics-docx-batch6-063",
     "category": "民主政治与全面依法治国",
     "subjectLabel": "新思想",
     "type": "single",
@@ -987,10 +1131,28 @@ window.QUESTION_BANK.push(...[
     "analysis": "选C。法治要靠人来干，高素质法治工作队伍是基础性保障，C对。关键少数是重点对象，依规治党统一、国内涉外法治统筹是其他坚持。\n钩子：依法治国基础性保障＝高素质法治工作队伍。\nA错在{{坚持依法治国和依规治党有机统一}}：与正确项相比不符合题干设问，见上文解析。\nB错在{{坚持统筹推进国内法治和涉外法治}}：与正确项相比不符合题干设问，见上文解析。\nD错在{{坚持抓住领导干部这个“关键少数”}}：与正确项相比不符合题干设问，见上文解析。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 115,
-    "number": 1277
+    "number": 1285
   },
   {
-    "id": "politics-docx-batch6-056",
+    "id": "politics-docx-batch6-064",
+    "category": "党的领导与自我革命",
+    "subjectLabel": "新思想",
+    "type": "multiple",
+    "stem": "“注重强健自身，始终充满生机活力”这一优秀特质，体现在党善于",
+    "options": {
+      "A": "以时代发展要求审视自己",
+      "B": "以强烈忧患意识警醒自己",
+      "C": "以自我革命精神完善自己",
+      "D": "以正确战略策略发展自己"
+    },
+    "answer": "ABC",
+    "analysis": "选A、B、C。强健自身三件事：按时代要求审视自己、用忧患意识警醒自己、靠自我革命完善自己，ABC对。D“以正确战略策略发展自己”不属于这一特质的表述。\n钩子：强健自身＝审视＋警醒＋完善。\nD错在{{以正确战略策略发展自己}}：“以正确战略策略发展自己”不属于这一特质的表述。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 116,
+    "number": 1286
+  },
+  {
+    "id": "politics-docx-batch6-065",
     "category": "党的领导与自我革命",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1005,10 +1167,28 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。六大特质从多对范畴的有机统一来概括：因果统一、理论实践党建经验统一、历史现在未来统一、历史自信与历史主动统一，四项全选。\n钩子：六大特质＝多对有机统一，全选。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 117,
-    "number": 1278
+    "number": 1287
   },
   {
-    "id": "politics-docx-batch6-057",
+    "id": "politics-docx-batch6-066",
+    "category": "党的领导与自我革命",
+    "subjectLabel": "新思想",
+    "type": "multiple",
+    "stem": "全党同志务必",
+    "options": {
+      "A": "不忘初心、牢记使命",
+      "B": "谦虚谨慎、艰苦奋斗",
+      "C": "敢于斗争、善于斗争",
+      "D": "自信开放迎难而上"
+    },
+    "answer": "ABC",
+    "analysis": "选A、B、C。“三个务必”：不忘初心牢记使命、谦虚谨慎艰苦奋斗、敢于斗争善于斗争，ABC对。D“自信开放迎难而上”不在这组务必表述内。\n钩子：三个务必＝初心使命＋谦虚奋斗＋敢于善于斗争。\nD错在{{自信开放迎难而上}}：“自信开放迎难而上”不在这组务必表述内。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 118,
+    "number": 1288
+  },
+  {
+    "id": "politics-docx-batch6-067",
     "category": "中国精神与爱国主义",
     "subjectLabel": "思修",
     "type": "multiple",
@@ -1023,10 +1203,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。长征精神彰显忠诚、真理、正义、团结四种力量，四项全选。\n钩子：长征精神四力量＝忠诚＋真理＋正义＋团结。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 119,
-    "number": 1279
+    "number": 1289
   },
   {
-    "id": "politics-docx-batch6-058",
+    "id": "politics-docx-batch6-068",
     "category": "国民革命与土地革命战争",
     "subjectLabel": "史纲",
     "type": "multiple",
@@ -1041,10 +1221,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C。长征粉碎围剿、宣告消灭党和红军的图谋失败，实现北上抗日战略转移，开创革命新局面，ABC对。D错：党在政治上思想上组织上走向成熟的标志是遵义会议，不是长征胜利。\n钩子：长征＝败敌图谋＋北上抗日＋开新局；走向成熟归遵义会议。\nD错在{{标志着党在政治上思想上组织上走向成熟}}：党在政治上思想上组织上走向成熟的标志是遵义会议，不是长征胜利。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 120,
-    "number": 1280
+    "number": 1290
   },
   {
-    "id": "politics-docx-batch6-059",
+    "id": "politics-docx-batch6-069",
     "category": "党的领导与自我革命",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1059,10 +1239,46 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C。“十四个坚持”把握治党兴党与强国复兴联系、统筹党的领导和建设、坚持认识论方法论与两点论重点论统一，ABC对。D错：四梁八柱是对整个新思想体系的表述，不专属党建“十四个坚持”。\n钩子：党建十四坚持＝联系统筹＋方法统一；四梁八柱属新思想整体。\nD错在{{构成了新时代中国特色社会主义思想的四梁八柱}}：四梁八柱是对整个新思想体系的表述，不专属党建“十四个坚持”。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 121,
-    "number": 1281
+    "number": 1291
   },
   {
-    "id": "politics-docx-batch6-060",
+    "id": "politics-docx-batch6-070",
+    "category": "党的领导与自我革命",
+    "subjectLabel": "新思想",
+    "type": "multiple",
+    "stem": "加强党内法规制度建设是全面从严治党的",
+    "options": {
+      "A": "长远之策",
+      "B": "根本之策",
+      "C": "治本之策",
+      "D": "需要牢牢牵住的“牛鼻子”"
+    },
+    "answer": "AB",
+    "analysis": "选A、B。法规制度建设定位是长远之策、根本之策，AB对。C治本之策属纪律建设；D“牛鼻子”通常指责任/关键环节，不属这一定位。\n钩子：法规制度＝长远之策＋根本之策；治本之策是纪律建设。\nC错在{{治本之策}}：治本之策属纪律建设。\nD错在{{需要牢牢牵住的“牛鼻子”}}：“牛鼻子”通常指责任/关键环节，不属这一定位。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 122,
+    "number": 1292
+  },
+  {
+    "id": "politics-docx-batch6-071",
+    "category": "党的领导与自我革命",
+    "subjectLabel": "新思想",
+    "type": "multiple",
+    "stem": "中国共产党人始终走在时代前列的思想密码是",
+    "options": {
+      "A": "以科学的态度对待科学",
+      "B": "以真理的精神追求真理",
+      "C": "以刀刃向内的勇气自我革命",
+      "D": "以强烈的责任担当推进改革"
+    },
+    "answer": "AB",
+    "analysis": "选A、B。思想密码在对待科学和真理的态度：以科学态度对待科学、以真理精神追求真理，AB对。自我革命、责任担当是实践层面的品格，不属于“思想密码”这一表述。\n钩子：思想密码＝科学态度对待科学＋真理精神追求真理。\nC错在{{以刀刃向内的勇气自我革命}}：与正确项相比不符合题干设问，见上文解析。\nD错在{{以强烈的责任担当推进改革}}：与正确项相比不符合题干设问，见上文解析。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 123,
+    "number": 1293
+  },
+  {
+    "id": "politics-docx-batch6-072",
     "category": "党的领导与自我革命",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1077,10 +1293,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。世界意义覆盖：政党发展道路新选择、应对民意下滑新路径、化解组织涣散新方案、新型政党关系新范式，四项全选。\n钩子：党建思想世界意义＝选择＋路径＋方案＋范式。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 124,
-    "number": 1282
+    "number": 1294
   },
   {
-    "id": "politics-docx-batch6-061",
+    "id": "politics-docx-batch6-073",
     "category": "党的领导与自我革命",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1095,10 +1311,28 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。总要求四项：立党为公、为民造福、科学决策、真抓实干，全选。\n钩子：正确政绩观总要求＝为公＋造福＋科学决策＋真抓实干。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 125,
-    "number": 1283
+    "number": 1295
   },
   {
-    "id": "politics-docx-batch6-062",
+    "id": "politics-docx-batch6-074",
+    "category": "中国式现代化与民族复兴",
+    "subjectLabel": "新思想",
+    "type": "multiple",
+    "stem": "“夯实基础”，就是要在“十四五”良好开局基础上",
+    "options": {
+      "A": "进一步破解制约高质量发展和现代化建设的深层次矛盾问题",
+      "B": "将静态优势、单项优势打造成动态优势、集成优势",
+      "C": "在既有优势基础上培育形成更多新优势",
+      "D": "为“十六五”时期基本实现社会主义现代化圆满收官扫清障碍、铺平道路"
+    },
+    "answer": "ABCD",
+    "analysis": "选A、B、C、D。夯实基础四件事：破解深层次矛盾、静态单项优势变动态集成优势、培育新优势、为下一个五年收官铺路，四项全选。\n钩子：夯实基础＝解矛盾＋转优势＋育新优＋铺后路。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 126,
+    "number": 1296
+  },
+  {
+    "id": "politics-docx-batch6-075",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1113,10 +1347,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。国内四大优势：制度优势、超大规模市场、完整产业体系、丰富人才资源，四项全选。\n钩子：国内优势＝制度＋市场＋产业体系＋人才。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 127,
-    "number": 1284
+    "number": 1297
   },
   {
-    "id": "politics-docx-batch6-063",
+    "id": "politics-docx-batch6-076",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1131,10 +1365,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选B、C、D。数字中国优势：数据资源丰富、产业体系完备、应用场景广阔，BCD对。A错：原始创新领先并非我国当前的既定表述，属于拔高说法。\n钩子：数字优势＝数据＋产业＋场景；不选原始创新领先。\nA错在{{原始创新领先}}：原始创新领先并非我国当前的既定表述，属于拔高说法。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 128,
-    "number": 1285
+    "number": 1298
   },
   {
-    "id": "politics-docx-batch6-064",
+    "id": "politics-docx-batch6-077",
     "category": "文化建设与文化自信",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1149,10 +1383,28 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。文化四种力量：思想引领力、精神凝聚力、价值感召力、国际影响力，四项全选。\n钩子：文化四力＝引领＋凝聚＋感召＋国际影响。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 129,
-    "number": 1286
+    "number": 1299
   },
   {
-    "id": "politics-docx-batch6-065",
+    "id": "politics-docx-batch6-078",
+    "category": "生态文明与绿色发展",
+    "subjectLabel": "新思想",
+    "type": "multiple",
+    "stem": "美丽中国建设以双碳为牵引、制度体系为保障，协同推进",
+    "options": {
+      "A": "降碳",
+      "B": "减污",
+      "C": "扩绿",
+      "D": "增长"
+    },
+    "answer": "ABCD",
+    "analysis": "选A、B、C、D。协同推进降碳、减污、扩绿、增长，四项全选。这是固定四字组合，要整体背。\n钩子：四字方针＝降碳＋减污＋扩绿＋增长。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 130,
+    "number": 1300
+  },
+  {
+    "id": "politics-docx-batch6-079",
     "category": "法治思想与法律基础",
     "subjectLabel": "思修",
     "type": "multiple",
@@ -1167,10 +1419,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C。生态法典立足本土实践、直面中国问题、推动自主知识体系建设，ABC对。D错：“全部写入”表述太绝对，法律不可能把传统生态智慧文化统统装进去。\n钩子：生态法典＝本土实践＋中国问题＋自主体系；警惕“全部”。\nD错在{{将中华民族自古以来形成的丰富生态智慧和文化传统全部写入法律}}：“全部写入”表述太绝对，法律不可能把传统生态智慧文化统统装进去。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 131,
-    "number": 1287
+    "number": 1301
   },
   {
-    "id": "politics-docx-batch6-066",
+    "id": "politics-docx-batch6-080",
     "category": "中国式现代化与民族复兴",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1185,10 +1437,46 @@ window.QUESTION_BANK.push(...[
     "analysis": "选B、C、D。全国一盘棋在规划体系里体现：下位服从上位、同位相互协调、各级各类规划联动合力，BCD对。A讲统筹国内国际、当前长远，属于规划编制的统筹方法，不是“全国一盘棋”的层级协调体现。\n钩子：一盘棋＝下位服从上位＋同位协调＋联动合力。\nA错在{{统筹国内和国际，兼顾需要和可能、当前和长远}}：讲统筹国内国际、当前长远，属于规划编制的统筹方法，不是“全国一盘棋”的层级协调体现。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 132,
-    "number": 1288
+    "number": 1302
   },
   {
-    "id": "politics-docx-batch6-067",
+    "id": "politics-docx-batch6-081",
+    "category": "高质量发展与经济建设",
+    "subjectLabel": "新思想",
+    "type": "multiple",
+    "stem": "把发展经济的着力点放在实体经济上，指向就是要",
+    "options": {
+      "A": "保持制造业合理比重",
+      "B": "大力发展先进制造业",
+      "C": "大力发展战略性新兴产业",
+      "D": "大力发展数字经济"
+    },
+    "answer": "AB",
+    "analysis": "选A、B。着力点放实体经济，直接指向保持制造业合理比重、大力发展先进制造业，AB对。C战略性新兴产业、D数字经济是延伸方向，不在这一“指向”的直接表述内。\n钩子：实体经济指向＝保持制造业比重＋发展先进制造业。\nC错在{{大力发展战略性新兴产业}}：与正确项相比不符合题干设问，见上文解析。\nD错在{{大力发展数字经济}}：与正确项相比不符合题干设问，见上文解析。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 133,
+    "number": 1303
+  },
+  {
+    "id": "politics-docx-batch6-082",
+    "category": "高质量发展与经济建设",
+    "subjectLabel": "新思想",
+    "type": "multiple",
+    "stem": "之所以强调要保持制造业合理比重，是因为",
+    "options": {
+      "A": "制造业是立国之本、强国之基",
+      "B": "制造业是金融的血脉",
+      "C": "制造业是实体经济的基础",
+      "D": "先进制造业是现代化产业体系的骨干"
+    },
+    "answer": "ACD",
+    "analysis": "选A、C、D。制造业是立国之本强国之基、实体经济的基础，先进制造业是现代化产业体系骨干，ACD对。B错：说法本身不通，金融是国民经济血脉，制造业不是“金融的血脉”。\n钩子：制造业＝立国之本＋实体基础＋产业骨干；金融血脉归金融。\nB错在{{制造业是金融的血脉}}：说法本身不通，金融是国民经济血脉，制造业不是“金融的血脉”。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 134,
+    "number": 1304
+  },
+  {
+    "id": "politics-docx-batch6-083",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1203,10 +1491,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B。现状表述：正从参与者贡献者向开拓者引领者转变，是创新力上升最快的国家之一，AB对。C错：“已进入创新型国家前列”为拔高表述；D错：体制机制障碍“完全破除”说法太绝对。\n钩子：科技现状＝转变中＋上升快；警惕“前列”“完全破除”。\nC错在{{已经进入创新型国家前列}}：“已进入创新型国家前列”为拔高表述。\nD错在{{科技工作的体制机制障碍已完全破除}}：体制机制障碍“完全破除”说法太绝对。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 135,
-    "number": 1289
+    "number": 1305
   },
   {
-    "id": "politics-docx-batch6-068",
+    "id": "politics-docx-batch6-084",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1221,10 +1509,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。基础研究意义：提升原始创新能力、打牢科技强国根基、是自立自强迫切要求、建设科技强国必由之路，四项全选。\n钩子：基础研究＝原始创新＋根基＋自立自强＋必由之路。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 136,
-    "number": 1290
+    "number": 1306
   },
   {
-    "id": "politics-docx-batch6-069",
+    "id": "politics-docx-batch6-085",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1239,10 +1527,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。未来产业意义：抢占制高点掌握主动权、发展新质生产力和产业体系、提高生活品质、促进人和社会全面进步，四项全选。\n钩子：未来产业＝占高点＋新质生产力＋生活品质＋全面进步。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 137,
-    "number": 1291
+    "number": 1307
   },
   {
-    "id": "politics-docx-batch6-070",
+    "id": "politics-docx-batch6-086",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1257,10 +1545,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、C、D。这次首飞突破低成本大运力可重复使用技术，将降低商业发射成本、提升国际竞争力，ACD对。B错：长征十号乙是国家队火箭，不是民营火箭企业。\n钩子：可回收火箭＝低成本大运力＋降发射成本＋国际竞争力；别安到民企头上。\nB错在{{我国民营火箭企业在火箭回收领域实现突破性进展}}：长征十号乙是国家队火箭，不是民营火箭企业。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 138,
-    "number": 1292
+    "number": 1308
   },
   {
-    "id": "politics-docx-batch6-071",
+    "id": "politics-docx-batch6-087",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1275,10 +1563,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C。突破密码：新型举国体制优势、央企民企两种力量同步突破、有为政府与有效市场协同攻关，ABC对。D对外开放国际合作不是这一“关键密码”的表述。\n钩子：航天密码＝举国体制＋央民合力＋政府市场协同。\nD错在{{坚持扩大高水平对外开放，深化国际航天合作}}：与正确项相比不符合题干设问，见上文解析。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 139,
-    "number": 1293
+    "number": 1309
   },
   {
-    "id": "politics-docx-batch6-072",
+    "id": "politics-docx-batch6-088",
     "category": "文化建设与文化自信",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1293,10 +1581,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、D。自信来自：教育公平持续升级、铸魂育心融合、全面发展育人实践，ABD对。C错：自信立足自身实践，不是靠国际教育评价认可。\n钩子：教育自信＝公平＋铸魂育心＋全面育人；不靠国际评价背书。\nC错在{{立足于国际教育评价的认可中}}：自信立足自身实践，不是靠国际教育评价认可。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 140,
-    "number": 1294
+    "number": 1310
   },
   {
-    "id": "politics-docx-batch6-073",
+    "id": "politics-docx-batch6-089",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1311,10 +1599,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。四项原则：创新主导、改革为要、因地制宜、先立后破，全选。\n钩子：新质生产力原则＝创新＋改革＋因地制宜＋先立后破。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 141,
-    "number": 1295
+    "number": 1311
   },
   {
-    "id": "politics-docx-batch6-074",
+    "id": "politics-docx-batch6-090",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1329,10 +1617,46 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C。服务业作用：支撑产业升级、满足民生需要、带动就业扩容，ABC对。D错：服务业是协同融合，不是去“替代”传统产业。\n钩子：服务业作用＝撑升级＋保民生＋带就业；不替代传统产业。\nD错在{{替代传统产业}}：服务业是协同融合，不是去“替代”传统产业。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 142,
-    "number": 1296
+    "number": 1312
   },
   {
-    "id": "politics-docx-batch6-075",
+    "id": "politics-docx-batch6-091",
+    "category": "高质量发展与经济建设",
+    "subjectLabel": "新思想",
+    "type": "multiple",
+    "stem": "扎实推进服务业发展的重点任务是",
+    "options": {
+      "A": "推进生产性服务业向专业化和价值链高端延伸",
+      "B": "促进生活性服务业高品质多样化便利化发展",
+      "C": "加强服务业统计监测和考核评价体系建设",
+      "D": "培育更多“中国服务”品牌"
+    },
+    "answer": "ABD",
+    "analysis": "选A、B、D。重点任务：生产性服务业向专业化高端延伸、生活性服务业高品质多样便利、培育“中国服务”品牌，ABD对。C统计监测考核评价是保障手段，不属重点任务。\n钩子：服务业任务＝生产性高端＋生活性优质＋中国服务品牌。\nC错在{{加强服务业统计监测和考核评价体系建设}}：与正确项相比不符合题干设问，见上文解析。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 143,
+    "number": 1313
+  },
+  {
+    "id": "politics-docx-batch6-092",
+    "category": "高质量发展与经济建设",
+    "subjectLabel": "新思想",
+    "type": "multiple",
+    "stem": "服务业是",
+    "options": {
+      "A": "经济发展的“主动力”“主引擎”",
+      "B": "科技创新的“催化剂”、制造价值的“倍增器”",
+      "C": "就业的“蓄水池”“稳定器”",
+      "D": "现代化产业体系的骨干"
+    },
+    "answer": "ABC",
+    "analysis": "选A、B、C。服务业定位：经济主动力主引擎、创新催化剂和价值倍增器、就业蓄水池稳定器，ABC对。D错：现代化产业体系的骨干是制造业，不是服务业。\n钩子：服务业＝主引擎＋倍增器＋蓄水池；骨干归制造业。\nD错在{{现代化产业体系的骨干}}：现代化产业体系的骨干是制造业，不是服务业。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 144,
+    "number": 1314
+  },
+  {
+    "id": "politics-docx-batch6-093",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1347,10 +1671,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选B、C、D。意义：发挥市场优势关键一环、提升生活品质必然之举、产业体系重要内容，BCD对。A错：“国际竞争力基石”并非服务业的既定定位，拔高了。\n钩子：服务业意义＝市场优势＋生活品质＋产业体系；基石说不选。\nA错在{{支撑我国国际竞争力的基石}}：“国际竞争力基石”并非服务业的既定定位，拔高了。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 145,
-    "number": 1297
+    "number": 1315
   },
   {
-    "id": "politics-docx-batch6-076",
+    "id": "politics-docx-batch6-094",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1365,10 +1689,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C。制造业方向：智能化、绿色化、融合化，ABC对。高端化通常归在产业升级表述里，这组“三化”固定为智能、绿色、融合。\n钩子：制造业三化＝智能化＋绿色化＋融合化。\nD错在{{高端化}}：与正确项相比不符合题干设问，见上文解析。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 146,
-    "number": 1298
+    "number": 1316
   },
   {
-    "id": "politics-docx-batch6-077",
+    "id": "politics-docx-batch6-095",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1383,10 +1707,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。平陆运河：首条国家层面通江达海运河、西部陆海新通道骨干工程和交通强国标志工程、西南最便捷出海通道、中国东盟货物双向流动通道，四项全选。\n钩子：平陆运河＝首条＋骨干标志＋最短出海＋东盟通道。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 147,
-    "number": 1299
+    "number": 1317
   },
   {
-    "id": "politics-docx-batch6-078",
+    "id": "politics-docx-batch6-096",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1401,10 +1725,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。整治内卷意义：激发主体活力、推动产业升级、筑牢国内市场、塑造国际竞争合作新优势，四项全选。\n钩子：反内卷＝激活力＋提产业＋强市场＋塑优势。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 148,
-    "number": 1300
+    "number": 1318
   },
   {
-    "id": "politics-docx-batch6-079",
+    "id": "politics-docx-batch6-097",
     "category": "民生保障与共同富裕",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1419,10 +1743,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。减贫四条经验：党的领导、以人民为中心、精准方略、开发式方针，四项全选。\n钩子：减贫经验＝党的领导＋人民中心＋精准＋开发式。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 149,
-    "number": 1301
+    "number": 1319
   },
   {
-    "id": "politics-docx-batch6-080",
+    "id": "politics-docx-batch6-098",
     "category": "法治思想与法律基础",
     "subjectLabel": "思修",
     "type": "multiple",
@@ -1437,10 +1761,28 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。九五普法：从政策驱动转向依法实施、服务十五五发展大局、以法治宣传教育法为主线、锚定提升法治素养培育法治信仰目标，四项全选。\n钩子：九五普法＝依法实施＋服务大局＋法律主线＋素养信仰目标。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 150,
-    "number": 1302
+    "number": 1320
   },
   {
-    "id": "politics-docx-batch6-081",
+    "id": "politics-docx-batch6-099",
+    "category": "民主政治与全面依法治国",
+    "subjectLabel": "新思想",
+    "type": "multiple",
+    "stem": "“坚持依法治国和依规治党有机统一”这一命题",
+    "options": {
+      "A": "将治国理政和管党治党紧密结合起来",
+      "B": "深刻揭示了我们的法治同西方资本主义国家法治最大的区别",
+      "C": "高度凝结了我们党领导法治建设的理论创新和实践创新成果",
+      "D": "为丰富和发展人类法治文明作出了重要原创性贡献"
+    },
+    "answer": "ACD",
+    "analysis": "选A、C、D。这一命题把治国和治党结合、凝结党领导法治建设的理论实践创新、为人类法治文明作原创贡献，ACD对。B错：我们法治与西方法治最大的区别是坚持党的领导，不是这一命题本身。\n钩子：依规治党统一＝治国治党结合＋创新成果＋原创贡献；最大区别归党的领导。\nB错在{{深刻揭示了我们的法治同西方资本主义国家法治最大的区别}}：我们法治与西方法治最大的区别是坚持党的领导，不是这一命题本身。",
+    "sourceDocument": "考研政治错题解析（通俗助记版）",
+    "sourceNumber": 151,
+    "number": 1321
+  },
+  {
+    "id": "politics-docx-batch6-100",
     "category": "思想道德与法律关系",
     "subjectLabel": "思修",
     "type": "multiple",
@@ -1455,10 +1797,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、D。法律刚性、管行为不直接管思想；道德自律、覆盖面广但缺强制力；两者互补，法律管不了的道德补、道德压不住的法律惩戒，ABD对。C把关系说反了：道德是法律的基础，法律是道德的保障。\n钩子：法刚德柔、互补；基础是道德，保障是法律。\nC错在{{道德是法律的保障，法律是道德的基础}}：把关系说反了：道德是法律的基础，法律是道德的保障。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 152,
-    "number": 1303
+    "number": 1322
   },
   {
-    "id": "politics-docx-batch6-082",
+    "id": "politics-docx-batch6-101",
     "category": "中国特色大国外交",
     "subjectLabel": "新思想",
     "type": "single",
@@ -1473,10 +1815,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选D。此次出访主线是团结协作，D对。公平正义、命运与共、普惠包容是其他外交话语，题干固定配“团结协作”。\n钩子：中亚中东之旅主线＝团结协作。\nA错在{{公平正义}}：公平正义、命运与共、普惠包容是其他外交话语，题干固定配“团结协作”。\nB错在{{命运与共}}：公平正义、命运与共、普惠包容是其他外交话语，题干固定配“团结协作”。\nC错在{{普惠包容}}：公平正义、命运与共、普惠包容是其他外交话语，题干固定配“团结协作”。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 153,
-    "number": 1304
+    "number": 1323
   },
   {
-    "id": "politics-docx-batch6-083",
+    "id": "politics-docx-batch6-102",
     "category": "中国特色大国外交",
     "subjectLabel": "新思想",
     "type": "single",
@@ -1491,10 +1833,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选C。本次上合“+”会议主题是加强联合国作用、构建多极世界，C对。其余选项是相近外交表述，需按原会议主题对应。\n钩子：上合+主题＝加强联合国作用、构建多极世界。\nA错在{{推动全球治理改革完善}}：与正确项相比不符合题干设问，见上文解析。\nB错在{{促进亚欧大陆繁荣与全球南方发展}}：与正确项相比不符合题干设问，见上文解析。\nD错在{{构建普惠包容的经济全球化}}：与正确项相比不符合题干设问，见上文解析。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 154,
-    "number": 1305
+    "number": 1324
   },
   {
-    "id": "politics-docx-batch6-084",
+    "id": "politics-docx-batch6-103",
     "category": "中国特色大国外交",
     "subjectLabel": "新思想",
     "type": "single",
@@ -1509,10 +1851,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A。金砖力量之源是团结合作，A对。坦诚相待、求同存异、尊重核心关切是相处之道，但“力量之源”固定配团结合作。\n钩子：金砖力量之源＝团结合作。\nB错在{{坦诚相待}}：坦诚相待、求同存异、尊重核心关切是相处之道，但“力量之源”固定配团结合作。\nC错在{{求同存异}}：坦诚相待、求同存异、尊重核心关切是相处之道，但“力量之源”固定配团结合作。\nD错在{{尊重彼此核心关切}}：与正确项相比不符合题干设问，见上文解析。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 155,
-    "number": 1306
+    "number": 1325
   },
   {
-    "id": "politics-docx-batch6-085",
+    "id": "politics-docx-batch6-104",
     "category": "中国特色大国外交",
     "subjectLabel": "新思想",
     "type": "single",
@@ -1527,10 +1869,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A。本届夏季达沃斯主题是“规模化创新”，A对。\n钩子：2026夏季达沃斯＝规模化创新。\nB错在{{“企业家精神：世界经济驱动力”}}：与正确项相比不符合题干设问，见上文解析。\nC错在{{“未来增长的新前沿”}}：与正确项相比不符合题干设问，见上文解析。\nD错在{{“新时代企业家精神”}}：与正确项相比不符合题干设问，见上文解析。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 156,
-    "number": 1307
+    "number": 1326
   },
   {
-    "id": "politics-docx-batch6-086",
+    "id": "politics-docx-batch6-105",
     "category": "中国特色大国外交",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1545,10 +1887,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选B、C、D。中方宣布：成立口岸经济合作中心、基础教育合作中心、未来3年联合实施100个科技合作项目，BCD对。A“四个安全中心”不在本次宣布内容内。\n钩子：上合中方举措＝口岸中心＋基础教育中心＋百个科技项目。\nA错在{{将落地上海合作组织“四个安全中心”}}：“四个安全中心”不在本次宣布内容内。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 157,
-    "number": 1308
+    "number": 1327
   },
   {
-    "id": "politics-docx-batch6-087",
+    "id": "politics-docx-batch6-106",
     "category": "中国特色大国外交",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1563,10 +1905,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、D。金砖：独立自主联合自强典范、维护全球南方利益提供正能量、建立全方位多层合作架构迈入大金砖新阶段，ABD对。C错：金砖是跨洲际合作平台，不是区域经济一体化组织。\n钩子：金砖＝自强典范＋南方正能量＋大金砖阶段；不是区域一体化组织。\nC错在{{实现历史性扩员，已成为最具影响力的区域经济一体化组织}}：金砖是跨洲际合作平台，不是区域经济一体化组织。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 158,
-    "number": 1309
+    "number": 1328
   },
   {
-    "id": "politics-docx-batch6-088",
+    "id": "politics-docx-batch6-107",
     "category": "中国特色大国外交",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1581,10 +1923,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、C、D。“三个没有变”：和平共处历史逻辑没变、两国人民友好愿望没变、国际社会普遍期待没变，ACD对。B错：新定位内涵是这次访问进一步拓展的，不能说“没有变”。\n钩子：中美三没变＝历史逻辑＋人民愿望＋国际期待。\nB错在{{中美关系新定位的内涵没有变}}：新定位内涵是这次访问进一步拓展的，不能说“没有变”。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 159,
-    "number": 1310
+    "number": 1329
   },
   {
-    "id": "politics-docx-batch6-089",
+    "id": "politics-docx-batch6-108",
     "category": "中国特色大国外交",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1599,10 +1941,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C。尊重的内涵：主权领土完整、各自制度和发展道路、核心利益和重大关切，ABC对。D错：“排他性主导权”与平等互利原则相悖，我们不承认什么排他势力范围。\n钩子：尊重＝主权＋制度道路＋核心关切；排他主导权不选。\nD错在{{尊重彼此在亚太地区的传统影响力和排他性主导权}}：“排他性主导权”与平等互利原则相悖，我们不承认什么排他势力范围。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 160,
-    "number": 1311
+    "number": 1330
   },
   {
-    "id": "politics-docx-batch6-090",
+    "id": "politics-docx-batch6-109",
     "category": "中国特色大国外交",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1617,10 +1959,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、C、D。强调：中美做伙伴不做对手、守住不冲突不对抗底线、两国发展目标并行不悖，ACD对。B错：“合作解决世界上所有问题”表述太绝对。\n钩子：中美＝伙伴非对手＋不冲突不对抗＋并行不悖；警惕“所有问题”。\nB错在{{中美合作可以解决世界上所有问题}}：“合作解决世界上所有问题”表述太绝对。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 161,
-    "number": 1312
+    "number": 1331
   },
   {
-    "id": "politics-docx-batch6-091",
+    "id": "politics-docx-batch6-110",
     "category": "中国特色大国外交",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1635,10 +1977,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。中东和平四原则：和平共处、国家主权、国际法治、统筹发展和安全，四项全选。\n钩子：中东主张＝和平共处＋主权＋法治＋发展安全统筹。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 162,
-    "number": 1313
+    "number": 1332
   },
   {
-    "id": "politics-docx-batch6-092",
+    "id": "politics-docx-batch6-111",
     "category": "全民族抗战与抗日战争胜利",
     "subjectLabel": "史纲",
     "type": "multiple",
@@ -1653,10 +1995,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。东京审判：认定侵略本质、捍卫正义和战后秩序、与纽伦堡审判共创追究个人刑责先例、明确反和平罪危害人类罪等法理概念，四项全选。\n钩子：东京审判＝定性侵略＋捍卫秩序＋个人刑责先例＋法理概念。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 163,
-    "number": 1314
+    "number": 1333
   },
   {
-    "id": "politics-docx-batch6-093",
+    "id": "politics-docx-batch6-112",
     "category": "高质量发展与经济建设",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1671,10 +2013,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。产能观：格局演变是分工合作结果；过剩是动态相对现象；要按发展阶段水平衡量；全球对“产能过剩”并无统一共识，四项全选。\n钩子：产能问题＝分工结果＋动态相对＋分阶段衡量＋无共识。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 164,
-    "number": 1315
+    "number": 1334
   },
   {
-    "id": "politics-docx-batch6-094",
+    "id": "politics-docx-batch6-113",
     "category": "国家安全、国防与祖国统一",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1689,10 +2031,10 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C、D。注：原题未在材料中列明参考答案选项。按该项调查的定位，其意义覆盖经贸治理升级、回应不公平贸易、维护安全与高质量发展的制度安排、外贸国安法规落地新阶段，理解时按这四个层面把握；正式作答以官方公布答案为准。\n钩子：首例外贸国安调查＝治理升级＋回应不公＋制度安排＋法规落地。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 165,
-    "number": 1316
+    "number": 1335
   },
   {
-    "id": "politics-docx-batch6-095",
+    "id": "politics-docx-batch6-114",
     "category": "中国特色大国外交",
     "subjectLabel": "新思想",
     "type": "multiple",
@@ -1707,6 +2049,6 @@ window.QUESTION_BANK.push(...[
     "analysis": "选A、B、C。注：原题未在材料中列明参考答案选项。对华投资新趋势：重成本转向重价值、填补空白转向锻造实力、独立运营转向协同发展，ABC符合表述。D方向反了：应是从拼“政策优惠”转向靠稳定的“制度红利”，而非反过来。\n钩子：投资中国＝重价值＋锻实力＋协同发展；制度红利优于政策优惠。\nD错在{{从“制度红利”向“政策优惠”转变}}：方向反了：应是从拼“政策优惠”转向靠稳定的“制度红利”，而非反过来。",
     "sourceDocument": "考研政治错题解析（通俗助记版）",
     "sourceNumber": 166,
-    "number": 1317
+    "number": 1336
   }
 ]);
