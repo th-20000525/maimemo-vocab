@@ -1744,6 +1744,8 @@
       const remoteHasQuestionBankRevision = data.questionBankRevision === QUESTION_BANK_REVISION;
       // 仅当云端已带 revision 时才采纳其 revision；缺省时留给 migrate 写入，避免旧拉取把本地 revision 抹掉
       if (remoteHasQuestionBankRevision) state.questionBankRevision = QUESTION_BANK_REVISION;
+      // 自动拉取对 removed 做并集；若本机多剔了题而云端还没有，必须回写，否则会出现「手机 400 / 电脑 378」这类长期分叉
+      let localRemovedAhead = false;
       if (Array.isArray(data.removed)) {
         // 云端尚未吸收本批 revision 时，只挡本批新题进 removed；旧批次剔除进度照常保留
         const remoteRemoved = remoteHasQuestionBankRevision
@@ -1751,8 +1753,15 @@
           : data.removed.filter(id => !newAbsorbDocIds.has(id));
         if (!automatic) state.removed = new Set(remoteRemoved);
         else {
+          const remoteRemovedSet = new Set(remoteRemoved);
           remoteRemoved.forEach(id => state.removed.add(id));
           if (!remoteHasQuestionBankRevision) newAbsorbDocIds.forEach(id => state.removed.delete(id));
+          for (const id of state.removed) {
+            if (!remoteRemovedSet.has(id)) {
+              localRemovedAhead = true;
+              break;
+            }
+          }
         }
       }
       if (data.wrongCounts && typeof data.wrongCounts === "object") {
@@ -1819,7 +1828,7 @@
       if (modeSelect) modeSelect.value = mode;
       restorePosition = true;
       buildList(false);
-      if (migrated || !remoteHasQuestionBankRevision) queueAutoUpload();
+      if (migrated || !remoteHasQuestionBankRevision || localRemovedAhead) queueAutoUpload();
       setSyncStatus(`已拉取 · ${new Date().toLocaleTimeString()}`);
       if (!automatic) alert(`云端进度已合并，本机已答 ${state.attempted.size} 题。`);
     } catch (error) {
